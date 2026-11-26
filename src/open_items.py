@@ -94,6 +94,7 @@ OURS = frozenset(
         "förfrågan om beskedets innebörd",
         "förfrågan om fjäderfätäckning",
         "förfrågan om länsuppdelning",
+        "förfrågan om uttagets fullständighet",
         "förfrågan om elektroniskt utlämnande",
         "förnyad begäran om avgiftsbeslut",
         "förtydligande",

@@ -2354,6 +2354,13 @@ per djurhållare skulle de två källorna stämma överens i stället för att u
 ligger 5 till 6 procent högre. Det är ett argument, och något besked har inte lämnats, så fältet
 i `data/foranmalda.jsonl` heter `anvandningar` tills det finns ett.
 
+*Rättelse 2026-11-26:* frågan är inte ställd. Brevet den 22 augusti 09:20 frågade
+om två excelblad var fullständiga och om aviseringsuppgiften saknades för en del
+kontroller, och ingen av frågorna gäller enheten. Påståendet att frågan var ställd
+stod också på sidan Sverige från den 30 oktober och i steg 27, och är rättat där.
+Brevet självt saknades i protokollloggen och därmed i registret över utgående
+brev; båda bär det nu.
+
 **Uttaget svarar därmed inte på begäran som den är formulerad.** Begäran C i
 avsnitt 4 av `docs/BEGARANMALL.md` gäller *"antal genomförda fysiska kontroller
 per länsstyrelse, år och djurslag"*. Excelfilen ger antal djurhållare vid
@@ -3689,7 +3696,9 @@ måndag 2026-12-14, och åtagandet `hfd-3339-26` bär den.
 **Följden för protokollet.** P11b skickar samma begäran till de 21
 länsstyrelserna som en egen våg om överklagandet inte ger utlämnande. Villkoret
 är uppfyllt i kammarrätten och blir slutligt om domen inte överklagas, och
-åtagandet `c-reserv-vagen` bär det. Rättsfråga 3 i avsnitt 11 av
+åtagandet `c-reserv-vagen` bär det. Martin beslutade den 26 november att inte
+överklaga och att inte skicka vågen; skälen står i tillämpningsnot 10 i
+`docs/BEGARANMALL.md`. Rättsfråga 3 i avsnitt 11 av
 `docs/BEGARANMALL.md` är besvarad i kammarrätten för korsningen i dess mest
 omfattande form.
 

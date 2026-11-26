@@ -59,6 +59,13 @@ kontrollsumma per brev. Varje rad hämtas därför ur meddelandet som faktiskt
 skickades, råsvaret sparas orört i `data/korrespondens_raw_utgaende/` som är
 gitignorerat, och manifestet bär sha256 per råsvar.
 
+*Rättelse 2026-11-26:* meningen ovan beskriver planen och inte vad som gjordes.
+Mappen `data/korrespondens_raw_utgaende/` är tom och inget manifest för de utgående
+råsvaren finns. 103 rader säger det själva i fältet `kalla`: raden är byggd ur
+nyttolasten vid hämtningen, och meddelande-id är det som gör den kontrollerbar mot
+brevlådan. 30 rader bär mallens lydelse och de 22 paketen sitt arkiv med
+kontrollsumma.
+
 **Vad som utelämnas, och varför det skiljer sig från inkommande.**
 
 1. **Mottagarens adress återges aldrig när den är en namngiven tjänstemans.**
@@ -206,7 +213,7 @@ Fem i `tests/test_repository_invariants.py`:
 
 ### Tillagt 2026-10-26: registret fullt, och hålet som den sista raden visade
 
-Alla 176 utgående brev står i `data/korrespondens_utgaende.jsonl`, och
+Alla 176 utgående brev stod då i `data/korrespondens_utgaende.jsonl`, och
 avstämningen i steg 53 går ihop för samtliga 22 myndigheter. 174 rader bär ett
 meddelande-id ur brevlådan; två är redovisade luckor där den avsända kopian
 saknas.
@@ -305,3 +312,14 @@ Samma fel i en annan skepnad: nyckeln som parar en loggrad mot en registerrad
 bestod av datum och händelse. De två begärandena gick ut en minut isär den 3
 augusti, så en B-rad bockade av A-raden, och Gotlands saknade A-begäran
 rapporterades som närvarande. Nyckeln bär nu även begäran.
+
+### Tillagt 2026-11-26: ett brev som aldrig loggades
+
+Brevet till Jordbruksverket den 22 augusti 2026 09:20 saknades i protokollloggen,
+och eftersom registret över utgående brev bygger på loggens händelser saknades det
+där också. Loggraden om myndighetens svar den 24 augusti hänvisade till det, och
+det var den hänvisningen som visade luckan. Brevet är infört med händelsen
+*förfrågan om uttagets fullständighet*, och registret bär 177 brev. En lucka av
+samma slag syns inte för steg 53, eftersom ett brev utan loggrad inte finns i den
+lista steget stämmer av mot; den hittas bara genom att gå från brevlådan till
+loggen.

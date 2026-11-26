@@ -1582,3 +1582,35 @@ nio län som ännu inte svarat, och de åtta som redan svarat hade fått en ny f
 om samma sak. P11 är en identisk fråga till alla; att dela upp mottagarna i två
 grupper efter vem som hunnit svara vore en större skada på jämförbarheten än den
 som regeln ovan redovisar öppet.
+
+### Tillämpningsnot 10, 2026-11-26: reservvägen P11b används inte
+
+**Utlösaren.** Kammarrätten i Jönköping avslog den 19 november 2026
+överklagandet av Jordbruksverkets avslag på korsningen i begäran C, mål
+3339-26, och domen överklagas inte. Villkoret i P11b, att överklagandet inte ger
+utlämnande, är därmed uppfyllt.
+
+**Beslutet.** Vågen till de 21 länsstyrelserna skickas inte. Avsteget
+redovisas på metodsidan bland avvikelserna från förregistreringen.
+
+**Skälen.**
+
+1. Aviseringen och bristen registreras i Jordbruksverkets
+   djurskyddskontrollregister. Jordbruksverket har förklarat att aviseringen
+   bara går att ta ut som rapporter per län och checklista, och att den inte
+   ligger i excelutdraget som bär bristen. Länen registrerar i samma register,
+   så det troliga svaret är 21 avslag med samma skäl.
+2. Skälet att ställa C till Jordbruksverket ensamt gäller fortfarande: 21
+   lokala uttag ger 21 tolkningar av samma fråga och går inte att jämföra med
+   varandra.
+3. P11b skrevs för att vågen inte skulle störa handläggningen av A och B. De
+   ärendena är avslutade och resultaten publicerade, så en ny våg till länen
+   skulle läsas som ett nytt utskick.
+
+**Förkastat: att skicka vågen som förregistrerat.** Den hade gett 21 nya
+ärenden med trolig utgång avslag, och inga uppgifter som går att jämföra
+mellan länen.
+
+**Vad avsteget kostar.** Den förregistrerade jämförelsen inom län mellan
+oanmälda och föranmälda kontroller förblir oprövad, och det står i
+redovisningen.

@@ -362,7 +362,7 @@ export const sv: Copy = {
         "Bristflaggan sitter på kontrollen. En kontroll som rör flera djurslag kan bära en brist som gäller ett annat djur än det raden räknas på.",
         "Skillnaden i bristandel mellan oanmälda och föranmälda kontroller inom samma län går inte att räkna, eftersom aviseringen aldrig korsades med bristen i uttaget.",
         "Inga intervall redovisas här, eftersom raderna inte är oberoende kontroller. Två län med olika andel ska inte läsas som åtskilda bara för att talen skiljer sig.",
-        "Rapporternas tal heter i filen Antal gånger checklista använd. Om det är samma sak som antalet kontroller står inte i leveransen, och frågan är ställd till myndigheten utan att något besked kommit.",
+        "Rapporternas tal heter i filen Antal gånger checklista använd. Om det är samma sak som antalet kontroller står inte i leveransen. Jordbruksverkets förklaring den 24 augusti, att excelfilen har en rad per djurhållare, talar för det, men frågan är inte ställd.",
         "Kontrollmixen räknas på djurhållarrader ur excelfilen och aviseringen på rapporterna. Spannet för rutinkontroller förutsätter att dubbletterna fördelar sig jämnt mellan kontrolltyperna, och det går inte att kontrollera här.",
       ],
       mix: {
@@ -657,6 +657,20 @@ export const sv: Copy = {
             "utfallet av just den prövningen och är struken i stället för " +
             "återgiven. Den del som gick att pröva skiljer inte ett svagt " +
             "positivt samband från inget samband.",
+        },
+        {
+          title: "Reservvägen för begäran C används inte",
+          body:
+            "Protokollet föreskrev att begäran C skulle gå till de 21 " +
+            "länsstyrelserna om Jordbruksverkets avslag stod sig i " +
+            "kammarrätten. Kammarrätten i Jönköping avslog överklagandet den " +
+            "19 november 2026, och vågen skickas ändå inte. Aviseringen och " +
+            "bristen registreras i samma register hos Jordbruksverket, som har " +
+            "beslutat att de inte kan tas fram tillsammans med rutinbetonade " +
+            "åtgärder, så länen skulle troligen svara med samma avslag. Den " +
+            "förregistrerade jämförelsen inom län mellan oanmälda och " +
+            "föranmälda kontroller förblir därför oprövad. Skälen står i " +
+            "protokollets tillämpningsnot 10.",
         },
         {
           title: "Registertabellen fanns inte i paketen",

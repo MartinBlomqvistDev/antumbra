@@ -313,7 +313,7 @@ export const en: Copy = {
         "The deficiency flag sits on the inspection. An inspection covering several species can carry a deficiency found in an animal other than the one the row is counted under.",
         "The difference in deficiency share between unannounced and announced inspections within the same county cannot be computed, because the notice status was never crossed with the deficiency in the extract.",
         "No intervals are shown here, because the rows are not independent inspections. Two counties with different shares are not to be read as separated just because the figures differ.",
-        "The figure in the reports is labelled Antal gånger checklista använd, the number of times a checklist was used. Whether that equals the number of inspections is not stated in the delivery, and the question has been put to the Board without an answer.",
+        "The figure in the reports is labelled Antal gånger checklista använd, the number of times a checklist was used. The delivery does not say whether that equals the number of inspections. The Board's explanation of 24 August, that the spreadsheet has one row per animal keeper, points that way, but the question has not been put to the Board.",
         "The mix is counted in keeper rows from the spreadsheet and the notice status from the reports. The range for routine inspections assumes the duplicated rows are spread evenly across inspection types, which cannot be checked here.",
       ],
       mix: {
@@ -616,6 +616,21 @@ export const en: Copy = {
             "very test, so it is struck rather than reproduced. The half " +
             "that could be tested does not separate a weak positive " +
             "correlation from none.",
+        },
+        {
+          title: "The reserve route for request C is not used",
+          body:
+            "The protocol said request C would go to the 21 county " +
+            "administrative boards if the Board of Agriculture's refusal " +
+            "stood in the court of appeal. The Administrative Court of " +
+            "Appeal in Jönköping rejected the appeal on 19 November 2026, and " +
+            "the wave is still not sent. The notice status and the deficiency " +
+            "are recorded in the same register at the Board, which decided " +
+            "that they cannot be produced together with routine measures, so " +
+            "the counties would most likely give the same refusal. The " +
+            "pre-registered comparison within counties between unannounced " +
+            "and announced inspections therefore remains untested. The " +
+            "reasons are in the protocol's tenth application note.",
         },
         {
           title: "The register table was not in the packets",

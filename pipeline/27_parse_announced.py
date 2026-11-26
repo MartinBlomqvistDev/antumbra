@@ -17,7 +17,8 @@ case and a name is a weaker source than the report's own header.
 each report carries is labelled "Antal gånger checklista använd", which is not
 a number of
 controls, so it is stored under that name. Whether the two are the same is not
-stated anywhere in the delivery and has been put to the authority. The evidence
+stated anywhere in the delivery, and the question has not been put to the
+authority. The evidence
 so far says they behave alike: the row level extract holds one row per animal
 keeper, and if a checklist were used once per keeper the two sources would agree
 instead of the extract running five to six per cent higher. That is an argument,
