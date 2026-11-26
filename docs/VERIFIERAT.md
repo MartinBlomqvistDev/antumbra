@@ -425,8 +425,8 @@ Meddelandets id, så att varje rad går att kontrollera mot källan. Texten
 ordagrant. Vad som utelämnats och varför.
 
 **Registret är komplett mot förteckningen sedan den 9 oktober 2026.** Registret
-bär 264 av de 264 inkomna meddelanden förteckningen känner, alltså 0 kvar, på
-200 rader: ett stående autosvar bärs av en rad och dess upprepningar ligger som
+bär 266 av de 266 inkomna meddelanden förteckningen känner, alltså 0 kvar, på
+202 rader: ett stående autosvar bärs av en rad och dess upprepningar ligger som
 förekomster hos den. Talen står inte i prosan på förtroende: en invariant i
 `tests/` läser dem ur `data/korrespondens.jsonl` och
 `data/korrespondens_forteckning.jsonl` och faller om den här meningen inte
@@ -3652,6 +3652,51 @@ djurhållare och ett intervall förutsätter oberoende kontroller. Sambandstalen
 skrevs tidigare bara till terminalen; steg 28 skriver dem nu till
 `data/oanmald_samband.jsonl`, och sidan läser dem därifrån. En invariant håller
 exporten mot båda filerna.
+
+## Dom i Kammarrätten i Jönköping, mål 3339-26, verifierad 2026-11-26
+
+Kammarrätten i Jönköping meddelade dom den 19 november 2026 i mål 3339-26.
+Målet är överklagandet av Jordbruksverkets beslut den 2 september 2026, dnr
+5.2.18-15044/2026, som avslog korsningen mellan avisering och brist i begäran C.
+Domen kom som PDF-bilaga i ett mejl den 23 november 2026 kl. 15:46, och ett
+meddelande om förenklad delgivning kom den 24 november kl. 10:24. Båda ligger i
+`data/leveranser/kammarratten_jonkoping_3339-26/` och är hashade i
+leveransmanifestet; domens sha256 är
+`206edee2d0b99c9eca7495c6755a415a66c6b8ed21d39d75c72002182ea87c4d`.
+
+**Avgörandet, ordagrant, sidan 1:** "Kammarrätten avslår överklagandet."
+
+**Skälen i sin helhet, ordagrant, sidan 2:** "Kammarrättens prövning är begränsad till vad som prövats i det överklagade beslutet. Martin Blomqvists begäran om att få ut en sammanställning utan uppgift om checklista kommer därmed inte prövas i detta mål. Jordbruksverket har uppgett att de efterfrågade uppgifterna inte finns tillgängliga på ett sådant sätt att de kan tas fram med rutinbetonade åtgärder enligt 2 kap. 6 § andra stycket tryckfrihetsförordningen. Kammarrätten finner inte anledning att ifrågasätta detta. Överklagandet ska därför avslås."
+
+**Vad domen inte prövar.** Överklagandet yrkade i andra hand att
+sammanställningen lämnas ut utan uppgift om checklista. Grunden återges under
+YRKANDEN M.M. på sidan 2, ordagrant: "Beslutet prövar bara begärans mest
+omfattande form. Om den formen kräver för mycket arbete kan det förhålla sig
+annorlunda med den enklare formen. Den prövas inte i beslutet." Kammarrätten
+prövar inte den formen, eftersom Jordbruksverket inte prövat den. Den enklare
+sammanställningen är alltså oprövad i båda instanserna.
+
+**Rätten.** Två kammarrättsråd, det ena som ordförande, och ett adjungerat råd
+som referent, med en föredragande. Namnen står i domen och rollerna här, enligt
+ADR-0018.
+
+**Nästa instans och fristen.** Högsta förvaltningsdomstolen, med krav på
+prövningstillstånd, inom tre veckor från delfåendet. Meddelandet om förenklad
+delgivning säger ordagrant: "Den 7 december 2026 räknas du som delgiven genom
+förenklad delgivning." Projektet räknar fristen från mejlet den 23 november,
+måndag 2026-12-14, och åtagandet `hfd-3339-26` bär den.
+
+**Följden för protokollet.** P11b skickar samma begäran till de 21
+länsstyrelserna som en egen våg om överklagandet inte ger utlämnande. Villkoret
+är uppfyllt i kammarrätten och blir slutligt om domen inte överklagas, och
+åtagandet `c-reserv-vagen` bär det. Rättsfråga 3 i avsnitt 11 av
+`docs/BEGARANMALL.md` är besvarad i kammarrätten för korsningen i dess mest
+omfattande form.
+
+**Följden för ytorna.** Två av de fyra överklagandena är avgjorda, båda med
+avslag, och mål 3249-26 och 5937-26 pågår. Sidan Sverige, sidan Handlingar och
+`README.md` säger det nu, och raden för mål 3339-26 i `data/beslut.jsonl` bär
+domens datum, utfall och skäl.
 
 ## Andelen oanmälda följer kontrollmixen, prövat 2026-10-30
 

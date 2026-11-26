@@ -114,8 +114,9 @@ notice status, by inspection type and by whether a deficiency was found. The
 split by notice status, which had never been published, was delivered as 336
 reports after the Board had first said it could not be produced per county. The
 cross between notice status and deficiency was refused as beyond routine
-measures, and that refusal is before the administrative court of appeal in
-Jönköping as case 3339-26. What was released is published on the site as a
+measures, and the Administrative Court of Appeal in Jönköping rejected the
+appeal on 19 November 2026, case 3339-26. What was released is published on
+the site as a
 table per county, species and year, with the pre-registered test beside it.
 
 **The unannounced share mostly tracks the mix of inspections.** Across the 21
@@ -379,11 +380,15 @@ are published verbatim beside their figures; no authority disputed a figure.
 Opening this repository is itself publication, which the protocol settles in
 its eighth application note, so nothing opened before the period had run.
 
-Four decisions were appealed to the administrative courts of appeal, listed
-with case numbers on the method page. The first was decided on 23 October 2026,
-and the ruling reached the project on 26 October: the Administrative Court of
-Appeal in Stockholm rejected the appeal against Gotland's decision and found
-no reason to depart from the county's own assessment. Three are undecided. A
+Four decisions were appealed to the administrative courts of appeal, and the
+courts' own letters, with case numbers, stand on the documents page. Two are
+decided, both rejected. The Administrative Court of Appeal in Stockholm
+rejected the appeal against Gotland's decision on 23 October 2026 and found no
+reason to depart from the county's own assessment. The Administrative Court of
+Appeal in Jönköping rejected the appeal against the Board of Agriculture's
+refusal in request C on 19 November 2026 and found no reason to question the
+Board's statement that the figures cannot be produced with routine measures.
+Two are undecided. A
 pending case does not postpone publication, and no authority is described as
 breaking the law: the Supreme Administrative Court has not ruled on the
 question.

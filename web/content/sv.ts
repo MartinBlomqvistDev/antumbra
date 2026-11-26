@@ -180,10 +180,9 @@ export const sv: Copy = {
       "Myndigheternas svar står " +
       "ordagrant vid sidan av siffrorna på sidan Handlingar, och uteblivet " +
       "svar skrivs ut som uteblivet svar. Jordbruksverkets avslag på " +
-      "korsningen i begäran C, avisering mot brist, är överklagat och " +
-      "prövas av Kammarrätten i Jönköping som " +
-      "mål 3339-26, registrerat den 10 september 2026 och ännu inte " +
-      "avgjort.",
+      "korsningen i begäran C, avisering mot brist, prövades av " +
+      "Kammarrätten i Jönköping, som avslog överklagandet den 19 november " +
+      "2026 i mål 3339-26.",
     resultat: {
       heading: "Maskningen i de två handlingsklasserna",
       note:
@@ -332,8 +331,8 @@ export const sv: Copy = {
         "län, djurslag och år, levererade den 21 augusti 2026 efter beskedet " +
         "att den uppgiften inte gick att få ut per län. Korsningen mellan " +
         "avisering och brist avslogs i beslut, med skälet att den kräver " +
-        "bearbetning utöver rutinbetonade åtgärder, och avslaget är " +
-        "överklagat.",
+        "bearbetning utöver rutinbetonade åtgärder. Kammarrätten i " +
+        "Jönköping avslog överklagandet den 19 november 2026.",
       reading:
         "Tabellen bär två tal per län och år. Andelen oanmälda räknas över " +
         "alla kontrolltyper, eftersom varje rapport avser alla " +
@@ -464,7 +463,7 @@ export const sv: Copy = {
       heading: "Vad sidan inte visar",
       items: [
         "Handlingarna själva. De innehåller personuppgifter och publiceras aldrig; förteckningen med kontrollsumma per fil står på sidan Handlingar.",
-        "Något påstående om att en myndighet brutit mot lag. Rättsläget är oavgjort och Högsta förvaltningsdomstolen har inte prövat frågan. Fyra beslut är överklagade, och det första avgjordes den 23 oktober 2026: Kammarrätten i Stockholm avslog överklagandet av Gotlands beslut och fann ingen anledning att göra någon annan bedömning än länsstyrelsens. Tre mål är oavgjorda.",
+        "Något påstående om att en myndighet brutit mot lag. Rättsläget är oavgjort och Högsta förvaltningsdomstolen har inte prövat frågan. Fyra beslut är överklagade och två är avgjorda, båda med avslag. Den 23 oktober 2026 avslog Kammarrätten i Stockholm överklagandet av Gotlands beslut och fann ingen anledning att göra någon annan bedömning än länsstyrelsens. Den 19 november 2026 avslog Kammarrätten i Jönköping överklagandet av Jordbruksverkets avslag i begäran C och fann inte anledning att ifrågasätta Jordbruksverkets uppgift om att uppgifterna inte kan tas fram med rutinbetonade åtgärder. Två mål är oavgjorda.",
         "Tre län som avstod från kopiorna sedan en avgift kvarstod efter avsmalningen. De bär en avgiftsuppgift men inga dokument i maskningsmätningen, och bortfallet räknas aldrig som ett utlämnande eller som ett avslag.",
         "Gris som jämförelse. Sexton dokument har gris som dominerande djurslag, utspridda på tio län, så inget län har underlag på båda sidor.",
         "Vad ett dokument är när en myndighet buntar flera i en fil. Måttet räknar den levererade filen, och två av materialets 343 filer rymmer fem handlingar var. Den ena är Norrbottens leverans i klass B, som därför står på ett dokument där länet lämnade ut fem beslut; andelen maskade påverkas inte, eftersom alla fem är omaskade. Den andra ligger utanför klassernas tal.",
@@ -796,8 +795,8 @@ export const sv: Copy = {
             "myndigheten ingår inte i maskningsmätningen. Uttaget " +
             "levererades i två delar, den andra som 336 rapporter om " +
             "aviseringen per län, djurslag och år; korsningen mellan " +
-            "avisering och brist avslogs, och avslaget är överklagat och " +
-            "prövas av Kammarrätten i Jönköping som mål 3339-26. Talen " +
+            "avisering och brist avslogs, och Kammarrätten i Jönköping " +
+            "avslog överklagandet den 19 november 2026 i mål 3339-26. Talen " +
             "står på sidan Sverige.",
         },
       },
@@ -882,11 +881,12 @@ export const sv: Copy = {
     domstolar: {
       heading: "Domstolarna",
       note:
-        "Fyra av besluten om maskning är överklagade, och kammarrätternas egna " +
-        "meddelanden i de målen hör till samma korrespondenslogg som " +
-        "myndigheternas. De bär inga maskningstal, eftersom en domstol inte är " +
-        "mätt här. Målen redovisas som pågående; ett pågående mål skjuter inte " +
-        "upp publiceringen.",
+        "Fyra beslut är överklagade: tre om maskning och Jordbruksverkets " +
+        "avslag i begäran C. Kammarrätternas egna meddelanden i de målen hör " +
+        "till samma korrespondenslogg som myndigheternas. De bär inga " +
+        "maskningstal, eftersom en domstol inte är mätt här. Två mål är " +
+        "avgjorda och två pågår, och ett pågående mål skjuter inte upp " +
+        "publiceringen.",
     },
     deliveries: {
       heading: "Levererade handlingar",

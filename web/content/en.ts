@@ -120,10 +120,9 @@ export const en: Copy = {
       "verbatim beside the figures on the Swedish page Handlingar, and a " +
       "missing reply is written out as a missing reply. The refusal by the " +
       "Swedish Board of Agriculture of the cross-tabulation in request C, " +
-      "notice status against deficiency, is under appeal " +
-      "before the Administrative Court of Appeal in Jönköping, " +
-      "registered on 10 September 2026 as case 3339-26 and not yet " +
-      "decided.",
+      "notice status against deficiency, was tried by the Administrative " +
+      "Court of Appeal in Jönköping, which rejected the appeal on 19 " +
+      "November 2026 in case 3339-26.",
     resultat: {
       heading: "Redaction in the two document classes",
       note:
@@ -281,8 +280,8 @@ export const en: Copy = {
         "delivered on 21 August 2026 after first stating that the figure " +
         "could not be produced per county. The cross between notice and " +
         "deficiency was refused in a decision, on the ground that it would " +
-        "take processing beyond routine measures, and the refusal is under " +
-        "appeal.",
+        "take processing beyond routine measures. The Administrative Court " +
+        "of Appeal in Jönköping rejected the appeal on 19 November 2026.",
       reading:
         "The table carries two figures per county and year. The unannounced " +
         "share is taken over all inspection types, because every report " +
@@ -417,7 +416,7 @@ export const en: Copy = {
       heading: "What this page does not show",
       items: [
         "The documents themselves. They contain personal data and are never published; the listing with a checksum per file is on the Swedish page Handlingar.",
-        "Any claim that an authority has broken the law. The law is unsettled and the Supreme Administrative Court has not decided the question. Four decisions were appealed, and the first was decided on 23 October 2026: the Administrative Court of Appeal in Stockholm rejected the appeal against Gotland's decision and found no reason to depart from the county's own assessment. Three are undecided.",
+        "Any claim that an authority has broken the law. The law is unsettled and the Supreme Administrative Court has not decided the question. Four decisions were appealed and two are decided, both rejected. On 23 October 2026 the Administrative Court of Appeal in Stockholm rejected the appeal against Gotland's decision and found no reason to depart from the county's own assessment. On 19 November 2026 the Administrative Court of Appeal in Jönköping rejected the appeal against the Board of Agriculture's refusal in request C and found no reason to question the Board's statement that the figures cannot be produced with routine measures. Two are undecided.",
         "Three counties that declined the copies once a fee remained after the narrowing. They carry a fee figure but no documents in the redaction measure, and the loss is never counted as a release or as a refusal.",
         "Pigs as a comparison. Sixteen documents have pigs as their dominant animal, spread across ten counties, so no county has material on both sides.",
         "What a document is when an authority bundles several into one file. The measure counts the delivered file, and two of the 343 files hold five documents each. One is Norrbotten's class B delivery, which therefore stands at one document where the county released five decisions; the redaction share is unaffected, since all five are unredacted. The other sits outside the class figures.",

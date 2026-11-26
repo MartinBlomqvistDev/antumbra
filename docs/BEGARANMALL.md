@@ -940,7 +940,13 @@ den beskrivs inte som lagbrytare, eftersom prejudikat saknas.
    stycket TF är verifierad ordagrant, men om just korstabellen i C kan tas fram
    rutinbetonat beror på registrets uttagsverktyg, och det kan bara myndigheten
    svara på. Bedömningen att en fältkorstabell är rutinbetonad är ett antagande;
-   faller det avgörs frågan i kammarrätt via P9.
+   faller det avgörs frågan i kammarrätt via P9. *Tillägg 2026-11-26:*
+   Kammarrätten i Jönköping avslog överklagandet den 19 november 2026 i mål
+   3339-26 och fann *"inte anledning att ifrågasätta"* Jordbruksverkets uppgift
+   att korsningen inte kan tas fram med rutinbetonade åtgärder. Antagandet föll
+   alltså för korsningen i dess mest omfattande form. Den enklare formen, utan
+   uppgift om checklista, prövades inte i någon instans. Underlaget står i
+   `docs/VERIFIERAT.md`.
 4. **Grunden för maskning av kontrollpersonals namn.** 9 b § OSF ger sekretess i
    personaladministrativ verksamhet för länsstyrelsepersonal i
    djurskyddskontroll. Om den grunden, eller någon annan, bär namnmaskning i
