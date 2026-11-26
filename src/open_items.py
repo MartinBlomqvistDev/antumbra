@@ -482,6 +482,34 @@ def denominator_track(rows: list[dict]) -> dict[str, list[dict]]:
     return track
 
 
+# A request made after the collection closed, outside the 43: tillämpningsnot
+# 11. Its flag in begaran keeps its events off request C's track, which reached
+# its final status in September and would otherwise reopen on the first reply,
+# and keeps its response time from ever being read beside the 43.
+AFTER_CLOSE = frozenset({"C-rutin"})
+
+
+def is_after_close(row: dict) -> bool:
+    """Whether an event belongs to a request made after the collection closed."""
+    return row["begaran"] in AFTER_CLOSE
+
+
+def after_close_lines(rows: list[dict]) -> list[str]:
+    """The requests made after the collection closed, one line each."""
+    tracks: dict[tuple[str, str], list[dict]] = {}
+    for row in rows:
+        if is_after_close(row):
+            tracks.setdefault((row["myndighet"], row["begaran"]), []).append(row)
+    if not tracks:
+        return []
+    lines = ["", "EFTER INSAMLINGEN, tillämpningsnot 11, utanför de 43"]
+    for (authority, flag), events in sorted(tracks.items()):
+        events = sorted(events, key=lambda e: (e["datum"], e["klockslag"]))
+        last = events[-1]
+        lines.append(f"  {authority} {flag}: senast {last['handelse']} {last['datum']}")
+    return lines
+
+
 def by_request(rows: list[dict]) -> dict[tuple[str, str], list[dict]]:
     """Events per request, expanding rows that cover more than one class.
 
@@ -493,7 +521,12 @@ def by_request(rows: list[dict]) -> dict[tuple[str, str], list[dict]]:
     """
     tracks: dict[tuple[str, str], list[dict]] = {}
     for row in rows:
-        if row["myndighet"] in NOT_A_REQUEST or is_p11(row) or is_p12(row):
+        if (
+            row["myndighet"] in NOT_A_REQUEST
+            or is_p11(row)
+            or is_p12(row)
+            or is_after_close(row)
+        ):
             continue
         for klass in row["begaran"].split("+"):
             tracks.setdefault((row["myndighet"], klass), []).append(row)
@@ -811,6 +844,7 @@ def report(rows: list[dict], today: date) -> list[str]:
     lines.extend(publication_lines(rows, today))
 
     lines.extend(denominator_lines(rows, today))
+    lines.extend(after_close_lines(rows))
 
     cases = running_cases()
     if cases:

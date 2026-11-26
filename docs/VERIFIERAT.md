@@ -3666,6 +3666,27 @@ skrevs tidigare bara till terminalen; steg 28 skriver dem nu till
 `data/oanmald_samband.jsonl`, och sidan läser dem därifrån. En invariant håller
 exporten mot båda filerna.
 
+## Förordning (EU) 2017/625 om offentlig kontroll, läst 2026-11-26
+
+Läst i fulltext på EUR-Lex, svensk språkversion, i originaltexten (CELEX
+32017R0625) och i den konsoliderade versionen av den 5 januari 2025 (CELEX
+02017R0625-20250105). Artikel 9.4 och artikel 1.2 f har samma lydelse i båda.
+
+**Tillämpningsområdet, artikel 1.2, ordagrant:** "Denna förordning ska tillämpas på offentlig kontroll som utförs för att verifiera efterlevnaden av bestämmelser, oavsett om de har fastställts på unionsnivå eller av medlemsstaterna, för tillämpning av unionslagstiftningen, på följande områden:" Punkt f lyder
+ordagrant: "Djurskyddskrav."
+
+**Artikel 9.4, ordagrant:** "Offentlig kontroll ska utföras utan föranmälan, utom då en föranmälan är nödvändig och vederbörligen motiverad för att offentlig kontroll ska kunna utföras. Vad gäller offentlig kontroll på aktörens begäran får den behöriga myndigheten avgöra om de offentliga kontrollerna ska utföras med eller utan föranmälan. Offentlig kontroll med föranmälan ska inte utgöra något hinder för offentlig kontroll utan föranmälan."
+
+**Skäl 33, ordagrant:** "För att de offentliga kontrollernas verkningsfullhet inte ska äventyras vid verifieringen av efterlevnaden bör kontrollerna utföras utan föranmälan, såvida inte en föranmälan är absolut nödvändig för de kontroller som ska utföras (t.ex. vid offentliga kontroller på slakterier under pågående slakt som kräver att personal från eller företrädare för de behöriga myndigheterna ständigt eller regelbundet befinner sig i aktörens lokaler) eller den offentliga kontrollverksamheten är av sådan art att föranmälan krävs (vilket särskilt gäller vid revision)."
+
+**Vad det gör med mätningen.** Andelen oanmälda bland rutinkontrollerna läses
+mot förordningens huvudregel. Förordningen tillåter föranmälan när den är
+nödvändig och vederbörligen motiverad, och registeruttaget visar inte skälen för
+någon enskild kontroll. Ett tal beskriver därför hur ofta föranmälan används,
+och ingenting om huruvida den var motiverad. Om en enskild kontroll gäller krav
+inom förordningens tillämpningsområde går inte heller att se i uttaget. Ingen
+myndighet beskrivs som att den avviker från förordningen.
+
 ## Dom i Kammarrätten i Jönköping, mål 3339-26, verifierad 2026-11-26
 
 Kammarrätten i Jönköping meddelade dom den 19 november 2026 i mål 3339-26.

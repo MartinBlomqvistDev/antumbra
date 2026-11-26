@@ -1614,3 +1614,39 @@ mellan länen.
 **Vad avsteget kostar.** Den förregistrerade jämförelsen inom län mellan
 oanmälda och föranmälda kontroller förblir oprövad, och det står i
 redovisningen.
+
+### Tillämpningsnot 11, 2026-11-26: en begäran efter insamlingen, förregistrerad
+
+**Bakgrund.** Andelen oanmälda kontroller följer kontrollmixen, och andelen
+oanmälda bland rutinkontrollerna finns bara som ett spann; båda står i
+`docs/VERIFIERAT.md`. Jordbruksverkets rapporter bär fältet Kontrolltypgrupp,
+i de 336 rapporterna satt till "Alla kontrolltypgrupper". Förordning (EU)
+2017/625 har oanmäld kontroll som huvudregel i artikel 9.4, ordagrant återgiven
+i samma fil.
+
+**Begäran.** Samma rapporter för nötkreatur, 2024 och 2025, per län och för
+aviserade respektive oaviserade kontroller, med kontrolltypgruppen satt till
+rutinkontroller: 84 rapporter.
+
+**Status i protokollet.** Begäran står utanför de 43 och flaggas `C-rutin` i
+loggen och i registren, så att den aldrig hamnar på begäran C:s avslutade spår.
+Dess svarstid ingår inte i något mått och jämförs aldrig med huvudutskickets.
+Ett avgiftsbesked besvaras som P5 med budget noll. Ett avslag publiceras som det
+står och överklagas inte, och ett besked om att gruppen inte går att välja är ett
+svar. Talen är Jordbruksverkets egna, så beslut 0c i `docs/PUBLICERING.md`
+gäller: inga brev till länen.
+
+**Förregistrerat före utskicket.**
+
+1. För varje län och år ska den exakta andelen oanmälda bland rutinkontrollerna
+   ligga inom spannet i `data/kontrollmix.jsonl`. Ligger ett tal utanför håller
+   inte antagandet att dubbletterna i excelfilen fördelar sig jämnt mellan
+   kontrolltyperna, och det redovisas för det länet.
+2. Den nationella andelen oanmälda bland rutinkontroller redovisas för båda
+   åren, bredvid Jordbruksverkets egna riksiffror för alla kontroller.
+3. Andelarna publiceras per län med antalet kontroller bredvid och utan
+   intervall, eftersom rapporterna är en totalräkning. Inget län beskrivs som att
+   det avviker från förordningen, eftersom uppgifterna inte visar skälen för en
+   föranmälan.
+4. Spannet på sidan Sverige ersätts av de exakta talen där de finns, och spannet
+   står kvar i datafilen.
