@@ -8090,6 +8090,20 @@
           "storlek": 4857,
           "kalla": "data/p12_avsant/jordbruksverket.txt, arkiverad vid avsändningen och kontrollerad mot sha256 27538a98491ba556325d6016558e2f5d4499a071e59fc5b1b7ae7749b7fde726 i data/p12_avsant_manifest.jsonl. Arkivet skrevs i samma åtgärd som brevet gick och är därför starkare bevis än en omhämtning ur Sent.",
           "kodarkiv": "data/p12_avsant/jordbruksverket.txt"
+        },
+        {
+          "datum": "2026-11-26",
+          "klockslag": "11:18:15",
+          "myndighet": "Jordbruksverket",
+          "begaran": "C-rutin",
+          "mottagare": "funktionsbrevlåda",
+          "handelse": "avsändning",
+          "amnesrad": "Re: Begärda hanlingar",
+          "meddelande": "1a2175cea26c7707",
+          "text": "Hej!\n\nTack igen för materialet i augusti. Jag har en ny och avgränsad begäran som bygger på samma rapporter.\n\nDe 336 rapporterna ni skickade den 21 augusti anger alla kontrolltypgrupp \"Alla kontrolltypgrupper\". Jag begär samma rapporter för nötkreatur, 2024 och 2025, per län och för aviserade respektive oaviserade kontroller. Skillnaden är att kontrolltypgruppen är satt till rutinkontroller. Det blir 84 rapporter.\n\nKan kontrolltypgruppen inte väljas, eller kan rapporterna av något annat skäl inte tas fram med rutinbetonade åtgärder, räcker det med ett besked.\n\nJag önskar rapporterna i elektronisk form, som förra gången. Om en avgift tas ut önskar jag besked om beloppet innan rapporterna skickas.\n\nMed vänliga hälsningar,\nMartin Blomqvist\ncm.blomqvist@gmail.com",
+          "utelamnat": "den citerade historiken under mitt meddelande",
+          "storlek": 101806,
+          "kalla": "Gmail, meddelandets plaintext-del. Inget råsvar är arkiverat: raden är byggd ur nyttolasten vid hämtningen, och meddelande-id är det som gör den kontrollerbar mot brevlådan."
         }
       ]
     }
