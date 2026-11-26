@@ -13,17 +13,12 @@ was announced, and the count. The county is read from inside the file rather
 than from the file name, because one file name spells the county letter in lower
 case and a name is a weaker source than the report's own header.
 
-**The number is checklist uses, and the report says so.** The single figure
-each report carries is labelled "Antal gånger checklista använd", which is not
-a number of
-controls, so it is stored under that name. Whether the two are the same is not
-stated anywhere in the delivery, and the question has not been put to the
-authority. The evidence
-so far says they behave alike: the row level extract holds one row per animal
-keeper, and if a checklist were used once per keeper the two sources would agree
-instead of the extract running five to six per cent higher. That is an argument,
-not a confirmation, and the field keeps the authority's own word until there is
-one.
+**The number counts inspections, in the authority's own words.** The single
+figure each report carries is labelled "Antal gånger checklista använd", and
+the Board's mails say what that is: the checklist is the species, "vilket
+djurslag (checklista) som kontrollerats" on 26 August, and the totals it gave as
+inspections on 14 August equal the reports' sums. The field keeps the label's
+name, `anvandningar`, so that the dataset does not change under its readers.
 
 **The grouping is not crossed with anything.** Every report says
 "Alla kontrolltypgrupper", so the announced dimension arrives per county,

@@ -289,8 +289,8 @@ export const en: Copy = {
         "inspections, because five inspection types carry the outcome in " +
         "their own name, such as complaint with deficiencies, and would let " +
         "the mix of inspection types decide a county's deficiency share. " +
-        "The counts beside each share are its basis: uses of the checklist " +
-        "for the notice status, keeper rows for the deficiency.",
+        "The counts beside each share are its basis: inspections for the " +
+        "notice status, keeper rows for the deficiency.",
       hypothesis:
         "The hypothesis was written before any request went out: " +
         "unannounced inspections find deficiencies more often than announced " +
@@ -313,7 +313,6 @@ export const en: Copy = {
         "The deficiency flag sits on the inspection. An inspection covering several species can carry a deficiency found in an animal other than the one the row is counted under.",
         "The difference in deficiency share between unannounced and announced inspections within the same county cannot be computed, because the notice status was never crossed with the deficiency in the extract.",
         "No intervals are shown here, because the rows are not independent inspections. Two counties with different shares are not to be read as separated just because the figures differ.",
-        "The figure in the reports is labelled Antal gånger checklista använd, the number of times a checklist was used. The delivery does not say whether that equals the number of inspections. The Board's explanation of 24 August, that the spreadsheet has one row per animal keeper, points that way, but the question has not been put to the Board.",
         "The mix is counted in keeper rows from the spreadsheet and the notice status from the reports. The range for routine inspections assumes the duplicated rows are spread evenly across inspection types, which cannot be checked here.",
       ],
       mix: {

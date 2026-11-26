@@ -339,8 +339,8 @@ export const sv: Copy = {
         "kontrolltypgrupper. Andelen med brist räknas över rutinkontroller, " +
         "eftersom fem kontrolltyper bär utfallet i sitt eget namn, till " +
         "exempel klagomål med brister, och skulle låta kontrolltypsmixen " +
-        "avgöra länets bristandel. Talen bredvid är underlaget: användningar " +
-        "av checklistan för aviseringen, djurhållarrader för bristen.",
+        "avgöra länets bristandel. Talen bredvid är underlaget: kontroller " +
+        "för aviseringen, djurhållarrader för bristen.",
       hypothesis:
         "Hypotesen skrevs innan någon begäran gick: oanmälda kontroller ger " +
         "oftare konstaterade brister än föranmälda, och andelen oanmälda " +
@@ -362,7 +362,6 @@ export const sv: Copy = {
         "Bristflaggan sitter på kontrollen. En kontroll som rör flera djurslag kan bära en brist som gäller ett annat djur än det raden räknas på.",
         "Skillnaden i bristandel mellan oanmälda och föranmälda kontroller inom samma län går inte att räkna, eftersom aviseringen aldrig korsades med bristen i uttaget.",
         "Inga intervall redovisas här, eftersom raderna inte är oberoende kontroller. Två län med olika andel ska inte läsas som åtskilda bara för att talen skiljer sig.",
-        "Rapporternas tal heter i filen Antal gånger checklista använd. Om det är samma sak som antalet kontroller står inte i leveransen. Jordbruksverkets förklaring den 24 augusti, att excelfilen har en rad per djurhållare, talar för det, men frågan är inte ställd.",
         "Kontrollmixen räknas på djurhållarrader ur excelfilen och aviseringen på rapporterna. Spannet för rutinkontroller förutsätter att dubbletterna fördelar sig jämnt mellan kontrolltyperna, och det går inte att kontrollera här.",
       ],
       mix: {

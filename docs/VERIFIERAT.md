@@ -2354,10 +2354,16 @@ per djurhållare skulle de två källorna stämma överens i stället för att u
 ligger 5 till 6 procent högre. Det är ett argument, och något besked har inte lämnats, så fältet
 i `data/foranmalda.jsonl` heter `anvandningar` tills det finns ett.
 
-*Rättelse 2026-11-26:* frågan är inte ställd. Brevet den 22 augusti 09:20 frågade
-om två excelblad var fullständiga och om aviseringsuppgiften saknades för en del
-kontroller, och ingen av frågorna gäller enheten. Påståendet att frågan var ställd
-stod också på sidan Sverige från den 30 oktober och i steg 27, och är rättat där.
+*Rättelse 2026-11-26:* frågan behövde aldrig ställas, och påståendet att den var
+ställd var fel. Svaret står i Jordbruksverkets egna mejl. Checklistan är
+djurslaget, ordagrant den 26 augusti: *"däremot finns det information om vilket
+djurslag (checklista) som kontrollerats"*. Den 14 augusti redovisar myndigheten
+summorna som kontroller, ordagrant *"Nötkreatur: Antal föranmälda 1 855 st, antal
+ej föranmälda 913 st kontroller"*, och de är rapporternas summa för nötkreatur
+2025. Antal gånger checklista använd är alltså antal kontroller av djurslaget.
+Fältet heter fortfarande `anvandningar`, så att datasetet inte ändras. Sidan
+Sverige och steg 27 sade från den 30 oktober att frågan var obesvarad, och båda
+är rättade.
 Brevet självt saknades i protokollloggen och därmed i registret över utgående
 brev; båda bär det nu.
 

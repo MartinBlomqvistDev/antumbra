@@ -20,7 +20,7 @@ outside routine was unannounced; the ceiling assumes none of them was. The range
 is often wide, and it is reported as a range.
 
 **The units differ, and one assumption is carried openly.** The mix is counted
-in keeper rows and the notice status in checklist uses, the extract running five
+in keeper rows and the notice status in inspections, the extract running five
 to six per cent higher for cattle. The routine share is therefore taken from the
 extract and applied to the reports' total, which assumes the duplicated rows are
 spread evenly across inspection types. That cannot be checked here.
