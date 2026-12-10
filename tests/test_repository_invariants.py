@@ -747,6 +747,37 @@ class TestNoPersonalDataIsCommitted:
                 text = letter["text"] or ""
                 assert not day.search(text), (authority["namn"], letter["datum"])
 
+    def test_the_export_carries_the_routine_reports(self):
+        """The exact routine share on the page is the one step 55 wrote.
+
+        Tillämpningsnot 11 pre-registered that the exact share replaces the
+        range on the Sweden page. A cell that kept the range, or showed a share
+        the reports do not give, would publish a figure nobody received.
+        """
+        export = ROOT / "web" / "public" / "data" / "sverige.json"
+        routine = ROOT / "data" / "rutin_oanmalda.jsonl"
+        if not export.exists():
+            return
+        mix = json.loads(export.read_text("utf-8"))["register"]["mix"]
+        rows = [
+            json.loads(line) for line in routine.read_text("utf-8").splitlines() if line
+        ]
+        assert len(rows) == 42
+        for row in rows:
+            cell = next(
+                c
+                for c in mix["lan"]
+                if row["myndighet"].startswith(c["namn"]) and c["ar"] == row["ar"]
+            )
+            assert cell["rutin_oaviserade"] == row["oaviserade"], row
+            assert cell["rutin_andel_oanmalda"] == row["andel_oanmalda"], row
+        national = {r["ar"]: r for r in mix["rutin"]["nationellt"]}
+        assert (
+            sum(r["oaviserade"] for r in rows if r["ar"] == 2024)
+            == national[2024]["oaviserade"]
+        )
+        assert mix["rutin"]["celler"] == 42
+
     def test_the_export_carries_the_inspection_mix(self):
         """The chart and its table show what step 54 wrote, and every range holds.
 

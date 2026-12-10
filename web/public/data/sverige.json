@@ -1,5 +1,5 @@
 {
-  "byggd": "2026-11-26",
+  "byggd": "2026-12-10",
   "p12": {
     "avsant": "2026-10-02",
     "svar_senast": "2026-10-23",
@@ -170,6 +170,19 @@
           "text": "Bifogat detta e-postmeddelande finns dokument med viktig information från en domstol eller en nämnd inom Sveriges Domstolar.\n\nVad behöver jag göra?\nLäs bifogade dokument så snart som möjligt. Där står vad du ska göra och om du ska göra det senast ett visst datum.\n\nI vissa dokument kan du bli uppmanad att bekräfta att du tagit emot dem. I så fall finns det också anvisningar för hur du kan göra detta. Det är viktigt att snarast kontrollera ifall du ska bekräfta mottagandet.\n\nPersonuppgifter\nDu kan läsa om vår behandling av personuppgifter och om dina rättigheter på www.domstol.se/personuppgifter.\n\nHar du frågor?\nKontakta aktuell domstol eller nämnd – kontaktuppgifter finns på https://www.kammarrattenijonkoping.domstol.se och i bifogade dokument. Du kan också svara på detta e-postmeddelande. Ange alltid målnummer vid kontakt.\n\nMålnummer: 3339-26\nDokument: DOM, 2026-11-19\nDelg nr: 47491X26758266FD\n\nVänliga hälsningar\n\nSveriges Domstolar\n\nAttached to this e-mail, you will find one or more documents containing important information from a court or board that forms part of the Swedish Court System.\n\nWhat do I need to do?\nPlease read these documents as soon as possible. Within the documents you will find instructions regarding what actions you are required to take and by what date. In certain cases, you are required to actively confirm that you have received the documents. If confirmation is required, please follow the instructions given. It is important that you check as soon as possible whether a confirmation is required.\n\nYour personal data\nFor more information regarding the processing of your personal data please visit our website www.domstol.se/personuppgifter.\n\nDo you have any questions or need more information?\nPlease feel free to contact the court or the board directly. Contact information may be found at https://www.kammarrattenijonkoping.domstol.se, or within the documents attached to this e-mail. It is also possible to reply to this e-mail.\n\nWhen contacting the court or board, please state the case number.\n\nCase number: 3339-26\nDocument: DOM, 2026-11-19\nService number: 47491X26758266FD\n\nKind regards\nThe Swedish Court System",
           "bilagor": "ett kontrollmeddelande om förenklad delgivning daterat 2026-11-24 följt av domen på nytt, som en PDF på sju sidor, 516 915 byte, sha256 a832487bc73608410a1fdc42aa9db1c1ea4d0ad8089e4095de93fab17f4eb2ed, förtecknad i data/leveranser_manifest.jsonl; domens sex sidor har samma text som PDF:en den 23 november",
           "utelamnat": "Följebrevet är ordagrant detsamma som meddelandet den 23 november, eftersom handling och delgivningsnummer är desamma. Kontrollmeddelandet namnger en handläggare vid domstolen, och namnet återges inte, enligt ADR-0018",
+          "kalla": "Gmail, meddelandets plaintext-del"
+        },
+        {
+          "datum": "2026-12-10",
+          "klockslag": "11:25:53",
+          "myndighet": "Kammarrätten i Jönköping",
+          "avsandare": "funktionsbrevlåda",
+          "roll": "registrator",
+          "amnesrad": "Jönköping KR 3249-26 Dom 2026-12-07",
+          "meddelande": "1a25f7d067973508",
+          "text": "Hej,\n\nVänligen se bifogat.\n\nMed vänlig hälsning\nRegistrator\nKammarrätten i Jönköping\n\n036-15 68 00 * kammarrattenijonkoping@dom.se * Postadress: Box 2203, 550 02 Jönköping * Besöksadress: Hamngatan 11 * Kammarrätten i Jönköpings webbplats\n\nSå behandlar vi personuppgifter",
+          "bilagor": "domen i mål 3249-26, meddelad 2026-12-07, som PDF, 240 380 byte, sha256 87c8f0734bf99496fc47b27646037331310a55e8109efec821b3543b86e78883, förtecknad i data/leveranser_manifest.jsonl",
+          "utelamnat": "länkmålen bakom texten. Signaturen är registraturens och ingen person namnges. Målet är överklagandet av Länsstyrelsen i Kalmars beslut dnr 6666-2026, och avsändaren är domstolen",
           "kalla": "Gmail, meddelandets plaintext-del"
         }
       ]
@@ -7905,6 +7918,19 @@
           "bilagor": null,
           "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; den citerade historiken under meddelandet; myndighetens bildsignatur. Manuellt mottagningsbesked på P12-paketet från djurvälfärdsenhetens funktionsbrevlåda. Signaturen är enhetens och ingen person namnges. Ingen fråga ställs och inget besked om innehållet lämnas, så P12:s svarstid löper oförändrad till 2026-10-23. Under meddelandet står hela P12-paketet citerat, och det är utelämnat med den citerade historiken; paketet publiceras i sin helhet som avsänt",
           "kalla": "Gmail, meddelandets plaintext-del"
+        },
+        {
+          "datum": "2026-12-08",
+          "klockslag": "10:53:57",
+          "myndighet": "Jordbruksverket",
+          "avsandare": "funktionsbrevlåda",
+          "roll": null,
+          "amnesrad": "Begärda handlingar",
+          "meddelande": "1a255130dc725aef",
+          "text": "Hej Martin,\n\nHär kommer de 84 filerna som du begärt.\n\nMed vänlig hälsning\nDjurvälfärdsenheten\n\nDjurvälfärdsenheten\nJordbruksverket\nTfn 0771-223 223\nwww.jordbruksverket.se",
+          "bilagor": "84 rapporter som xlsx genom Filskick, en per län, år och avisering, för nötkreatur och kontrolltypgruppen Normalkontroll; arkiverade under data/leveranser/jordbruksverket_C_rutin/ och förtecknade med sha256 i leveransmanifestet",
+          "utelamnat": "filskicktjänstens förteckning över filerna och dess länk. Signaturen är Djurvälfärdsenhetens och ingen person namnges. Svar på begäran C-rutin den 26 november 2026, utanför de 43. Filnamnen och talen står i data/rutin_oanmalda.jsonl",
+          "kalla": "Gmail, meddelandets plaintext-del"
         }
       ],
       "utgaende": [
@@ -9795,7 +9821,11 @@
           "andel_oanmalda": 0.6129,
           "rutinkontroller_skattade": 19.0,
           "oanmalda_bland_rutin_min": 0.3684,
-          "oanmalda_bland_rutin_max": 1.0
+          "oanmalda_bland_rutin_max": 1.0,
+          "rutin_aviserade": 11,
+          "rutin_oaviserade": 8,
+          "rutin_andel_oanmalda": 0.4211,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "dalarna",
@@ -9812,7 +9842,11 @@
           "andel_oanmalda": 0.3788,
           "rutinkontroller_skattade": 46.0,
           "oanmalda_bland_rutin_min": 0.1087,
-          "oanmalda_bland_rutin_max": 0.5435
+          "oanmalda_bland_rutin_max": 0.5435,
+          "rutin_aviserade": 39,
+          "rutin_oaviserade": 7,
+          "rutin_andel_oanmalda": 0.1522,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "gotland",
@@ -9829,7 +9863,11 @@
           "andel_oanmalda": 0.2537,
           "rutinkontroller_skattade": 48.0,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 0.3542
+          "oanmalda_bland_rutin_max": 0.3542,
+          "rutin_aviserade": 45,
+          "rutin_oaviserade": 3,
+          "rutin_andel_oanmalda": 0.0625,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "gavleborg",
@@ -9846,7 +9884,11 @@
           "andel_oanmalda": 0.2466,
           "rutinkontroller_skattade": 59.2,
           "oanmalda_bland_rutin_min": 0.0708,
-          "oanmalda_bland_rutin_max": 0.3041
+          "oanmalda_bland_rutin_max": 0.3041,
+          "rutin_aviserade": 52,
+          "rutin_oaviserade": 7,
+          "rutin_andel_oanmalda": 0.1186,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "halland",
@@ -9863,7 +9905,11 @@
           "andel_oanmalda": 0.5536,
           "rutinkontroller_skattade": 43.6,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 1.0
+          "oanmalda_bland_rutin_max": 1.0,
+          "rutin_aviserade": 39,
+          "rutin_oaviserade": 5,
+          "rutin_andel_oanmalda": 0.1136,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "jamtland",
@@ -9880,7 +9926,11 @@
           "andel_oanmalda": 0.3125,
           "rutinkontroller_skattade": 57.0,
           "oanmalda_bland_rutin_min": 0.0351,
-          "oanmalda_bland_rutin_max": 0.4386
+          "oanmalda_bland_rutin_max": 0.4386,
+          "rutin_aviserade": 42,
+          "rutin_oaviserade": 15,
+          "rutin_andel_oanmalda": 0.2632,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "jonkoping",
@@ -9897,7 +9947,11 @@
           "andel_oanmalda": 0.3333,
           "rutinkontroller_skattade": 98.0,
           "oanmalda_bland_rutin_min": 0.0405,
-          "oanmalda_bland_rutin_max": 0.4798
+          "oanmalda_bland_rutin_max": 0.4798,
+          "rutin_aviserade": 83,
+          "rutin_oaviserade": 16,
+          "rutin_andel_oanmalda": 0.1616,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "kalmar",
@@ -9914,7 +9968,11 @@
           "andel_oanmalda": 0.2803,
           "rutinkontroller_skattade": 86.8,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 0.4264
+          "oanmalda_bland_rutin_max": 0.4264,
+          "rutin_aviserade": 88,
+          "rutin_oaviserade": 2,
+          "rutin_andel_oanmalda": 0.0222,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "kronoberg",
@@ -9931,7 +9989,11 @@
           "andel_oanmalda": 0.437,
           "rutinkontroller_skattade": 104.0,
           "oanmalda_bland_rutin_min": 0.2692,
-          "oanmalda_bland_rutin_max": 0.5673
+          "oanmalda_bland_rutin_max": 0.5673,
+          "rutin_aviserade": 74,
+          "rutin_oaviserade": 29,
+          "rutin_andel_oanmalda": 0.2816,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "norrbotten",
@@ -9948,7 +10010,11 @@
           "andel_oanmalda": 0.2833,
           "rutinkontroller_skattade": 25.8,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 0.6577
+          "oanmalda_bland_rutin_max": 0.6577,
+          "rutin_aviserade": 26,
+          "rutin_oaviserade": 1,
+          "rutin_andel_oanmalda": 0.037,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "skane",
@@ -9965,7 +10031,11 @@
           "andel_oanmalda": 0.6741,
           "rutinkontroller_skattade": 40.1,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 1.0
+          "oanmalda_bland_rutin_max": 1.0,
+          "rutin_aviserade": 42,
+          "rutin_oaviserade": 2,
+          "rutin_andel_oanmalda": 0.0455,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "stockholm",
@@ -9982,7 +10052,11 @@
           "andel_oanmalda": 0.1077,
           "rutinkontroller_skattade": 59.2,
           "oanmalda_bland_rutin_min": 0.0199,
-          "oanmalda_bland_rutin_max": 0.1183
+          "oanmalda_bland_rutin_max": 0.1183,
+          "rutin_aviserade": 56,
+          "rutin_oaviserade": 3,
+          "rutin_andel_oanmalda": 0.0508,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "sodermanland",
@@ -9999,7 +10073,11 @@
           "andel_oanmalda": 0.3882,
           "rutinkontroller_skattade": 49.0,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 0.6735
+          "oanmalda_bland_rutin_max": 0.6735,
+          "rutin_aviserade": 43,
+          "rutin_oaviserade": 6,
+          "rutin_andel_oanmalda": 0.1224,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "uppsala",
@@ -10016,7 +10094,11 @@
           "andel_oanmalda": 0.1837,
           "rutinkontroller_skattade": 39.0,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 0.2308
+          "oanmalda_bland_rutin_max": 0.2308,
+          "rutin_aviserade": 38,
+          "rutin_oaviserade": 1,
+          "rutin_andel_oanmalda": 0.0256,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "varmland",
@@ -10033,7 +10115,11 @@
           "andel_oanmalda": 0.4277,
           "rutinkontroller_skattade": 102.7,
           "oanmalda_bland_rutin_min": 0.0359,
-          "oanmalda_bland_rutin_max": 0.7206
+          "oanmalda_bland_rutin_max": 0.7206,
+          "rutin_aviserade": 82,
+          "rutin_oaviserade": 24,
+          "rutin_andel_oanmalda": 0.2264,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "vasterbotten",
@@ -10050,7 +10136,11 @@
           "andel_oanmalda": 0.2016,
           "rutinkontroller_skattade": 102.4,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 0.2538
+          "oanmalda_bland_rutin_max": 0.2538,
+          "rutin_aviserade": 95,
+          "rutin_oaviserade": 9,
+          "rutin_andel_oanmalda": 0.0865,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "vasternorrland",
@@ -10067,7 +10157,11 @@
           "andel_oanmalda": 0.3175,
           "rutinkontroller_skattade": 38.6,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 0.5188
+          "oanmalda_bland_rutin_max": 0.5188,
+          "rutin_aviserade": 39,
+          "rutin_oaviserade": 2,
+          "rutin_andel_oanmalda": 0.0488,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "vastmanland",
@@ -10084,7 +10178,11 @@
           "andel_oanmalda": 0.4906,
           "rutinkontroller_skattade": 21.6,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 1.0
+          "oanmalda_bland_rutin_max": 1.0,
+          "rutin_aviserade": 20,
+          "rutin_oaviserade": 2,
+          "rutin_andel_oanmalda": 0.0909,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "vastra_gotaland",
@@ -10101,7 +10199,11 @@
           "andel_oanmalda": 0.3577,
           "rutinkontroller_skattade": 305.5,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 0.5597
+          "oanmalda_bland_rutin_max": 0.5597,
+          "rutin_aviserade": 274,
+          "rutin_oaviserade": 32,
+          "rutin_andel_oanmalda": 0.1046,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "orebro",
@@ -10118,7 +10220,11 @@
           "andel_oanmalda": 0.1486,
           "rutinkontroller_skattade": 59.6,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 0.1847
+          "oanmalda_bland_rutin_max": 0.1847,
+          "rutin_aviserade": 60,
+          "rutin_oaviserade": 0,
+          "rutin_andel_oanmalda": 0.0,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "ostergotland",
@@ -10135,7 +10241,11 @@
           "andel_oanmalda": 0.2574,
           "rutinkontroller_skattade": 71.3,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 0.3647
+          "oanmalda_bland_rutin_max": 0.3647,
+          "rutin_aviserade": 71,
+          "rutin_oaviserade": 1,
+          "rutin_andel_oanmalda": 0.0139,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "blekinge",
@@ -10152,7 +10262,11 @@
           "andel_oanmalda": 0.8519,
           "rutinkontroller_skattade": 12.0,
           "oanmalda_bland_rutin_min": 0.6667,
-          "oanmalda_bland_rutin_max": 1.0
+          "oanmalda_bland_rutin_max": 1.0,
+          "rutin_aviserade": 4,
+          "rutin_oaviserade": 9,
+          "rutin_andel_oanmalda": 0.6923,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "dalarna",
@@ -10169,7 +10283,11 @@
           "andel_oanmalda": 0.4468,
           "rutinkontroller_skattade": 61.4,
           "oanmalda_bland_rutin_min": 0.1534,
-          "oanmalda_bland_rutin_max": 0.6838
+          "oanmalda_bland_rutin_max": 0.6838,
+          "rutin_aviserade": 48,
+          "rutin_oaviserade": 14,
+          "rutin_andel_oanmalda": 0.2258,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "gotland",
@@ -10186,7 +10304,11 @@
           "andel_oanmalda": 0.3529,
           "rutinkontroller_skattade": 34.0,
           "oanmalda_bland_rutin_min": 0.0294,
-          "oanmalda_bland_rutin_max": 0.5294
+          "oanmalda_bland_rutin_max": 0.5294,
+          "rutin_aviserade": 32,
+          "rutin_oaviserade": 2,
+          "rutin_andel_oanmalda": 0.0588,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "gavleborg",
@@ -10203,7 +10325,11 @@
           "andel_oanmalda": 0.1327,
           "rutinkontroller_skattade": 87.1,
           "oanmalda_bland_rutin_min": 0.0242,
-          "oanmalda_bland_rutin_max": 0.1492
+          "oanmalda_bland_rutin_max": 0.1492,
+          "rutin_aviserade": 84,
+          "rutin_oaviserade": 3,
+          "rutin_andel_oanmalda": 0.0345,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "halland",
@@ -10220,7 +10346,11 @@
           "andel_oanmalda": 0.4098,
           "rutinkontroller_skattade": 112.0,
           "oanmalda_bland_rutin_min": 0.0357,
-          "oanmalda_bland_rutin_max": 0.6696
+          "oanmalda_bland_rutin_max": 0.6696,
+          "rutin_aviserade": 102,
+          "rutin_oaviserade": 10,
+          "rutin_andel_oanmalda": 0.0893,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "jamtland",
@@ -10237,7 +10367,11 @@
           "andel_oanmalda": 0.3846,
           "rutinkontroller_skattade": 58.0,
           "oanmalda_bland_rutin_min": 0.0345,
-          "oanmalda_bland_rutin_max": 0.6034
+          "oanmalda_bland_rutin_max": 0.6034,
+          "rutin_aviserade": 39,
+          "rutin_oaviserade": 19,
+          "rutin_andel_oanmalda": 0.3276,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "jonkoping",
@@ -10254,7 +10388,11 @@
           "andel_oanmalda": 0.2545,
           "rutinkontroller_skattade": 120.9,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 0.3473
+          "oanmalda_bland_rutin_max": 0.3473,
+          "rutin_aviserade": 111,
+          "rutin_oaviserade": 13,
+          "rutin_andel_oanmalda": 0.1048,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "kalmar",
@@ -10271,7 +10409,11 @@
           "andel_oanmalda": 0.4745,
           "rutinkontroller_skattade": 78.8,
           "oanmalda_bland_rutin_min": 0.0865,
-          "oanmalda_bland_rutin_max": 0.8246
+          "oanmalda_bland_rutin_max": 0.8246,
+          "rutin_aviserade": 69,
+          "rutin_oaviserade": 11,
+          "rutin_andel_oanmalda": 0.1375,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "kronoberg",
@@ -10288,7 +10430,11 @@
           "andel_oanmalda": 0.2754,
           "rutinkontroller_skattade": 216.6,
           "oanmalda_bland_rutin_min": 0.0768,
-          "oanmalda_bland_rutin_max": 0.3508
+          "oanmalda_bland_rutin_max": 0.3508,
+          "rutin_aviserade": 197,
+          "rutin_oaviserade": 22,
+          "rutin_andel_oanmalda": 0.1005,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "norrbotten",
@@ -10305,7 +10451,11 @@
           "andel_oanmalda": 0.3944,
           "rutinkontroller_skattade": 27.3,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 1.0
+          "oanmalda_bland_rutin_max": 1.0,
+          "rutin_aviserade": 29,
+          "rutin_oaviserade": 1,
+          "rutin_andel_oanmalda": 0.0333,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "skane",
@@ -10322,7 +10472,11 @@
           "andel_oanmalda": 0.4625,
           "rutinkontroller_skattade": 113.7,
           "oanmalda_bland_rutin_min": 0.2439,
-          "oanmalda_bland_rutin_max": 0.6506
+          "oanmalda_bland_rutin_max": 0.6506,
+          "rutin_aviserade": 86,
+          "rutin_oaviserade": 30,
+          "rutin_andel_oanmalda": 0.2586,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "stockholm",
@@ -10339,7 +10493,11 @@
           "andel_oanmalda": 0.2708,
           "rutinkontroller_skattade": 44.3,
           "oanmalda_bland_rutin_min": 0.2101,
-          "oanmalda_bland_rutin_max": 0.2934
+          "oanmalda_bland_rutin_max": 0.2934,
+          "rutin_aviserade": 35,
+          "rutin_oaviserade": 9,
+          "rutin_andel_oanmalda": 0.2045,
+          "rutin_inom_spannet": false
         },
         {
           "slug": "sodermanland",
@@ -10356,7 +10514,11 @@
           "andel_oanmalda": 0.4203,
           "rutinkontroller_skattade": 43.6,
           "oanmalda_bland_rutin_min": 0.0832,
-          "oanmalda_bland_rutin_max": 0.6646
+          "oanmalda_bland_rutin_max": 0.6646,
+          "rutin_aviserade": 36,
+          "rutin_oaviserade": 7,
+          "rutin_andel_oanmalda": 0.1628,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "uppsala",
@@ -10373,7 +10535,11 @@
           "andel_oanmalda": 0.2857,
           "rutinkontroller_skattade": 47.7,
           "oanmalda_bland_rutin_min": 0.0566,
-          "oanmalda_bland_rutin_max": 0.3774
+          "oanmalda_bland_rutin_max": 0.3774,
+          "rutin_aviserade": 42,
+          "rutin_oaviserade": 6,
+          "rutin_andel_oanmalda": 0.125,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "varmland",
@@ -10390,7 +10556,11 @@
           "andel_oanmalda": 0.3387,
           "rutinkontroller_skattade": 123.4,
           "oanmalda_bland_rutin_min": 0.0031,
-          "oanmalda_bland_rutin_max": 0.5106
+          "oanmalda_bland_rutin_max": 0.5106,
+          "rutin_aviserade": 109,
+          "rutin_oaviserade": 15,
+          "rutin_andel_oanmalda": 0.121,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "vasterbotten",
@@ -10407,7 +10577,11 @@
           "andel_oanmalda": 0.1931,
           "rutinkontroller_skattade": 111.8,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 0.2505
+          "oanmalda_bland_rutin_max": 0.2505,
+          "rutin_aviserade": 102,
+          "rutin_oaviserade": 9,
+          "rutin_andel_oanmalda": 0.0811,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "vasternorrland",
@@ -10424,7 +10598,11 @@
           "andel_oanmalda": 0.5208,
           "rutinkontroller_skattade": 23.5,
           "oanmalda_bland_rutin_min": 0.0225,
-          "oanmalda_bland_rutin_max": 1.0
+          "oanmalda_bland_rutin_max": 1.0,
+          "rutin_aviserade": 21,
+          "rutin_oaviserade": 3,
+          "rutin_andel_oanmalda": 0.125,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "vastmanland",
@@ -10441,7 +10619,11 @@
           "andel_oanmalda": 0.5946,
           "rutinkontroller_skattade": 14.0,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 1.0
+          "oanmalda_bland_rutin_max": 1.0,
+          "rutin_aviserade": 12,
+          "rutin_oaviserade": 2,
+          "rutin_andel_oanmalda": 0.1429,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "vastra_gotaland",
@@ -10458,7 +10640,11 @@
           "andel_oanmalda": 0.2831,
           "rutinkontroller_skattade": 430.0,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 0.3977
+          "oanmalda_bland_rutin_max": 0.3977,
+          "rutin_aviserade": 405,
+          "rutin_oaviserade": 32,
+          "rutin_andel_oanmalda": 0.0732,
+          "rutin_inom_spannet": true
         },
         {
           "slug": "orebro",
@@ -10475,7 +10661,11 @@
           "andel_oanmalda": 0.2468,
           "rutinkontroller_skattade": 55.7,
           "oanmalda_bland_rutin_min": 0.0,
-          "oanmalda_bland_rutin_max": 0.3413
+          "oanmalda_bland_rutin_max": 0.3413,
+          "rutin_aviserade": 57,
+          "rutin_oaviserade": 57,
+          "rutin_andel_oanmalda": 0.5,
+          "rutin_inom_spannet": false
         },
         {
           "slug": "ostergotland",
@@ -10492,7 +10682,11 @@
           "andel_oanmalda": 0.2464,
           "rutinkontroller_skattade": 106.6,
           "oanmalda_bland_rutin_min": 0.0243,
-          "oanmalda_bland_rutin_max": 0.319
+          "oanmalda_bland_rutin_max": 0.319,
+          "rutin_aviserade": 102,
+          "rutin_oaviserade": 6,
+          "rutin_andel_oanmalda": 0.0556,
+          "rutin_inom_spannet": true
         }
       ],
       "samband": [
@@ -10572,7 +10766,23 @@
           "skilda": 17,
           "par": 210
         }
-      ]
+      ],
+      "rutin": {
+        "nationellt": [
+          {
+            "ar": 2024,
+            "oaviserade": 175,
+            "kontroller": 1494
+          },
+          {
+            "ar": 2025,
+            "oaviserade": 280,
+            "kontroller": 2002
+          }
+        ],
+        "inom": 40,
+        "celler": 42
+      }
     },
     "samband": [
       {

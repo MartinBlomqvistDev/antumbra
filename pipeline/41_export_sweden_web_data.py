@@ -80,6 +80,7 @@ ASSOCIATIONS = ROOT / "data" / "oanmald_samband.jsonl"
 ANNOUNCED = ROOT / "data" / "foranmalda.jsonl"
 MIX = ROOT / "data" / "kontrollmix.jsonl"
 MIX_ASSOCIATIONS = ROOT / "data" / "kontrollmix_samband.jsonl"
+ROUTINE = ROOT / "data" / "rutin_oanmalda.jsonl"
 
 
 def load_step36() -> Any:
@@ -134,7 +135,32 @@ def mix_block(authorities: list[dict]) -> dict:
             for first, second in combinations(own, 2)
         )
         pairs.append({"ar": year, "skilda": parted, "par": math.comb(len(own), 2)})
-    return {"lan": rows, "samband": read(MIX_ASSOCIATIONS), "par": pairs}
+    # The routine reports of 8 December 2026, tillämpningsnot 11: the exact share
+    # replaces the range on the page, and the range stays in the mix file.
+    routine = {(row["myndighet"], row["ar"]): row for row in read(ROUTINE)}
+    for row in rows:
+        exact = routine.get((step28.COUNTY[row["namn"]], row["ar"]))
+        if exact:
+            row["rutin_aviserade"] = exact["aviserade"]
+            row["rutin_oaviserade"] = exact["oaviserade"]
+            row["rutin_andel_oanmalda"] = exact["andel_oanmalda"]
+            row["rutin_inom_spannet"] = exact["inom_spannet"]
+    national = []
+    for year in sorted({row["ar"] for row in routine.values()}):
+        own = [row for row in routine.values() if row["ar"] == year]
+        unannounced = sum(row["oaviserade"] for row in own)
+        total = sum(row["aviserade"] + row["oaviserade"] for row in own)
+        national.append({"ar": year, "oaviserade": unannounced, "kontroller": total})
+    return {
+        "lan": rows,
+        "samband": read(MIX_ASSOCIATIONS),
+        "par": pairs,
+        "rutin": {
+            "nationellt": national,
+            "inom": sum(row["inom_spannet"] for row in routine.values()),
+            "celler": len(routine),
+        },
+    }
 
 
 def load_step28() -> Any:

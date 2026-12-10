@@ -313,7 +313,8 @@ export const en: Copy = {
         "The deficiency flag sits on the inspection. An inspection covering several species can carry a deficiency found in an animal other than the one the row is counted under.",
         "The difference in deficiency share between unannounced and announced inspections within the same county cannot be computed, because the notice status was never crossed with the deficiency in the extract.",
         "No intervals are shown here, because the rows are not independent inspections. Two counties with different shares are not to be read as separated just because the figures differ.",
-        "The mix is counted in keeper rows from the spreadsheet and the notice status from the reports. The range for routine inspections assumes the duplicated rows are spread evenly across inspection types, which cannot be checked here.",
+        "The routine reports cover the inspection type group Normalkontroll. Its types carry other names than the spreadsheet's routine types. That they refer to the same inspections is a reading the Board has not confirmed. In 19 of 42 counties and years the reports count as many inspections as the spreadsheet has routine rows. In 40 the figures differ by at most ten per cent.",
+        "The mix is counted in keeper rows from the spreadsheet and the notice status from the reports. The range assumed that the duplicated rows are spread evenly across inspection types. The routine reports count inspections and need no such assumption.",
       ],
       mix: {
         heading: "The unannounced share tracks the mix of inspections",
@@ -331,13 +332,26 @@ export const en: Copy = {
           "went from {routineFrom} to {routineTo} between 2024 and 2025, while " +
           "the unannounced share fell from {shareFrom} to {shareTo}.",
         bounds:
-          "The extract does not say how often routine inspections specifically " +
-          "were unannounced, because the reports do not split the notice status " +
-          "by inspection type. A range can still be calculated: the lowest " +
-          "figure applies if every inspection outside routine was unannounced, " +
-          "the highest if none of them was. The range is usually wide. It " +
-          "separates {parted2024} of {pairs} county pairs in 2024 and " +
-          "{parted2025} in 2025, and says nothing about the others.",
+          "The August extract did not split the notice status by inspection " +
+          "type. The share of unannounced inspections among routine ones " +
+          "could at first only be given as a range. On 8 December 2026 the " +
+          "Board of Agriculture released the same kind of reports, limited to " +
+          "the inspection type group Normalkontroll. The table shows the " +
+          "share from them, with the number of routine inspections beside it. " +
+          "In 2024, {share2024} of {total2024} routine cattle inspections " +
+          "were unannounced. Across all inspection types the share was " +
+          "{all2024}. In 2025 it was {share2025} of {total2025} routine " +
+          "inspections and {all2025} across all types. In {inside} of {cells} " +
+          "counties and years the share lies inside the range calculated " +
+          "before the delivery. Örebro 2025 lies above the range. There the " +
+          "reports count nearly twice as many inspections as the spreadsheet " +
+          "has routine rows. Stockholm 2025 lies just below. Article 9(4) of " +
+          "Regulation (EU) 2017/625 reads: \"Official controls shall be " +
+          "performed without prior notice, except where such notice is " +
+          "necessary and duly justified for the official control to be " +
+          "carried out.\" The data do not show the reasons for any single " +
+          "notice. The share therefore does not measure whether notice was " +
+          "justified.",
         direction:
           "The pattern comes more from follow-ups than from complaints, and " +
           "follow-ups come after earlier inspections. The association may " +
@@ -363,6 +377,7 @@ export const en: Copy = {
           n: "n",
         },
         rangeFormat: "{low} to {high}%",
+        exactFormat: "{share} of {n}",
         associations: {
           heading: "The associations across counties, cattle",
           note:
@@ -415,7 +430,7 @@ export const en: Copy = {
       heading: "What this page does not show",
       items: [
         "The documents themselves. They contain personal data and are never published; the listing with a checksum per file is on the Swedish page Handlingar.",
-        "Any claim that an authority has broken the law. The law is unsettled and the Supreme Administrative Court has not decided the question. Four decisions were appealed and two are decided, both rejected. On 23 October 2026 the Administrative Court of Appeal in Stockholm rejected the appeal against Gotland's decision and found no reason to depart from the county's own assessment. On 19 November 2026 the Administrative Court of Appeal in Jönköping rejected the appeal against the Board of Agriculture's refusal in request C and found no reason to question the Board's statement that the figures cannot be produced with routine measures. Two are undecided.",
+        "Any claim that an authority has broken the law. The law is unsettled and the Supreme Administrative Court has not decided the question. Four decisions were appealed and three are decided. On 23 October 2026 the Administrative Court of Appeal in Stockholm rejected the appeal against Gotland's decision and found no reason to depart from the county's own assessment. On 19 November 2026 the Administrative Court of Appeal in Jönköping rejected the appeal against the Board of Agriculture's refusal in request C and found no reason to question the Board's statement that the figures cannot be produced with routine measures. On 7 December 2026 the same court set aside the decision of the County Administrative Board of Kalmar and referred the case back to the board for a new examination. The court named information on how animals had been grouped, when they were let out to pasture, that they had had enough space and that they were in normal body condition. It wrote that such and similar information must on average be regarded as harmless and can be disclosed without hindrance from chapter 30, section 23 of the Public Access to Information and Secrecy Act. One case is undecided.",
         "Three counties that declined the copies once a fee remained after the narrowing. They carry a fee figure but no documents in the redaction measure, and the loss is never counted as a release or as a refusal.",
         "Pigs as a comparison. Sixteen documents have pigs as their dominant animal, spread across ten counties, so no county has material on both sides.",
         "What a document is when an authority bundles several into one file. The measure counts the delivered file, and two of the 343 files hold five documents each. One is Norrbotten's class B delivery, which therefore stands at one document where the county released five decisions; the redaction share is unaffected, since all five are unredacted. The other sits outside the class figures.",

@@ -425,8 +425,8 @@ Meddelandets id, så att varje rad går att kontrollera mot källan. Texten
 ordagrant. Vad som utelämnats och varför.
 
 **Registret är komplett mot förteckningen sedan den 9 oktober 2026.** Registret
-bär 266 av de 266 inkomna meddelanden förteckningen känner, alltså 0 kvar, på
-202 rader: ett stående autosvar bärs av en rad och dess upprepningar ligger som
+bär 268 av de 268 inkomna meddelanden förteckningen känner, alltså 0 kvar, på
+204 rader: ett stående autosvar bärs av en rad och dess upprepningar ligger som
 förekomster hos den. Talen står inte i prosan på förtroende: en invariant i
 `tests/` läser dem ur `data/korrespondens.jsonl` och
 `data/korrespondens_forteckning.jsonl` och faller om den här meningen inte
@@ -3666,6 +3666,80 @@ skrevs tidigare bara till terminalen; steg 28 skriver dem nu till
 `data/oanmald_samband.jsonl`, och sidan läser dem därifrån. En invariant håller
 exporten mot båda filerna.
 
+## Dom i Kammarrätten i Jönköping, mål 3249-26, verifierad 2026-12-10
+
+Kammarrätten i Jönköping meddelade dom den 7 december 2026 i mål 3249-26, överklagandet
+av Länsstyrelsen i Kalmars beslut den 25 augusti 2026, dnr 6666-2026, att maska
+uppgifter i fem kontrollrapporter i klass A. Domen kom som PDF-bilaga från domstolens
+registratur den 10 december kl. 11:25. Den ligger i
+`data/leveranser/kammarratten_jonkoping_3249-26/dom_2026-12-07/` med sha256
+`87c8f0734bf99496fc47b27646037331310a55e8109efec821b3543b86e78883`.
+
+**Avgörandet, ordagrant, sidan 1:** "Kammarrätten upphäver det överklagade beslutet och återförvisar målet till Länsstyrelsen i Kalmar län för ny prövning."
+
+**Rättsregeln domen bygger på, ordagrant, sidan 2:** "Bestämmelserna innebär att det råder en presumtion för att uppgifterna är offentliga och att sekretess endast gäller om det kan antas att viss skada uppstår om uppgiften lämnas ut. Avsikten är att skadebedömningen i dessa fall i huvudsak ska kunna göras med utgångspunkt i själva uppgiften. Det innebär att frågan om sekretess gäller inte i första hand behöver knytas till en skadebedömning i det enskilda fallet. Avgörande bör i stället vara om uppgiften är av den arten att ett utlämnande typiskt sett kan vara ägnat att medföra skada för det intresse som ska skyddas genom bestämmelsen. Om uppgiften är sådan att den genomsnittligt sett måste betraktas som harmlös ska den alltså normalt anses falla utanför sekretessen (jfr prop. 2008/09:150 s. 348)."
+
+**Skälen, ordagrant, sidan 3:** "Kammarrätten konstaterar vid en genomgång av det material som länsstyrelsen har nekat att lämna ut att i stort sett samtliga uppgifter om vad myndigheten har kontrollerat hos olika djurhållare har maskerats. Detta innefattar, utöver vissa rubriker och förteckningar över lagstiftning, uppgifter om hur djur har varit uppdelade, vilken tid de släppts ut på bete, att djur har haft tillräcklig plats samt att de har normalhull. Sådana och liknande uppgifter måste genomsnittligt sett betraktas som harmlösa och kan lämnas ut utan hinder av 30 kap. 23 § OSL. Det ska dock ske en noggrann prövning av vilka uppgifter i det efterfrågade materialet som kan lämnas ut, något som länsstyrelsen inte synes ha gjort. Det ankommer på länsstyrelsen att som första instans göra denna prövning och målet ska därför visas åter till myndigheten för ny prövning."
+
+**Överklagbarheten, ordagrant, sidan 3:** "Detta avgörande får enligt 34 § andra stycket förvaltningsprocesslagen (1971:291) inte överklagas." Ingen frist löper.
+
+**Rätten.** Två kammarrättsråd, det ena som ordförande och det andra som referent, och
+en tf. kammarrättsassessor. Namnen står i domen och rollerna här, enligt ADR-0018.
+
+**Följden för mätningen.** Länsstyrelsen i Kalmar ska pröva begäran på nytt.
+Åtagandet `kalmar-ny-provning` bevakar det. Maskningsmåttet mäts på den första
+leveransen och ändras inte; en ny leverans redovisas för sig. Kammarrätten i Stockholm
+avslog den 23 oktober 2026 överklagandet av Gotlands beslut om maskning i klass A, mål
+6901-26; skälen står i avsnittet om den domen längre ned. Tre av de fyra
+överklagandena är avgjorda. Mål 5937-26 pågår.
+
+## Begäran C-rutin: utfallet av tillämpningsnot 11, 2026-12-10
+
+Jordbruksverket levererade de 84 rapporterna den 8 december 2026 kl. 10:53, tolv dagar
+efter begäran. Steg 55 läser dem till `data/rutin_oanmalda.jsonl`, en rad per län och
+år. Varje rapport gäller nötkreatur, ett helt år, ett län och aviserad eller
+oaviserad, och anger kontrolltypgruppen Normalkontroll.
+
+**Gruppens typer har andra namn än excelfilens rutintyper.** Rapporterna räknar upp
+Normal kontroll riktad, risk och slump, Fullständig tv-kontroll och tre slag av Utökad
+tv-kontroll. Excelfilen och Jordbruksverkets mejl den 14 augusti kallar rutintyperna
+Rutinkontroll risk och slump, Fullständig gv-kontroll, Normal kontroll riktad och
+Ansökan tillstånd. Att de avser samma kontroller under äldre och nyare namn är en
+läsning som Jordbruksverket inte har bekräftat. Antalen talar för den i de flesta
+län. Rapporternas summa är lika med excelfilens rutinrader i 19 av 42 län och år.
+Bara två avviker med mer än tio procent: Örebro 2025 med 114 mot 60 och Västra
+Götaland 2024 med 306 mot 349.
+
+**Punkt 2, den nationella andelen.**
+
+| År | Oanmälda rutinkontroller | Rutinkontroller | Andel | Andel oanmälda över alla kontrolltyper |
+| --- | --- | --- | --- | --- |
+| 2024 | 175 | 1 494 | 11,7 % | 35,6 % |
+| 2025 | 280 | 2 002 | 14,0 % | 33,0 % |
+
+Andelen över alla kontrolltyper kommer ur rapporterna i augusti: 820 av 2 302
+kontroller 2024 och 913 av 2 768 år 2025.
+
+**Punkt 1, spannet.** Talet ligger inom spannet i 21 av 21 län 2024 och 19 av 21 år
+2025. Stockholm 2025 ligger strax under, 20,5 procent mot 21,0 till 29,3. Örebro 2025
+ligger över, 50 procent mot 0 till 34,1. Där räknar rapporterna 114 kontroller mot 60
+rutinrader i excelfilen. Enligt punkt 1 håller då inte antagandet att dubbletterna
+fördelar sig jämnt mellan kontrolltyperna för de två länen och åren. En annan möjlig
+förklaring är att gruppen Normalkontroll där inte motsvarar excelfilens rutintyper.
+Fältet `inom_spannet` i datafilen bär utfallet per län och år.
+
+**Punkt 3 och 4.** Andelarna publiceras per län med antalet kontroller bredvid och utan
+intervall. De ersätter spannet i tabellen på sidan Sverige. Spannet står kvar i
+`data/kontrollmix.jsonl`. Inget län beskrivs som att det avviker från förordning (EU)
+2017/625, eftersom uppgifterna inte visar skälen för en föranmälan.
+
+**Det som inte är läst.** Rapporterna bär också svar per kontrollpunkt, Ja och Nej,
+för aviserade och oaviserade kontroller var för sig. De kan bära jämförelsen inom län
+som avsnitt 10 förregistrerade och som tillämpningsnot 10 lämnade oprövad. Svaren läses
+inte förrän en analys av dem är förregistrerad. Summorna i punkttabellerna för
+Stockholms aviserade kontroller 2024 och 2025 syntes när formatet kontrollerades. Det
+står här så att en förregistrering kan redovisa det.
+
 ## Förordning (EU) 2017/625 om offentlig kontroll, läst 2026-11-26
 
 Läst i fulltext på EUR-Lex, svensk språkversion, i originaltexten (CELEX
@@ -3676,6 +3750,14 @@ Läst i fulltext på EUR-Lex, svensk språkversion, i originaltexten (CELEX
 ordagrant: "Djurskyddskrav."
 
 **Artikel 9.4, ordagrant:** "Offentlig kontroll ska utföras utan föranmälan, utom då en föranmälan är nödvändig och vederbörligen motiverad för att offentlig kontroll ska kunna utföras. Vad gäller offentlig kontroll på aktörens begäran får den behöriga myndigheten avgöra om de offentliga kontrollerna ska utföras med eller utan föranmälan. Offentlig kontroll med föranmälan ska inte utgöra något hinder för offentlig kontroll utan föranmälan."
+
+**Artikel 9.4 på engelska, ordagrant,** läst 2026-12-10 i originaltexten (CELEX
+32017R0625), för sajtens engelska sidor: "Official controls shall be performed
+without prior notice, except where such notice is necessary and duly justified for
+the official control to be carried out. As regards official controls upon request
+from the operator, the competent authority may decide whether the official
+controls are to be performed with or without prior notice. Official controls with
+prior notice shall not preclude official controls without prior notice."
 
 **Skäl 33, ordagrant:** "För att de offentliga kontrollernas verkningsfullhet inte ska äventyras vid verifieringen av efterlevnaden bör kontrollerna utföras utan föranmälan, såvida inte en föranmälan är absolut nödvändig för de kontroller som ska utföras (t.ex. vid offentliga kontroller på slakterier under pågående slakt som kräver att personal från eller företrädare för de behöriga myndigheterna ständigt eller regelbundet befinner sig i aktörens lokaler) eller den offentliga kontrollverksamheten är av sådan art att föranmälan krävs (vilket särskilt gäller vid revision)."
 

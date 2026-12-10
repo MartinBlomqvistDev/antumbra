@@ -319,7 +319,7 @@ Brevet till Jordbruksverket den 22 augusti 2026 09:20 saknades i protokollloggen
 och eftersom registret över utgående brev bygger på loggens händelser saknades det
 där också. Loggraden om myndighetens svar den 24 augusti hänvisade till det, och
 det var den hänvisningen som visade luckan. Brevet är infört med händelsen
-*förfrågan om uttagets fullständighet*, och registret bär 177 brev. En lucka av
+*förfrågan om uttagets fullständighet*. Registret bar då 177 brev. En lucka av
 samma slag syns inte för steg 53, eftersom ett brev utan loggrad inte finns i den
 lista steget stämmer av mot; den hittas bara genom att gå från brevlådan till
 loggen.

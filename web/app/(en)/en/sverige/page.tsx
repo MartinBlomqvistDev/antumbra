@@ -262,7 +262,7 @@ export default function Sweden() {
           {mixSwing(copy.register.mix.swing, sweden, LOCALE)}
         </p>
         <p className="max-w-2xl text-sm text-ink-secondary">
-          {mixBounds(copy.register.mix.bounds, sweden)}
+          {mixBounds(copy.register.mix.bounds, sweden, LOCALE)}
         </p>
         <MixTable
           rows={sweden.register.mix.lan}

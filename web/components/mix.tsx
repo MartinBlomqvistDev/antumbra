@@ -16,6 +16,7 @@ export type MixLabels = {
     n: string;
   };
   rangeFormat: string;
+  exactFormat: string;
   associations: {
     heading: string;
     note: string;
@@ -290,10 +291,21 @@ export function MixTable({
   const counties = Array.from(new Set(rows.map((row) => row.namn))).sort(
     (first, second) => first.localeCompare(second, locale),
   );
+  // The routine reports of 8 December 2026 give the share exactly; the range
+  // from the two margins is shown only where no report exists.
   const range = (row: MixCounty) =>
-    labels.rangeFormat
-      .replace("{low}", whole.format(row.oanmalda_bland_rutin_min * 100))
-      .replace("{high}", whole.format(row.oanmalda_bland_rutin_max * 100));
+    row.rutin_andel_oanmalda != null &&
+    row.rutin_aviserade != null &&
+    row.rutin_oaviserade != null
+      ? labels.exactFormat
+          .replace("{share}", percent.format(row.rutin_andel_oanmalda))
+          .replace(
+            "{n}",
+            count.format(row.rutin_aviserade + row.rutin_oaviserade),
+          )
+      : labels.rangeFormat
+          .replace("{low}", whole.format(row.oanmalda_bland_rutin_min * 100))
+          .replace("{high}", whole.format(row.oanmalda_bland_rutin_max * 100));
   return (
     <details className="border border-border-soft">
       <summary className="cursor-pointer p-3 text-sm font-semibold">

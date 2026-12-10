@@ -122,11 +122,23 @@ table per county, species and year, with the pre-registered test beside it.
 **The unannounced share mostly tracks the mix of inspections.** Across the 21
 counties the share of unannounced cattle inspections follows the share of
 inspections outside routine, at a rank correlation of 0.796 in 2024 and 0.865
-in 2025. Every report covers all inspection types, so the share cannot be read
+in 2025. Every report in the first extract covers all inspection types, so the
+share cannot be read
 as how often a county chooses to arrive unannounced, and the pre-registered
 test says little about what an unannounced routine inspection finds. The
-share among routine inspections can only be given as a range. This reading was
-not pre-registered and is reported as exploratory.
+share among routine inspections could at first only be given as a range. This
+reading was not pre-registered and is reported as exploratory.
+
+**The routine share is now an exact count.** In 84 reports the Board released
+on 8 December 2026, after a request pre-registered on 26 November, 11.7 per
+cent of 1,494 routine cattle inspections were unannounced in 2024 and 14.0 per
+cent of 2,002 in 2025. Across all inspection types the shares were 35.6 and
+33.0 per cent. The share lies inside the range calculated before the delivery
+in 40 of 42 counties and years. Article 9(4) of Regulation (EU) 2017/625 reads:
+"Official controls shall be performed without prior notice, except where such
+notice is necessary and duly justified for the official control to be carried
+out." The reports do not show the reasons for any notice. The share therefore
+does not measure whether notice was justified.
 
 **Three pre-registered conditions fell, and the failures stand first.** The
 field half of the redaction measure cannot be computed over running prose, and
@@ -280,6 +292,7 @@ python pipeline/26_hidden_text.py          # text covered by something that is n
 python pipeline/27_parse_announced.py      # announced or not, per county and year
 python pipeline/28_unannounced_hypothesis.py  # the pre-registered hypothesis
 python pipeline/54_inspection_mix.py       # the mix behind the unannounced share
+python pipeline/55_routine_notice.py       # the routine reports against the range
 python pipeline/29_check_grounds.py        # is the register of cited grounds closed?
 python pipeline/30_draw_species_sample.py  # the blind sample the species rule is checked against
 python pipeline/31_permit_decision_types.py   # what the publisher calls each permit decision
@@ -332,7 +345,7 @@ ruff check . && ruff format --check .
 pytest
 ```
 
-The 256 tests carry guarantees beyond ordinary unit testing: the generated
+The 267 tests carry guarantees beyond ordinary unit testing: the generated
 schema module must match its design document, the figures in the
 documentation must hold against the data files, no personal data may exist
 in the repository, the retrieval layer must refuse paraphrases, false
@@ -381,14 +394,19 @@ Opening this repository is itself publication, which the protocol settles in
 its eighth application note, so nothing opened before the period had run.
 
 Four decisions were appealed to the administrative courts of appeal, and the
-courts' own letters, with case numbers, stand on the documents page. Two are
-decided, both rejected. The Administrative Court of Appeal in Stockholm
+courts' own letters, with case numbers, stand on the documents page. Three are
+decided. The Administrative Court of Appeal in Stockholm
 rejected the appeal against Gotland's decision on 23 October 2026 and found no
 reason to depart from the county's own assessment. The Administrative Court of
 Appeal in Jönköping rejected the appeal against the Board of Agriculture's
 refusal in request C on 19 November 2026 and found no reason to question the
 Board's statement that the figures cannot be produced with routine measures.
-Two are undecided. A
+On 7 December 2026 the same court set aside the decision of the County
+Administrative Board of Kalmar and referred the case back to the board for a new
+examination. The court named information on how animals had been grouped, when
+they were let out to pasture, that they had had enough space and that they were
+in normal body condition. It wrote that such and similar information must on
+average be regarded as harmless. One is undecided. A
 pending case does not postpone publication, and no authority is described as
 breaking the law: the Supreme Administrative Court has not ruled on the
 question.

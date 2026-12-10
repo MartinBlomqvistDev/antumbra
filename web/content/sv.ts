@@ -362,7 +362,8 @@ export const sv: Copy = {
         "Bristflaggan sitter på kontrollen. En kontroll som rör flera djurslag kan bära en brist som gäller ett annat djur än det raden räknas på.",
         "Skillnaden i bristandel mellan oanmälda och föranmälda kontroller inom samma län går inte att räkna, eftersom aviseringen aldrig korsades med bristen i uttaget.",
         "Inga intervall redovisas här, eftersom raderna inte är oberoende kontroller. Två län med olika andel ska inte läsas som åtskilda bara för att talen skiljer sig.",
-        "Kontrollmixen räknas på djurhållarrader ur excelfilen och aviseringen på rapporterna. Spannet för rutinkontroller förutsätter att dubbletterna fördelar sig jämnt mellan kontrolltyperna, och det går inte att kontrollera här.",
+        "Rutinrapporterna gäller kontrolltypgruppen Normalkontroll. Gruppens typer har andra namn än excelfilens rutintyper. Att de avser samma kontroller är en läsning som Jordbruksverket inte har bekräftat. I 19 av 42 län och år räknar rapporterna lika många kontroller som excelfilen har rutinrader. I 40 skiljer sig talen med högst tio procent.",
+        "Kontrollmixen räknas på djurhållarrader ur excelfilen och aviseringen på rapporterna. Spannet förutsatte att dubbletterna i excelfilen fördelar sig jämnt mellan kontrolltyperna. Rutinrapporterna räknar kontroller och behöver inte det antagandet.",
       ],
       mix: {
         heading: "Andelen oanmälda följer kontrollmixen",
@@ -380,12 +381,24 @@ export const sv: Copy = {
           "{routineFrom} till {routineTo} mellan 2024 och 2025, medan andelen " +
           "oanmälda föll från {shareFrom} till {shareTo}.",
         bounds:
-          "Uttaget säger inte hur ofta just rutinkontroller var oanmälda, " +
-          "eftersom rapporterna inte delar aviseringen på kontrolltyp. Ett " +
-          "spann går ändå att räkna: det lägsta talet gäller om alla kontroller " +
-          "utanför rutin var oanmälda, det högsta om ingen av dem var det. " +
-          "Spannet är oftast brett. Det skiljer {parted2024} av {pairs} länspar " +
-          "2024 och {parted2025} år 2025, och om övriga par säger det ingenting.",
+          "Uttaget i augusti delade inte aviseringen på kontrolltyp. Andelen " +
+          "oanmälda bland rutinkontrollerna kunde därför först bara anges som " +
+          "ett spann. Den 8 december 2026 lämnade Jordbruksverket samma slags " +
+          "rapporter, avgränsade till kontrolltypgruppen Normalkontroll. " +
+          "Tabellen visar andelen ur dem, med antalet rutinkontroller " +
+          "bredvid. År 2024 var {share2024} av {total2024} rutinkontroller av " +
+          "nötkreatur oanmälda. Över alla kontrolltyper var andelen " +
+          "{all2024}. År 2025 var andelen {share2025} av {total2025} " +
+          "rutinkontroller och {all2025} över alla kontrolltyper. I {inside} " +
+          "av {cells} län och år ligger andelen inom spannet som räknades " +
+          "fram före leveransen. Örebro 2025 ligger över spannet. Där räknar " +
+          "rapporterna nästan dubbelt så många kontroller som excelfilen har " +
+          "rutinrader. Stockholm 2025 ligger strax under. Artikel 9.4 i " +
+          "förordning (EU) 2017/625 lyder: \"Offentlig kontroll ska utföras " +
+          "utan föranmälan, utom då en föranmälan är nödvändig och " +
+          "vederbörligen motiverad för att offentlig kontroll ska kunna " +
+          "utföras.\" Uppgifterna visar inte skälen för någon enskild " +
+          "föranmälan. Andelen mäter därför inte om föranmälan var motiverad.",
         direction:
           "Mönstret kommer mer från uppföljningar än från klagomål, och " +
           "uppföljningar följer på tidigare kontroller. Sambandet kan därför " +
@@ -411,6 +424,7 @@ export const sv: Copy = {
           n: "n",
         },
         rangeFormat: "{low} till {high} %",
+        exactFormat: "{share} av {n}",
         associations: {
           heading: "Sambanden över länen, nötkreatur",
           note:
@@ -462,7 +476,7 @@ export const sv: Copy = {
       heading: "Vad sidan inte visar",
       items: [
         "Handlingarna själva. De innehåller personuppgifter och publiceras aldrig; förteckningen med kontrollsumma per fil står på sidan Handlingar.",
-        "Något påstående om att en myndighet brutit mot lag. Rättsläget är oavgjort och Högsta förvaltningsdomstolen har inte prövat frågan. Fyra beslut är överklagade och två är avgjorda, båda med avslag. Den 23 oktober 2026 avslog Kammarrätten i Stockholm överklagandet av Gotlands beslut och fann ingen anledning att göra någon annan bedömning än länsstyrelsens. Den 19 november 2026 avslog Kammarrätten i Jönköping överklagandet av Jordbruksverkets avslag i begäran C och fann inte anledning att ifrågasätta Jordbruksverkets uppgift om att uppgifterna inte kan tas fram med rutinbetonade åtgärder. Två mål är oavgjorda.",
+        "Något påstående om att en myndighet brutit mot lag. Rättsläget är oavgjort och Högsta förvaltningsdomstolen har inte prövat frågan. Fyra beslut är överklagade och tre är avgjorda. Den 23 oktober 2026 avslog Kammarrätten i Stockholm överklagandet av Gotlands beslut och fann ingen anledning att göra någon annan bedömning än länsstyrelsens. Den 19 november 2026 avslog Kammarrätten i Jönköping överklagandet av Jordbruksverkets avslag i begäran C och fann inte anledning att ifrågasätta Jordbruksverkets uppgift om att uppgifterna inte kan tas fram med rutinbetonade åtgärder. Den 7 december 2026 upphävde Kammarrätten i Jönköping Länsstyrelsen i Kalmars beslut och återförvisade målet till länsstyrelsen för ny prövning. Domstolen nämnde uppgifter om \"hur djur har varit uppdelade, vilken tid de släppts ut på bete, att djur har haft tillräcklig plats samt att de har normalhull\" och skrev: \"Sådana och liknande uppgifter måste genomsnittligt sett betraktas som harmlösa och kan lämnas ut utan hinder av 30 kap. 23 § OSL.\" Ett mål är oavgjort.",
         "Tre län som avstod från kopiorna sedan en avgift kvarstod efter avsmalningen. De bär en avgiftsuppgift men inga dokument i maskningsmätningen, och bortfallet räknas aldrig som ett utlämnande eller som ett avslag.",
         "Gris som jämförelse. Sexton dokument har gris som dominerande djurslag, utspridda på tio län, så inget län har underlag på båda sidor.",
         "Vad ett dokument är när en myndighet buntar flera i en fil. Måttet räknar den levererade filen, och två av materialets 343 filer rymmer fem handlingar var. Den ena är Norrbottens leverans i klass B, som därför står på ett dokument där länet lämnade ut fem beslut; andelen maskade påverkas inte, eftersom alla fem är omaskade. Den andra ligger utanför klassernas tal.",
@@ -897,8 +911,8 @@ export const sv: Copy = {
         "Fyra beslut är överklagade: tre om maskning och Jordbruksverkets " +
         "avslag i begäran C. Kammarrätternas egna meddelanden i de målen hör " +
         "till samma korrespondenslogg som myndigheternas. De bär inga " +
-        "maskningstal, eftersom en domstol inte är mätt här. Två mål är " +
-        "avgjorda och två pågår, och ett pågående mål skjuter inte upp " +
+        "maskningstal, eftersom en domstol inte är mätt här. Tre mål är " +
+        "avgjorda och ett pågår. Ett pågående mål skjuter inte upp " +
         "publiceringen.",
     },
     deliveries: {
@@ -1077,6 +1091,13 @@ export const sv: Copy = {
             beskrivning:
               "Sambanden över länen mellan kontrollmix, avisering och brist, " +
               "med tvåsidigt p ur permutation. Utforskande.",
+          },
+          {
+            path: "data/rutin_oanmalda.jsonl",
+            beskrivning:
+              "Aviserade och oaviserade rutinkontroller av nötkreatur per län " +
+              "och år, ur de 84 rapporterna den 8 december 2026, med provet " +
+              "mot spannet.",
           },
           {
             path: "data/oanmald_hypotes.jsonl",

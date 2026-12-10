@@ -167,6 +167,11 @@ export type MixCounty = {
   rutinkontroller_skattade: number;
   oanmalda_bland_rutin_min: number;
   oanmalda_bland_rutin_max: number;
+  /** From the 84 routine reports of 8 December 2026, where they exist. */
+  rutin_aviserade?: number;
+  rutin_oaviserade?: number;
+  rutin_andel_oanmalda?: number | null;
+  rutin_inom_spannet?: boolean;
 };
 
 export type MixAssociation = {
@@ -190,6 +195,11 @@ export type Sweden = {
       lan: MixCounty[];
       samband: MixAssociation[];
       par: { ar: number; skilda: number; par: number }[];
+      rutin: {
+        nationellt: { ar: number; oaviserade: number; kontroller: number }[];
+        inom: number;
+        celler: number;
+      };
     };
   };
   p12: {
@@ -270,12 +280,43 @@ export function mixSwing(template: string, sweden: Sweden, locale: string): stri
 }
 
 /** The bounds paragraph, with how many county pairs the ranges part each year. */
-export function mixBounds(template: string, sweden: Sweden): string {
-  const pairs = sweden.register.mix.par;
-  const parted = (year: number) =>
-    String(pairs.find((row) => row.ar === year)?.skilda ?? 0);
-  return template
-    .replace("{parted2024}", parted(2024))
-    .replace("{parted2025}", parted(2025))
-    .replace("{pairs}", String(pairs[0]?.par ?? 0));
+export function mixBounds(
+  template: string,
+  sweden: Sweden,
+  locale: string,
+): string {
+  const routine = sweden.register.mix.rutin;
+  const count = new Intl.NumberFormat(locale);
+  const percent = new Intl.NumberFormat(locale, {
+    style: "percent",
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  const year = (wanted: number) =>
+    routine.nationellt.find((row) => row.ar === wanted);
+  // Tillämpningsnot 11, point 2: the routine share stands beside the share
+  // over all inspection types from the August reports.
+  const all = (wanted: number) => {
+    const own = sweden.register.mix.lan.filter((row) => row.ar === wanted);
+    const unannounced = own.reduce((sum, row) => sum + row.oaviserade, 0);
+    const total = own.reduce(
+      (sum, row) => sum + row.aviserade + row.oaviserade,
+      0,
+    );
+    return total ? percent.format(unannounced / total) : "";
+  };
+  let text = template;
+  for (const wanted of [2024, 2025]) {
+    const row = year(wanted);
+    text = text
+      .replace(`{all${wanted}}`, all(wanted))
+      .replace(`{total${wanted}}`, row ? count.format(row.kontroller) : "")
+      .replace(
+        `{share${wanted}}`,
+        row ? percent.format(row.oaviserade / row.kontroller) : "",
+      );
+  }
+  return text
+    .replace("{inside}", String(routine.inom))
+    .replace("{cells}", String(routine.celler));
 }

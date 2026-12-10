@@ -55,6 +55,8 @@ configs:
     data_files: kontrollmix.jsonl
   - config_name: kontrollmix_samband
     data_files: kontrollmix_samband.jsonl
+  - config_name: rutin_oanmalda
+    data_files: rutin_oanmalda.jsonl
   - config_name: atagande
     data_files: atagande.jsonl
   - config_name: villkor
@@ -73,7 +75,7 @@ configs:
 
 # Swedish animal welfare supervision, measured 2026
 
-Twenty-eight files holding what 43 freedom-of-information requests to Sweden's
+Twenty-nine files holding what 43 freedom-of-information requests to Sweden's
 21 county administrative boards and the Board of Agriculture produced, the
 measurement built from them, and the complete record of how every request was
 handled. The requests went out on 3 August 2026, worded identically, and were
@@ -103,11 +105,11 @@ comparable across the 21 counties.
 
 | File | Rows | Grain |
 | --- | --- | --- |
-| `protokoll_logg.jsonl` | 648 | one row per event: date, clock time read from the system, channel, authority, request and note |
-| `korrespondens.jsonl` | 202 | the authorities' own messages verbatim, 266 messages in all, each row saying in `utelamnat` what it leaves out |
+| `protokoll_logg.jsonl` | 652 | one row per event: date, clock time read from the system, channel, authority, request and note |
+| `korrespondens.jsonl` | 204 | the authorities' own messages verbatim, 268 messages in all, each row saying in `utelamnat` what it leaves out |
 | `korrespondens_utgaende.jsonl` | 178 | my own letters in the same cases, verbatim, with the message id; the recipient as a functional mailbox or a named official and never an address, and two rows declared as gaps |
 | `p12_avsant_manifest.jsonl` | 22 | the packets sent to each authority before publication, with sha256 per letter |
-| `leveranser_manifest.jsonl` | 704 | one row per received file: path, byte size, sha256 and when it was recorded |
+| `leveranser_manifest.jsonl` | 791 | one row per received file: path, byte size, sha256 and when it was recorded |
 | `maskning.jsonl` | 343 | one row per measured document: pages, characters, bars, boxes, covered area and which method measured it |
 | `kontrast.jsonl` | 67 | the redaction share per authority, class and dominant animal |
 | `djurslag.jsonl` | 343 | the animals named in each document, and which one dominates |
@@ -124,7 +126,8 @@ comparable across the 21 counties.
 | `oanmald_samband.jsonl` | 4 | the rank correlation across counties between the unannounced share and the deficiency share, per species, year and control category, with its permutation p |
 | `kontrollmix.jsonl` | 42 | exploratory: cattle per county and year, the mix of inspection types beside the notice status, with a range for the unannounced share among routine inspections |
 | `kontrollmix_samband.jsonl` | 8 | exploratory: rank correlations across counties between the mix, the notice status and the deficiency share, with a two-sided permutation p |
-| `atagande.jsonl` | 18 | every open commitment the project made to itself, with the date it closed |
+| `rutin_oanmalda.jsonl` | 42 | routine cattle inspections per county and year from the 84 reports of 8 December 2026: announced, unannounced, the share, and whether it lies inside the range calculated in October from the two margins |
+| `atagande.jsonl` | 19 | every open commitment the project made to itself, with the date it closed |
 | `villkor.jsonl` | 2 359 | one row per permit condition, verbatim, under the heading the decision itself wrote |
 | `villkor_baseline.jsonl` | 2 359 | the same conditions as hashes, for the test of whether permit conditions are standard text |
 | `villkor_facit.jsonl` | 120 | a hand-read sample of condition types, answered blind to the heading |
