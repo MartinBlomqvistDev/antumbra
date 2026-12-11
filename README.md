@@ -293,6 +293,7 @@ python pipeline/27_parse_announced.py      # announced or not, per county and ye
 python pipeline/28_unannounced_hypothesis.py  # the pre-registered hypothesis
 python pipeline/54_inspection_mix.py       # the mix behind the unannounced share
 python pipeline/55_routine_notice.py       # the routine reports against the range
+python pipeline/56_within_county_notice.py # notice within county, registered before it runs
 python pipeline/29_check_grounds.py        # is the register of cited grounds closed?
 python pipeline/30_draw_species_sample.py  # the blind sample the species rule is checked against
 python pipeline/31_permit_decision_types.py   # what the publisher calls each permit decision
@@ -345,7 +346,7 @@ ruff check . && ruff format --check .
 pytest
 ```
 
-The 257 tests carry guarantees beyond ordinary unit testing: the generated
+The 273 tests carry guarantees beyond ordinary unit testing: the generated
 schema module must match its design document, the figures in the
 documentation must hold against the data files, no personal data may exist
 in the repository, the retrieval layer must refuse paraphrases, false

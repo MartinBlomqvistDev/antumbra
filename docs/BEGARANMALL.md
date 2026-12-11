@@ -1650,3 +1650,422 @@ gäller: inga brev till länen.
    föranmälan.
 4. Spannet på sidan Sverige ersätts av de exakta talen där de finns, och spannet
    står kvar i datafilen.
+
+### Tillämpningsnot 12, 2026-12-11: jämförelsen inom län, förregistrerad före läsningen
+
+Skriven efter leveransen den 8 december och innan svaren i punkttabellerna lästes.
+Undantagen är de två tabeller som anges under **Det som är sett**.
+
+**Bakgrund.** Avsnitt 10 förregistrerade två prövningar av hypotesen om oanmälda
+kontroller. Den andra jämför bristandelen vid oanmälda och föranmälda kontroller inom
+samma län, djurslag och kontrolltyp. Augustiuttaget korsade inte anmälningsform med
+brist. Den jämförelsen förblev därför oprövad, som tillämpningsnot 10 skriver.
+Jordbruksverket levererade den 8 december de 84 rapporter som begäran C-rutin i
+tillämpningsnot 11 gällde. Varje rapport gäller ett län, ett år och en
+anmälningsform. Varje rapport har också en punkttabell. För var och en av
+checklistans 58 kontrollpunkter anger den antalet svar Ja, Nej, Ej aktuell och Ej
+kontrollerad, summerat över rapportens kontroller. Noten förregistrerar jämförelsen
+på det materialet. Beräkningen står i `pipeline/56_within_county_notice.py`, som
+committas tillsammans med noten. Stegets tester körs på syntetiska rapporter.
+
+**Det som är sett.**
+
+1. Steg 55 öppnade alla 84 rapporter och gick igenom varje rad. Steget behöll bara
+   rubrikfälten och antalet kontroller per rapport. De står i
+   `data/rutin_oanmalda.jsonl`.
+2. Vid formatkontrollen den 10 december skrevs två punkttabeller ut i sin helhet:
+   Stockholms för aviserade kontroller 2024 och 2025. Utskriften visade för varje
+   punkt Ja, Nej, Ej aktuell, Ej kontrollerad och Summa. Den visade också talet i
+   raden Övrigt och raderna Antal svar och Antal gånger checklista använd.
+   `docs/VERIFIERAT.md` sade bara att summorna syntes. Ett daterat tillägg i samma
+   commit som noten säger vad som syntes.
+3. Samma dag skrevs textcellerna i de två filerna ut, alltså kategori, punktkod och
+   beskrivning. Ur dem kommer punktlistan i steg 56. På dem bygger också
+   genomgången av att Nej är det bristande svaret i varje punkt. Stegets inläsning
+   och layoutkontroll provkördes på samma två filer. Det enda som skrevs ut då var
+   provens utfall. Layouten stämde och alla 58 punkter fanns. Summorna gick ihop.
+   Varje punkts summa var lika med antalet kontroller, 56 respektive 35.
+4. Utöver rubrikfälten och antalet kontroller har inget setts ur någon oaviserad
+   rapport eller ur något annat läns rapporter.
+   Martin Blomqvist har inte själv öppnat någon av rapporterna, räknat något ur dem
+   eller räknat sambandet i E1 under punkt 8.
+   Stockholm ingår inte i huvudprövningen, eftersom länets aviserade tabeller är
+   sedda. En känslighetsrad tar med länet. Ur Stockholms tabeller går det inte att
+   räkna någon skillnad mellan anmälningsformerna, eftersom ingen oaviserad tabell
+   är sedd. Ur dem går det däremot att räkna länets andel Nej vid föranmälda
+   kontroller och antalet bedömda punkter per kontroll, för båda åren. Måttet,
+   grindarnas gränser och kalibreringens antaganden bestämdes efter att tabellerna
+   hade setts. Vad tabellerna visade kan därför i princip ha påverkat alla tre.
+
+**Förregistrerat före läsningen.**
+
+1. **Måttet.** För varje rapport räknas andelen Nej bland de bedömda
+   kontrollpunkterna: summan av Nej delad med summan av Ja och Nej över de 58
+   punkterna i rad 17 till 74. Ej aktuell och Ej kontrollerad ingår inte. En tom
+   svarscell räknas som noll. Varje punkt är formulerad som ett krav som uppfylls.
+   Ett exempel är "Daglig tillsyn sker normalt av alla djur." Nej är därför det
+   bristande svaret i alla 58. Ingen punkt utesluts. Raden Övrigt, "Stämmer det att
+   inga övriga brister upptäcktes vid kontrollen?", har ett tal i en kolumn utan
+   rubrik och inga svar i kolumnerna Ja och Nej. Rapporten säger inte vad talet
+   räknar. Det ingår därför inte i något mått och redovisas som det står.
+2. **Måttet ersätter bristandelen.** Avsnitt 10 räknar andelen kontroller med brist.
+   Den andelen går inte att räkna ur rapporterna, eftersom de summerar svaren per
+   punkt utan att knyta något svar till en kontroll. Andelen Nej är bristandelen
+   gånger antalet Nej per kontroll med brist, delat med antalet bedömda punkter per
+   kontroll. Den följer därför bristandelen när de två senare talen är lika vid båda
+   anmälningsformerna. Andelen Nej kallas aldrig bristandel. Jämförelsen gäller
+   nötkreatur och kontrolltypgruppen Normalkontroll. Gruppen rymmer sju
+   kontrolltyper, som rapporterna inte skiljer åt. Avsnitt 10 jämför inom
+   kontrolltyp. Den avvikelsen står i redovisningen.
+3. **Urvalet, bestämt ur publicerade antal.** Ett län och år ingår om båda
+   rapporterna har minst tre kontroller. Det är också gränsen för vad som
+   publiceras per rapport. Ett län och år utesluts om antalet rutinkontroller på
+   någon sida är större än augustirapportens antal för samma län, år och
+   anmälningsform över alla kontrolltypgrupper i `data/foranmalda.jsonl`. Ur samma
+   register kan en grupp inte rymma fler kontroller än alla grupper tillsammans, så
+   länge registret inte har ändrats mellan uttaget i augusti och uttaget i december.
+   Regeln skrevs sedan de publicerade antalen visat att Örebro 2025 har 57 oanmälda
+   rutinkontroller mot 19 oanmälda kontroller över alla grupper. Stockholm utesluts
+   enligt punkt 4 under **Det som är sett**.
+4. **Det som återstår.** Kvar blir 28 län och år i 17 län, 12 för 2024 och 16 för
+   2025. De har 370 oanmälda och 2 436 föranmälda kontroller. Norrbotten,
+   Stockholm, Västmanland och Örebro faller bort helt. Varje län och år får vikten
+   föranmälda gånger oanmälda delat med summan av de två. Vikternas summa är 302,05.
+   Västra Götaland bär 19,3 procent av vikten, Kronoberg 13,4 och Värmland 10,5.
+   Steget bär urvalets antal och stannar innan det öppnar en rapport om urvalet
+   avviker från dem.
+
+   | Län | 2024: föranmälda/oanmälda, vikt | 2025: föranmälda/oanmälda, vikt |
+   | --- | --- | --- |
+   | Blekinge | 11/8, 4,63 | 4/9, 2,77 |
+   | Dalarna | 39/7, 5,93 | 48/14, 10,84 |
+   | Gotland | 45/3, 2,81 | |
+   | Gävleborg | 52/7, 6,17 | 84/3, 2,90 |
+   | Halland | 39/5, 4,43 | 102/10, 9,11 |
+   | Jämtland | 42/15, 11,05 | 39/19, 12,78 |
+   | Jönköping | 83/16, 13,41 | 111/13, 11,64 |
+   | Kalmar | | 69/11, 9,49 |
+   | Kronoberg | 74/29, 20,83 | 197/22, 19,79 |
+   | Skåne | | 86/30, 22,24 |
+   | Södermanland | 43/6, 5,27 | 36/7, 5,86 |
+   | Uppsala | | 42/6, 5,25 |
+   | Värmland | 82/24, 18,57 | 109/15, 13,19 |
+   | Västerbotten | 95/9, 8,22 | 102/9, 8,27 |
+   | Västernorrland | | 21/3, 2,63 |
+   | Västra Götaland | 274/32, 28,65 | 405/32, 29,66 |
+   | Östergötland | | 102/6, 5,67 |
+
+5. **Prövningen.** Per län och år räknas skillnaden mellan andelen Nej vid oanmälda
+   och vid föranmälda kontroller. Teststorheten är det viktade medelvärdet av
+   skillnaderna. Den är lika med skillnaden mellan de två viktade nivåerna, som
+   redovisas bredvid. Hypotesen är att teststorheten är större än noll. Prövningen
+   är ensidig. Nollhypotesen är att anmälningsformen inom varje län inte säger något
+   om andelen Nej. Länet är enheten, eftersom samma handläggare och djurhållningar
+   kan förekomma båda åren. Prövningen byter tecken på ett läns hela bidrag, båda
+   åren tillsammans. Den räknar igenom alla teckenmönster, 131 072 om alla 17 län
+   står kvar. p-värdet är andelen mönster som når minst det observerade värdet.
+   Prövningen slumpar ingenting. Fröet 20260821 gäller E1 och kalibreringen, som
+   slumpar.
+
+   Prövningen kräver inte att kontrollerna är oberoende av varandra, eftersom den
+   bara byter tecken på länens bidrag. Inget intervall räknas, eftersom rapporterna
+   är en totalräkning. p-värdet jämför den observerade skillnaden med de skillnader
+   som teckenbytena ger.
+
+   Den minsta skillnad som hade gett stöd är det minsta värde på teststorheten som
+   högst 5 procent av mönstren når. Teststorheten och den minsta skillnaden
+   redovisas i procentenheter med två decimaler, de två nivåerna i procent med två
+   decimaler och p-värdet med fyra. Bredvid p-värdet står antalet mönster som når
+   det observerade värdet och antalet mönster totalt. Utfallet avgörs av deras
+   kvot.
+6. **Utfallet bestäms av huvudprövningen ensam.** Stöd: teststorheten är större än
+   noll och p är högst 0,05. Inget stöd: p är större än 0,05, oavsett tecken. Ej
+   prövbar: en grind stoppar steget eller färre än tio län återstår. Ingenting
+   justeras i efterhand, oavsett utfall: varken måttet, punkterna, vikterna,
+   golvet, grindarna, uteslutningarna, åren, prövningen eller riktningen. Ingen
+   tvåsidig prövning ersätter den ensidiga. Ett nytt försök kräver en ny
+   förregistrering innan det körs.
+7. **Grindarna, i ordning, innan prövningen räknas.** G0: varje rapports sha256 ska
+   stämma med leveransmanifestet, annars stoppar steget. Stoppar G0 steget,
+   återställs rapporten byte för byte ur den arkiverade leveransen. Därefter körs
+   steget om. G1: layouten ska stämma. Ovanför rad 16 står ingenting utanför de två
+   första kolumnerna. Rad 16 är rubrikraden. Rad 17 till 74 bär de 58 punkterna i
+   ordning med kategori, kod och beskrivning. I de raderna står tal bara i
+   kolumnerna Ja till Summa. Rad 75 till 77 är Övrigt, Antal svar och Antal gånger
+   checklista använd. I raden Övrigt får ett tal stå bara i kolumnen utan rubrik.
+   Ingenting står till höger om kolumn 9 eller under rad 77. G1 läser text och ser
+   var det står tal utan att läsa talen. En fil som avviker tar sitt län och år ur
+   prövningen. Visar layoutläget att en avvikelse beror på ett fel i steget, rättas
+   steget i en egen commit med skälet. Rättelsen pushas innan något svar läses. G2:
+   ett svar som inte är ett heltal, noll eller större, tar länet och året ur
+   prövningen. En summa som inte stämmer redovisas och utesluter ingenting. G3:
+   antalet kontroller i varje fil ska vara detsamma som i
+   `data/rutin_oanmalda.jsonl`, annars stoppar steget. G4: har två rapporter
+   identiska punkttabeller, tas varje län och år med någon av dem ur prövningen.
+   Vilka rapporter som är identiska redovisas. I augustileveransen var en rapport
+   för grisar identisk med ett annat läns. G5: är svaren per punkt och kontroll fler
+   än 1,5 vid någon av anmälningsformerna, är tabellen sannolikt inte delad på
+   anmälningsform. Länet och året tas då ur prövningen. En delad tabell ger ett svar
+   per punkt och kontroll. En odelad tabell ger minst två vid den anmälningsform som
+   har färre kontroller. G6: ett län och år utan bedömda punkter på någon sida tas
+   ur prövningen. Varje uteslutning redovisas med län, år och grind.
+8. **Sekundärt, i fast ordning. Inget av det ändrar utfallet.** S1: antalet Nej per
+   kontroll i stället för andelen, med samma prövning. Det ligger närmare avsnitt
+   10:s enhet och växer med hur många punkter som bedömdes. S2: punkt för punkt.
+   Inom varje län och år jämförs bara punkter som bedömdes vid båda
+   anmälningsformerna. Varje punkt jämförs med sig själv, så skillnader i vilka
+   punkter som gällde djurhållningarna väger mindre. Varje punkt får vikten bedömda
+   svar vid föranmälda kontroller gånger bedömda svar vid oanmälda, delat med
+   summan av de två. Länen och åren vägs sedan som i huvudprövningen. S3: varje år
+   för sig. Känslighet: Stockholm med, golv 1, golv 5 och ett län i taget borttaget.
+   Raden med golv 1 bygger på rapporter under publiceringsgränsen och går inte att
+   räkna om ur de publicerade filerna.
+
+   Beskrivande, utan p-värden. D1: bedömda punkter, Ej aktuell och Ej kontrollerad
+   per kontroll vid varje anmälningsform. D2: andelen Nej per kategori. D3: de
+   gränser som svaren sätter för andelen kontroller med brist, jämförda med andelen
+   rutinrader med brist i augustileveransens excelfil. D4: talet i raden Övrigt
+   bredvid antalet kontroller.
+
+   E1, utforskande och inte blind: avsnitt 10:s prövning över län med steg 28:s
+   rangkorrelation och permutationstest. Den exakta andelen oanmälda bland
+   rutinkontrollerna ersätter andelen oanmälda över alla kontrolltyper. Den andra
+   sidan är som i steg 28 andelen rutinrader för nötkreatur med brist i
+   `data/bristandel.jsonl`. Ett län och år ingår om rapporterna har minst 20
+   rutinkontroller och excelfilen minst 20 rutinrader. Stockholm är med, eftersom
+   E1 inte läser någon punkttabell. Örebro 2025 utesluts enligt regeln i punkt 3.
+   Det ger 20 län för 2024 och 18 för 2025. Båda talen per län har legat i repot
+   och datasetet sedan den 10 december, i `data/rutin_oanmalda.jsonl` och
+   `data/bristandel.jsonl`. Sambandet har inte räknats före noten.
+
+   Vid ej prövbar körs inget av det som står i den här punkten.
+9. **Vad prövningen kan visa.** Kalibreringen i steg 56 körs med `--calibrate` och
+   fröet 20260821. Den simulerar svar med de faktiska antalen kontroller i de 28
+   länen och åren, i 2 000 körningar utan skillnad och 1 000 för varje skillnad.
+   Den antar 1,5 Nej per kontroll över 40 bedömda punkter, alltså en andel Nej på
+   3,75 procent. Nivån varierar mellan län och år kring det antagna värdet. Två
+   antaganden om spridningen mellan kontrollerna prövas, en mindre och en större.
+   Med den mindre spridningen får ungefär hälften av kontrollerna minst ett Nej.
+   Det ligger nära andelen rutinrader för nötkreatur med brist i excelfilen, 51
+   procent 2024 och 45 procent 2025. De 40 bedömda punkterna sätter bara skalan och
+   ändrar ingen av andelarna i tabellen.
+
+   | Fler Nej per kontroll vid oanmälda | Stöd, mindre spridning | Stöd, större spridning |
+   | --- | --- | --- |
+   | inga | 3,5 % | 3,9 % |
+   | 20 % | 46 % | 32 % |
+   | 30 % | 75 % | 51 % |
+   | 50 % | 97 % | 84 % |
+
+   Får varje län dessutom en egen skillnad, med en spridning på omkring 25 procent
+   mellan länen och noll i genomsnitt, ger prövningen stöd i 3,05 procent av
+   körningarna med den mindre spridningen. Utfallet inget stöd utesluter alltså inte
+   att oanmälda kontroller har 20 eller 30 procent fler Nej per kontroll. Den minsta
+   skillnad som hade gett stöd räknas ur utfallet och redovisas bredvid det.
+10. **Konkurrerande förklaringar, som redovisas med utfallet.** Urval inom gruppen:
+    Normalkontroll rymmer riktade, riskbaserade och slumpvis valda kontroller. Går
+    de oanmälda kontrollerna dit problem misstänks, blir andelen Nej högre utan att
+    anmälningsformen spelar roll. Går de riktade kontrollerna till föranmälda
+    besök, döljs en verklig skillnad. Rapporterna visar inte skälen. Omvänd
+    riktning: tidigare brister kan leda till oanmälda besök hos samma djurhållare.
+    Kontrolltypsmixen inom gruppen kan dra åt båda hållen. Besättningens
+    sammansättning avgör vilka punkter som gäller. S2 och D1 belyser det. Vid ett
+    oanmält besök kan djurhållaren eller journalerna saknas, så att fler punkter
+    blir Ej kontrollerad. D1 visar det. Jämförelsen inom län och år håller länets
+    praxis fast. Handläggarnas praxis kan ändå skilja mellan kontrollerna.
+    Rapporterna gäller hela år utan datum, så säsongen kan samvariera med
+    anmälningsformen. Fältet Aviserad anger om en föranmälan gjordes. Det säger
+    ingenting om hur lång tid före. Brister som bara står under Övrigt räknas inte.
+    En kontroll med många Nej väger som många kontroller med ett.
+11. **Förskrivna texter.** Den som gäller står överst på varje yta där utfallet
+    redovisas. Under varje text står dess engelska lydelse, som används ordagrant
+    på de engelska ytorna. Talen i hakparenteser hämtas ur utfallsfilen och skrivs
+    som punkt 5 anger.
+
+    Vid inget stöd:
+
+    > Jämförelsen inom län gav inget stöd för oanmäld-hypotesen. Vid
+    > rutinkontroller av nötkreatur 2024 och 2025 jämfördes andelen Nej-svar bland
+    > bedömda kontrollpunkter vid oanmälda och föranmälda kontroller i samma län och
+    > år. [Om skillnaden är positiv:] Skillnaden var [T] procentenheter i
+    > hypotesens riktning. Prövningen kunde inte skilja den från vad en slumpvis
+    > fördelning av anmälningsformen inom varje län ger. [Om skillnaden är
+    > negativ:] Skillnaden var [T utan tecken] procentenheter åt motsatt håll mot
+    > hypotesen. Den riktningen var inte förregistrerad och prövas inte. [Om
+    > skillnaden är noll:] Skillnaden var noll. Underlaget var [N_u] oanmälda och
+    > [N_a] föranmälda kontroller i [L] av 21 län. Det ensidiga p-värdet blev [p].
+    >
+    > Måttet ersätter det mått som förregistrerades i augusti 2026: andelen
+    > kontroller med brister. Den andelen går inte att räkna ur rapporterna,
+    > eftersom varje rapport summerar svaren per kontrollpunkt över alla sina
+    > kontroller. Gruppen Normalkontroll rymmer sju kontrolltyper. Hur de fördelar
+    > sig på oanmälda och föranmälda kontroller framgår inte.
+    >
+    > Andelen Nej-svar vid föranmälda kontroller var [R_a] procent. Den minsta
+    > skillnad som hade gett stöd var [q] procentenheter. En verklig skillnad av den
+    > storleken kan finnas utan att prövningen visar den.
+    >
+    > Svaren per kontrollpunkt ligger i datasetet, så att jämförelsen går att göra
+    > om. Den skillnad mellan länen som hypotesen gällde står kvar. Nationell
+    > djurskyddsrapport 2024 (OVR737) skriver: "Under 2024 rapporterade en
+    > länsstyrelse brister vid 33 procent av rutinkontrollerna, medan en annan
+    > rapporterade brister vid 84 procent av rutinkontrollerna." Jämförelsen inom
+    > län gav ingen förklaring till den skillnaden.
+
+    > The within-county comparison gave no support for the unannounced
+    > hypothesis. For routine inspections of cattle in 2024 and 2025, the share of
+    > No answers among assessed checkpoints was compared between unannounced and
+    > pre-announced inspections in the same county and year. [If the difference is
+    > positive:] The difference was [T] percentage points in the direction of the
+    > hypothesis. The test could not tell it apart from what a random allocation of
+    > notice status within each county gives. [If the difference is negative:] The
+    > difference was [T without sign] percentage points in the opposite direction to
+    > the hypothesis. That direction was not pre-registered and is not tested. [If
+    > the difference is zero:] The difference was zero. The basis was [N_u]
+    > unannounced and [N_a] pre-announced inspections in [L] of 21 counties. The
+    > one-sided p-value was [p].
+    >
+    > The measure replaces the one pre-registered in August 2026: the share of
+    > inspections with deficiencies. That share cannot be computed from the
+    > reports, because each report sums the answers per checkpoint over all its
+    > inspections. The group Normalkontroll covers seven inspection types. How they
+    > divide between unannounced and pre-announced inspections is not shown.
+    >
+    > The share of No answers at pre-announced inspections was [R_a] percent. The
+    > smallest difference that would have given support was [q] percentage points.
+    > A real difference of that size can exist without the test showing it.
+    >
+    > The answers per checkpoint are in the dataset, so the comparison can be
+    > repeated. The difference between counties that the hypothesis concerned
+    > remains. The Board of Agriculture's national animal welfare report for 2024
+    > (OVR737) states, in translation: "In 2024, one county administrative board
+    > reported deficiencies at 33 percent of routine inspections, while another
+    > reported deficiencies at 84 percent of routine inspections." The
+    > within-county comparison gave no explanation of that difference.
+
+    Vid stöd:
+
+    > Jämförelsen inom län gav stöd för oanmäld-hypotesen. Vid rutinkontroller av
+    > nötkreatur 2024 och 2025 var andelen Nej-svar bland bedömda kontrollpunkter i
+    > genomsnitt högre vid oanmälda kontroller än vid föranmälda kontroller i samma
+    > län och år. Skillnaden var [T] procentenheter. Andelen Nej-svar vid
+    > föranmälda kontroller var [R_a] procent. Underlaget var [N_u] oanmälda och
+    > [N_a] föranmälda kontroller i [L] av 21 län. Det ensidiga p-värdet blev [p].
+    >
+    > Jämförelsen visar inte vad anmälningsformen i sig gör. Avvägningen oanmäld
+    > eller föranmäld görs per kontroll. Skälen syns inte i rapporterna. Måttet
+    > räknar svar per kontrollpunkt. Det ersätter det mått som förregistrerades i
+    > augusti 2026: andelen kontroller med brister. Den andelen går inte att räkna
+    > ur rapporterna. Gruppen Normalkontroll rymmer sju kontrolltyper, som
+    > rapporterna inte skiljer åt.
+
+    > The within-county comparison gave support for the unannounced hypothesis.
+    > For routine inspections of cattle in 2024 and 2025, the share of No answers
+    > among assessed checkpoints was on average higher at unannounced inspections
+    > than at pre-announced inspections in the same county and year. The difference
+    > was [T] percentage points. The share of No answers at pre-announced
+    > inspections was [R_a] percent. The basis was [N_u] unannounced and [N_a]
+    > pre-announced inspections in [L] of 21 counties. The one-sided p-value was
+    > [p].
+    >
+    > The comparison does not show what notice status itself does. Whether an
+    > inspection is announced is decided per inspection. The reasons are not
+    > visible in the reports. The measure counts answers per checkpoint. It
+    > replaces the measure pre-registered in August 2026: the share of inspections
+    > with deficiencies. That share cannot be computed from the reports. The group
+    > Normalkontroll covers seven inspection types, which the reports do not
+    > separate.
+
+    Vid ej prövbar:
+
+    > Jämförelsen inom län kunde inte genomföras som den förregistrerades. Skälet
+    > var [att en rapport inte längre stämde med leveransmanifestet | att antalet
+    > kontroller i en rapport inte stämde med de publicerade antalen | att färre än
+    > tio län återstod sedan grindarna tagit [n] län och år ur prövningen].
+    > Jämförelsen inom län förblir därmed oprövad.
+
+    > The within-county comparison could not be carried out as pre-registered. The
+    > reason was [that a report no longer matched the delivery manifest | that the
+    > number of inspections in a report did not match the published counts | that
+    > fewer than ten counties remained after the gates had removed [n]
+    > county-years]. The within-county comparison therefore remains untested.
+
+    Följande meningar läggs till när deras villkor är uppfyllt. De ändrar aldrig
+    utfallet.
+
+    Q1, om S1 har motsatt tecken mot teststorheten: "Räknat som Nej-svar per
+    kontroll går skillnaden åt motsatt håll mot huvudmåttet. Måtten skiljer sig
+    bara i antalet bedömda kontrollpunkter per kontroll. Det talet står bredvid."
+    På engelska: "Counted as No answers per inspection, the difference goes in the
+    opposite direction to the main measure. The two measures differ only in the
+    number of assessed checkpoints per inspection. That number is shown
+    alongside."
+
+    Q2, om S2 har motsatt tecken mot teststorheten: "Jämfört kontrollpunkt för
+    kontrollpunkt går skillnaden åt motsatt håll mot huvudmåttet. Måtten går isär
+    när bedömningarna fördelar sig olika på kontrollpunkterna vid de två
+    anmälningsformerna." På engelska: "Compared checkpoint by checkpoint, the
+    difference goes in the opposite direction to the main measure. The two
+    measures diverge when the assessments are spread differently across the
+    checkpoints under the two notice statuses."
+
+    Q3, om åren i S3 har olika tecken: "De två åren pekar åt olika håll." På
+    engelska: "The two years point in different directions."
+
+    Q4, om något län som tas bort flyttar p-värdet till andra sidan om 0,05: "I [n]
+    av [L] körningar där ett län i taget tas bort hamnar p-värdet på andra sidan om
+    0,05." På engelska: "In [n] of [L] runs with one county removed at a time, the
+    p-value falls on the other side of 0.05."
+
+    Q5, vid inget stöd om S1, S2 eller något av åren i S3 har p högst 0,05:
+    "[Prövningen med antalet Nej-svar per kontroll | Prövningen kontrollpunkt för
+    kontrollpunkt | Prövningen för 2024 | Prövningen för 2025] gav ett p-värde på
+    [p]. Den är sekundär och ändrar inte utfallet." På engelska: "[The test with
+    No answers per inspection | The checkpoint-by-checkpoint test | The test for
+    2024 | The test for 2025] gave a p-value of [p]. It is secondary and does not
+    change the outcome."
+
+    Inget av följande ord används om utfallet: tendens, nära signifikant,
+    statistiskt säkerställd, motbevisad, bekräftad. På engelska gäller det trend,
+    marginally significant, statistically significant, disproved och confirmed.
+    Ingen text säger att oanmälda kontroller hittar fler brister. Inget verb säger
+    att anmälningsformen orsakar något.
+12. **Publiceringen.** Noten och steg 56 pushas först. Därefter körs stegets
+    layoutläge och sedan analysen en gång. Steget vägrar öppna en rapport innan
+    noten ligger på origin/main och innan notens commit rymmer steget. Steget och
+    dess underlag ska också vara identiska med versionerna på origin/main. Varje
+    rad i utfallsfilen bär notens commit och den commit som steget kördes från.
+    Raden säger också om steget fortfarande är som i notens commit. Ett fel är att
+    steget inte gör det som noten säger. Visar layoutläget ett sådant fel, rättas
+    det i en egen commit med skälet innan analysen körs. Efter analysen rättas bara
+    sådana fel, på samma sätt. En rättelse får bara föra steget närmare
+    definitionerna i den här noten. Definitionerna ändras aldrig. Den rättade
+    körningens utfall gäller. Båda körningarna redovisas. Steget vägrar köra om en
+    tidigare körnings filer inte är committade.
+
+    Utfallet skrivs i `data/rutin_jamforelse_utfall.jsonl`, skillnaden per län och
+    år i `data/rutin_jamforelse.jsonl` och svaren per punkt i
+    `data/rutin_punktsvar.jsonl`. Svaren står där för varje rapport som har minst
+    tre kontroller och klarar G1 och G2. Skillnaden står bara för län och år där
+    båda rapporterna har minst tre kontroller. På sidorna redovisas bara de samlade
+    talen: teststorheten, båda nivåerna, p-värdet, antalet län och kontroller, den
+    minsta skillnad som hade gett stöd och hur många län som har en positiv
+    skillnad. Ingen sida har en tabell per län eller en rangordning av län. Inget
+    län beskrivs som att det avviker från förordning (EU) 2017/625. Svaren per
+    kontrollpunkt är Jordbruksverkets egna. Skillnaderna per län och år räknas ur
+    dem med reglerna i den här noten. Beslut 0c i `docs/PUBLICERING.md` gäller
+    båda, som i tillämpningsnot 11: inga brev till länen. Avsnitt 10 ändras inte.
+
+**Status i protokollet.** Jämförelsen står utanför de 43 och flaggas `C-rutin`.
+Begäran i tillämpningsnot 11 har samma flagga. Loggen får en rad `förregistrering`
+för den här noten, en rad när layoutläget har körts och en rad `utfall` när
+analysen har körts.
+
+**Det som noten inte gör.** Inga andra prövningar körs eller redovisas under noten.
+
+**Förkastat:** teckenbyte per län och år var för sig, slumpade teckenmönster, år
+som slås samman innan andelarna räknas och spannet i tillämpningsnot 11 som
+uteslutningsgrund. Skälen för de två första står i punkt 5. Sammanslagna år kan
+blanda ihop en skillnad mellan åren med en skillnad mellan anmälningsformerna, när
+andelen oanmälda skiftar mellan åren inom ett län. Spannet prövar antagandet om
+dubbletterna i excelfilen.

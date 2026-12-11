@@ -3740,6 +3740,28 @@ inte förrän en analys av dem är förregistrerad. Summorna i punkttabellerna f
 Stockholms aviserade kontroller 2024 och 2025 syntes när formatet kontrollerades. Det
 står här så att en förregistrering kan redovisa det.
 
+**Tillägg 2026-12-11: vad som syntes.** Vid formatkontrollen den 10 december skrevs
+Stockholms två punkttabeller för aviserade kontroller ut i sin helhet. Utskriften
+visade för varje punkt Ja, Nej, Ej aktuell, Ej kontrollerad och Summa. Den visade
+också talet i raden Övrigt och raderna Antal svar och Antal gånger checklista använd.
+Meningen ovan nämner bara summorna. Den står kvar som den skrevs. Tillämpningsnot 12
+i `docs/BEGARANMALL.md` redovisar allt som är sett och lämnar Stockholm utanför
+huvudprövningen.
+
+**Tillägg 2026-12-11: Örebro 2025 mot rapporterna i augusti.** Rapporten för
+oaviserade kontroller i Örebro 2025 räknar 57 kontroller i gruppen Normalkontroll.
+Augustirapporten för oaviserade kontroller av nötkreatur i samma län och år räknar
+19 kontroller över alla kontrolltyper (`data/foranmalda.jsonl`). Ur samma register
+kan en grupp inte rymma fler kontroller än alla typer tillsammans, så länge registret
+inte har ändrats mellan uttaget i augusti och uttaget i december. Vad skillnaden
+beror på framgår inte av rapporterna. Båda förklaringarna under punkt 1 gäller hur
+rapporterna förhåller sig till excelfilen. Ingen av dem förklarar skillnaden.
+Rapporten för aviserade kontroller i samma län och år räknar också 57. Grind G4 i
+tillämpningsnot 12 prövar om de två rapporternas punkttabeller är identiska när
+analysen körs. De 83 andra rapporterna räknar högst lika många kontroller som
+augustirapporterna. Utan Örebro 2025 blir den nationella andelen för 2025 11,8
+procent: 223 oanmälda av 1 888 rutinkontroller.
+
 ## Förordning (EU) 2017/625 om offentlig kontroll, läst 2026-11-26
 
 Läst i fulltext på EUR-Lex, svensk språkversion, i originaltexten (CELEX
