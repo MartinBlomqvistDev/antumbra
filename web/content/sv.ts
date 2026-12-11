@@ -344,9 +344,12 @@ export const sv: Copy = {
       hypothesis:
         "Hypotesen skrevs innan någon begäran gick: oanmälda kontroller ger " +
         "oftare konstaterade brister än föranmälda, och andelen oanmälda " +
-        "förklarar en del av spridningen mellan länen. Bara den andra halvan " +
-        "gick att pröva, som ett rangsamband över länen, och bara för " +
-        "nötkreatur når tillräckligt många län golvet på båda måtten.",
+        "förklarar en del av spridningen mellan länen. Steg 28 prövade den " +
+        "andra halvan som ett rangsamband över länen. Bara för nötkreatur når " +
+        "tillräckligt många län golvet på båda måtten. Den första halvan går " +
+        "inte att pröva som den skrevs. Den 11 december 2026 jämfördes i " +
+        "stället andelen Nej-svar mellan oanmälda och föranmälda kontroller " +
+        "inom län. Utfallet står under rubriken om jämförelsen inom län.",
       outcome:
         "I det rena måttet, rutinkontroller, finns inget stöd: 2024 ger " +
         "ingenting och 2025 ett positivt samband som inte når signifikans. " +
@@ -360,7 +363,7 @@ export const sv: Copy = {
       limits: [
         "En rad i uttaget är en djurhållare vid en kontroll. En kontroll med två djurhållare blir två rader, och filen bär ingen identifierare som gör att de kan läggas ihop. Andelen med brist är en andel över djurhållarrader.",
         "Bristflaggan sitter på kontrollen. En kontroll som rör flera djurslag kan bära en brist som gäller ett annat djur än det raden räknas på.",
-        "Skillnaden i bristandel mellan oanmälda och föranmälda kontroller inom samma län går inte att räkna, eftersom aviseringen aldrig korsades med bristen i uttaget.",
+        "Skillnaden i bristandel mellan oanmälda och föranmälda kontroller inom samma län går inte att räkna, eftersom aviseringen aldrig korsades med bristen i uttaget. Jämförelsen inom län nedan räknar i stället andelen Nej-svar i rapporterna den 8 december 2026.",
         "Inga intervall redovisas här, eftersom raderna inte är oberoende kontroller. Två län med olika andel ska inte läsas som åtskilda bara för att talen skiljer sig.",
         "Rutinrapporterna gäller kontrolltypgruppen Normalkontroll. Gruppens typer har andra namn än excelfilens rutintyper. Att de avser samma kontroller är en läsning som Jordbruksverket inte har bekräftat. I 19 av 42 län och år räknar rapporterna lika många kontroller som excelfilen har rutinrader. I 40 skiljer sig talen med högst tio procent.",
         "Kontrollmixen räknas på djurhållarrader ur excelfilen och aviseringen på rapporterna. Spannet förutsatte att dubbletterna i excelfilen fördelar sig jämnt mellan kontrolltyperna. Rutinrapporterna räknar kontroller och behöver inte det antagandet.",
@@ -470,6 +473,61 @@ export const sv: Copy = {
           rho: "Spearmans rho",
           p: "p, permutation",
         },
+      },
+      within: {
+        heading: "Jämförelsen inom län, som tillämpningsnot 12 förregistrerade den",
+        outcome: [
+          "Jämförelsen inom län gav stöd för oanmäld-hypotesen. Vid " +
+            "rutinkontroller av nötkreatur 2024 och 2025 var andelen Nej-svar " +
+            "bland bedömda kontrollpunkter i genomsnitt högre vid oanmälda " +
+            "kontroller än vid föranmälda kontroller i samma län och år. " +
+            "Skillnaden var {difference} procentenheter. Andelen Nej-svar vid " +
+            "föranmälda kontroller var {announcedLevel} procent. Underlaget var " +
+            "{unannounced} oanmälda och {announced} föranmälda kontroller i " +
+            "{counties} av 21 län. Det ensidiga p-värdet blev {p} ({hits} av " +
+            "{patterns} mönster).",
+          "Jämförelsen visar inte vad anmälningsformen i sig gör. Avvägningen " +
+            "oanmäld eller föranmäld görs per kontroll. Skälen syns inte i " +
+            "rapporterna. Måttet räknar svar per kontrollpunkt. Det ersätter det " +
+            "mått som förregistrerades i augusti 2026: andelen kontroller med " +
+            "brister. Den andelen går inte att räkna ur rapporterna. Gruppen " +
+            "Normalkontroll rymmer sju kontrolltyper, som rapporterna inte " +
+            "skiljer åt.",
+        ],
+        figures:
+          "Båda nivåerna är viktade. Varje län och år vägs med produkten av " +
+          "antalet föranmälda och antalet oanmälda kontroller, delad med " +
+          "summan av de två. Med de vikterna var andelen Nej-svar bland " +
+          "bedömda kontrollpunkter vid oanmälda kontroller {unannouncedLevel} " +
+          "procent. Prövningen byter tecken på ett läns hela bidrag, båda åren " +
+          "tillsammans. Den räknar igenom alla teckenmönster. P-värdet är " +
+          "andelen mönster som når minst det observerade värdet. Den minsta " +
+          "skillnad som hade gett stöd var {smallest} procentenheter. I " +
+          "{positive} av de {counties} länen var skillnaden positiv.",
+        explanationsLead:
+          "Jämförelsen kan inte skilja anmälningsformen från andra " +
+          "förklaringar. Noten räknade upp dem i förväg:",
+        explanations: [
+          "Urval inom gruppen. Normalkontroll rymmer riktade, riskbaserade och slumpvis valda kontroller. Går de oanmälda kontrollerna dit problem misstänks, blir andelen Nej högre utan att anmälningsformen spelar roll. Går de riktade kontrollerna till föranmälda besök, döljs en verklig skillnad. Rapporterna visar inte skälen.",
+          "Omvänd riktning. Tidigare brister kan leda till oanmälda besök hos samma djurhållare.",
+          "Kontrolltypsmixen inom gruppen kan dra åt båda hållen.",
+          "Besättningens sammansättning avgör vilka kontrollpunkter som gäller. Datasetet har jämförelsen punkt för punkt. Där står också hur många punkter per kontroll som bedömdes, var Ej aktuell och var Ej kontrollerad.",
+          "Vid ett oanmält besök kan djurhållaren eller journalerna saknas, så att fler punkter blir Ej kontrollerad. Datasetet redovisar antalet Ej kontrollerad per kontroll vid båda anmälningsformerna.",
+          "Jämförelsen inom län och år håller länets praxis fast. Handläggarnas praxis kan ändå skilja mellan kontrollerna.",
+          "Rapporterna gäller hela år utan datum, så säsongen kan samvariera med anmälningsformen.",
+          "Fältet Aviserad anger om en föranmälan gjordes. Det säger ingenting om hur lång tid före.",
+          "Brister som bara står under Övrigt räknas inte.",
+          "En kontroll med många Nej väger som många kontroller med ett.",
+        ],
+        sources:
+          "Protokollets tillämpningsnot 12 förregistrerade jämförelsen innan " +
+          "svaren i rapporterna lästes. Undantaget är Stockholms två tabeller " +
+          "för föranmälda kontroller. De skrevs ut i sin helhet den 10 " +
+          "december 2026, vilket noten anger. Stockholm ingår inte i " +
+          "huvudprövningen. Analysen kördes en gång, med steg 56 från notens " +
+          "egen commit. Svaren per kontrollpunkt och skillnaden per län och år " +
+          "ligger i datasetet. Där står också hela utfallet, med de sekundära " +
+          "prövningarna, känslighetsprövningarna och de beskrivande talen.",
       },
     },
     notShown: {
@@ -660,16 +718,24 @@ export const sv: Copy = {
             "varje ytsiffra.",
         },
         {
-          title: "Halva oanmäld-hypotesen går inte att pröva",
+          title: "Bristandelen går inte att dela på anmälningsform inom län",
           body:
             "Förregistreringen begär både sambandet över län och skillnaden " +
             "i bristandel mellan oanmälda och föranmälda kontroller inom " +
-            "samma län, djurslag och kontrolltyp. Den andra delen kräver " +
-            "aviseringsfältet korsat med bristfältet, och det uttaget " +
-            "lämnades inte ut. Den förskrivna nollresultatstexten påstår " +
-            "utfallet av just den prövningen och är struken i stället för " +
-            "återgiven. Den del som gick att pröva skiljer inte ett svagt " +
-            "positivt samband från inget samband.",
+            "samma län, djurslag och kontrolltyp. Över län skiljer prövningen " +
+            "inte ett svagt positivt samband från inget samband. Inom län " +
+            "kräver skillnaden aviseringsfältet korsat med bristfältet. Det " +
+            "uttaget lämnades inte ut. Den förskrivna nollresultatstexten " +
+            "påstår utfallet av en prövning som aldrig gjordes. Den ströks i " +
+            "augusti 2026 och återges inte. Jordbruksverkets rapporter den 8 " +
+            "december 2026 summerar svaren per kontrollpunkt utan att knyta " +
+            "något svar till en kontroll. En jämförelse inom län gjordes " +
+            "därför med andelen Nej-svar bland bedömda kontrollpunkter, för " +
+            "rutinkontroller av nötkreatur och utan uppdelning på kontrolltyp. " +
+            "Måttet förregistrerades i protokollets tillämpningsnot 12 innan " +
+            "svaren lästes. Undantaget är Stockholms två tabeller för " +
+            "föranmälda kontroller, som noten anger. Utfallet står på sidan " +
+            "Sverige.",
         },
         {
           title: "Reservvägen för begäran C används inte",
@@ -677,13 +743,15 @@ export const sv: Copy = {
             "Protokollet föreskrev att begäran C skulle gå till de 21 " +
             "länsstyrelserna om Jordbruksverkets avslag stod sig i " +
             "kammarrätten. Kammarrätten i Jönköping avslog överklagandet den " +
-            "19 november 2026, och vågen skickas ändå inte. Aviseringen och " +
+            "19 november 2026. Vågen skickas ändå inte. Aviseringen och " +
             "bristen registreras i samma register hos Jordbruksverket, som har " +
             "beslutat att de inte kan tas fram tillsammans med rutinbetonade " +
             "åtgärder, så länen skulle troligen svara med samma avslag. Den " +
-            "förregistrerade jämförelsen inom län mellan oanmälda och " +
-            "föranmälda kontroller förblir därför oprövad. Skälen står i " +
-            "protokollets tillämpningsnot 10.",
+            "förregistrerade jämförelsen av bristandelen inom län förblir " +
+            "därför oprövad. Skälen står i protokollets tillämpningsnot 10. " +
+            "En ersättning med andelen Nej-svar prövades i stället på " +
+            "Jordbruksverkets rapporter den 8 december 2026, enligt " +
+            "tillämpningsnot 12.",
         },
         {
           title: "Registertabellen fanns inte i paketen",
@@ -1102,8 +1170,33 @@ export const sv: Copy = {
           {
             path: "data/oanmald_hypotes.jsonl",
             beskrivning:
-              "Prövningen av den förregistrerade hypotesen, med varje " +
-              "delmått och dess utfall.",
+              "Underlaget för steg 28:s prövning över länen: per län, " +
+              "djurslag, år och kategori de föranmälda och oanmälda " +
+              "kontrollerna, andelen oanmälda och bristandelen.",
+          },
+          {
+            path: "data/rutin_punktsvar.jsonl",
+            beskrivning:
+              "Svaren per kontrollpunkt, län, år och anmälningsform ur " +
+              "rapporterna den 8 december 2026: Ja, Nej, Ej aktuell, Ej " +
+              "kontrollerad och summan. Filen tar med varje rapport som har " +
+              "minst tre kontroller och klarar grindarna G1 och G2 i " +
+              "tillämpningsnot 12.",
+          },
+          {
+            path: "data/rutin_jamforelse.jsonl",
+            beskrivning:
+              "Jämförelsen inom län enligt tillämpningsnot 12, per län och " +
+              "år: antalen, vikten, andelarna vid båda anmälningsformerna och " +
+              "skillnaderna där båda rapporterna har minst tre kontroller. Ett " +
+              "län och år utanför prövningen bär skälet eller grinden.",
+          },
+          {
+            path: "data/rutin_jamforelse_utfall.jsonl",
+            beskrivning:
+              "Utfallet av tillämpningsnot 12: huvudprövningen, de sekundära " +
+              "prövningarna, känslighetsraderna, de beskrivande talen, E1 och " +
+              "grindarna.",
           },
           {
             path: "data/atagande.jsonl",

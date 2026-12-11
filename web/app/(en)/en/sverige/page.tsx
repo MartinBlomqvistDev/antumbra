@@ -7,7 +7,12 @@ import { AssociationTable, RegisterTables } from "@/components/register";
 import { ComparisonTable } from "@/components/sweden";
 import { en } from "@/content/en";
 import { swedenStats } from "@/lib/stats";
-import { mixBounds, mixSwing, readSweden } from "@/lib/sverige";
+import {
+  mixBounds,
+  mixSwing,
+  readSweden,
+  withinCounty,
+} from "@/lib/sverige";
 
 const copy = en.sverige!;
 
@@ -311,6 +316,30 @@ export default function Sweden() {
             <li key={item}>{item}</li>
           ))}
         </ul>
+        <h3 className="pt-2 text-base font-semibold">
+          {copy.register.within.heading}
+        </h3>
+        {copy.register.within.outcome
+          .map((paragraph) => withinCounty(paragraph, sweden, LOCALE))
+          .map((paragraph) => (
+            <p key={paragraph} className="max-w-2xl text-sm">
+              {paragraph}
+            </p>
+          ))}
+        <p className="max-w-2xl text-sm">
+          {withinCounty(copy.register.within.figures, sweden, LOCALE)}
+        </p>
+        <p className="max-w-2xl text-sm text-ink-secondary">
+          {copy.register.within.explanationsLead}
+        </p>
+        <ul className="max-w-2xl list-disc space-y-1 pl-5 text-sm text-ink-secondary">
+          {copy.register.within.explanations.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <p className="max-w-2xl text-sm text-ink-secondary">
+          {copy.register.within.sources}
+        </p>
       </section>
       <section className="max-w-2xl space-y-3">
         <h2 className="text-2xl font-semibold tracking-tight">

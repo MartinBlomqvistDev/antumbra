@@ -1,5 +1,5 @@
 {
-  "byggd": "2026-12-10",
+  "byggd": "2026-12-11",
   "p12": {
     "avsant": "2026-10-02",
     "svar_senast": "2026-10-23",
@@ -10817,6 +10817,22 @@
         "rho": 0.5143,
         "p": 0.008
       }
-    ]
+    ],
+    "inom_lan": {
+      "utfall": "stöd",
+      "tillagg": [],
+      "skillnad": 4.7711534708,
+      "niva_oaviserad": 8.201140376,
+      "niva_aviserad": 3.4299869051,
+      "p": 1.52587890625e-05,
+      "monster_som_nar": 2,
+      "monster": 131072,
+      "minsta_skillnad": 2.4614375164,
+      "lan": 17,
+      "lan_ar": 28,
+      "lan_med_positiv_skillnad": 16,
+      "oanmalda": 370,
+      "foranmalda": 2436
+    }
   }
 }

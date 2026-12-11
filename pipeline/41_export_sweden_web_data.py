@@ -81,6 +81,8 @@ ANNOUNCED = ROOT / "data" / "foranmalda.jsonl"
 MIX = ROOT / "data" / "kontrollmix.jsonl"
 MIX_ASSOCIATIONS = ROOT / "data" / "kontrollmix_samband.jsonl"
 ROUTINE = ROOT / "data" / "rutin_oanmalda.jsonl"
+# The outcome of tillämpningsnot 12, written once by step 56.
+WITHIN = ROOT / "data" / "rutin_jamforelse_utfall.jsonl"
 
 
 def load_step36() -> Any:
@@ -235,6 +237,50 @@ def register_block(authorities: list[dict]) -> dict:
             }
             for row in read(ASSOCIATIONS)
         ],
+        "inom_lan": within_county_block(),
+    }
+
+
+def within_county_block() -> dict:
+    """The within-county comparison, as far as tillämpningsnot 12 lets a page go.
+
+    Point 12 of the note allows only the pooled figures on a page: the test
+    statistic, both levels, the p-value, the counts of counties and
+    inspections, the smallest difference that would have given support and how
+    many counties have a positive difference. Point 5 puts the number of sign
+    patterns that reach the observed value, and their total, beside the
+    p-value. Nothing per county leaves this function; the secondary tests stay
+    in the outcome file.
+
+    Returns:
+        The pooled figures of the primary test, unrounded.
+
+    Raises:
+        SystemExit: If the outcome file does not hold exactly one primary row,
+            or if its p-value is not its hits over every sign pattern.
+    """
+    rows = [row for row in read(WITHIN) if row["analys"] == "primär"]
+    if len(rows) != 1:
+        raise SystemExit(f"{WITHIN.name}: väntade en rad primär, fann {len(rows)}")
+    row = rows[0]
+    patterns = 2 ** row["lan"]
+    if not math.isclose(row["monster_som_nar"] / patterns, row["p"]):
+        raise SystemExit(f"{WITHIN.name}: p är inte träffarna över alla mönster")
+    return {
+        "utfall": row["utfall"],
+        "tillagg": row["tillagg"],
+        "skillnad": row["T_procentenheter"],
+        "niva_oaviserad": row["niva_oaviserad_procent"],
+        "niva_aviserad": row["niva_aviserad_procent"],
+        "p": row["p"],
+        "monster_som_nar": row["monster_som_nar"],
+        "monster": patterns,
+        "minsta_skillnad": row["q95_procentenheter"],
+        "lan": row["lan"],
+        "lan_ar": row["lan_ar"],
+        "lan_med_positiv_skillnad": row["lan_med_positiv_skillnad"],
+        "oanmalda": row["oanmalda"],
+        "foranmalda": row["foranmalda"],
     }
 
 

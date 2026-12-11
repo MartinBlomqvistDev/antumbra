@@ -144,6 +144,18 @@ export type Copy = {
           p: string;
         };
       };
+      /**
+       * Tillämpningsnot 12. The outcome paragraphs are the note's pre-written
+       * text and come first; figures in braces are filled from the export.
+       */
+      within: {
+        heading: string;
+        outcome: string[];
+        figures: string;
+        explanationsLead: string;
+        explanations: string[];
+        sources: string;
+      };
     };
     notShown: { heading: string; items: string[] };
     overview: {

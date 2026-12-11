@@ -25,9 +25,12 @@ row says so instead of being dropped.
 
 **The point tables are not read here.** The new reports also carry answers per
 control point, yes and no, for announced and unannounced inspections apart.
-They could bear the within-county comparison that section 10 pre-registered
-and that was struck as impossible, so they are left unread until that analysis
-is pre-registered in its own right.
+They tie no answer to an inspection, so they cannot give the deficiency share
+that section 10's within-county comparison needs. They are left unread here.
+Step 56 reads them for the replacement measure of tillämpningsnot 12, the share
+of No answers among assessed checkpoints. The note was written before the
+answers were read, except in Stockholm's two tables for announced inspections,
+which it declares.
 
 Writes data/rutin_oanmalda.jsonl, one row per county and year.
 

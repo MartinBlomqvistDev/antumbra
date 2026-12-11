@@ -3617,6 +3617,13 @@ aviseringsfältet är korsat med bristfältet, och de 336 rapporterna avser alla
 "Alla kontrolltypgrupper". Den delen är alltså inte svag, den saknas, och
 ingenting sätts i dess ställe.
 
+**Tillägg 2026-12-11.** Meningen ovan om att ingenting sätts i dess ställe står
+kvar som den skrevs. Den gäller steg 28. Rapporterna den 8 december bar svaren
+per kontrollpunkt vid oanmälda och föranmälda kontroller var för sig.
+Tillämpningsnot 12 förregistrerade en jämförelse inom län på de rapporterna,
+med andelen Nej-svar i stället för bristandelen. Utfallet står under rubriken om jämförelsen inom län längre
+ned.
+
 **Bara nötkreatur bär prövningen.** Gris, värphöns och slaktkyckling har för få
 län som når tjugo kontroller i båda måtten.
 
@@ -3761,6 +3768,201 @@ tillämpningsnot 12 prövar om de två rapporternas punkttabeller är identiska 
 analysen körs. De 83 andra rapporterna räknar högst lika många kontroller som
 augustirapporterna. Utan Örebro 2025 blir den nationella andelen för 2025 11,8
 procent: 223 oanmälda av 1 888 rutinkontroller.
+
+**Tillägg 2026-12-11, efter analysen: G4 jämförde inte Örebros rapporter.**
+Tillägget ovan säger att G4 prövar om de två rapporterna för Örebro 2025 har
+identiska punkttabeller. G1 tog rapporten för oaviserade kontroller ur
+prövningen före det, eftersom något står i rad 78 till 80. G4 jämför bara
+tabeller som klarar G1 och G2. De två rapporterna jämfördes därför aldrig.
+Länet och året var redan uteslutet enligt punkt 3 i noten. Loggens rad
+`layoutkontroll` den 11 december säger detsamma.
+
+## Jämförelsen inom län: utfallet av tillämpningsnot 12, 2026-12-11
+
+Jämförelsen inom län gav stöd för oanmäld-hypotesen. Vid rutinkontroller av
+nötkreatur 2024 och 2025 var andelen Nej-svar bland bedömda kontrollpunkter i
+genomsnitt högre vid oanmälda kontroller än vid föranmälda kontroller i samma
+län och år. Skillnaden var 4,77 procentenheter. Andelen Nej-svar vid
+föranmälda kontroller var 3,43 procent. Underlaget var 370 oanmälda och
+2 436 föranmälda kontroller i 17 av 21 län. Det ensidiga p-värdet blev 0,0000
+(2 av 131 072 mönster).
+
+Jämförelsen visar inte vad anmälningsformen i sig gör. Avvägningen oanmäld
+eller föranmäld görs per kontroll. Skälen syns inte i rapporterna. Måttet
+räknar svar per kontrollpunkt. Det ersätter det mått som förregistrerades i
+augusti 2026: andelen kontroller med brister. Den andelen går inte att räkna
+ur rapporterna. Gruppen Normalkontroll rymmer sju kontrolltyper, som
+rapporterna inte skiljer åt.
+
+**Körningen.** Noten och steg 56 pushades i e75236e innan svaren i
+punkttabellerna lästes. Undantaget är Stockholms två tabeller för aviserade
+kontroller, som skrevs ut i sin helhet den 10 december och som noten anger under
+Det som är sett. Stockholm ingår inte i huvudprövningen. Layoutläget och
+analysen kördes därefter en gång var, från samma commit. Varje rad i
+`data/rutin_jamforelse_utfall.jsonl` bär notens commit och den commit som steget
+kördes från. Fältet `steget_som_i_notens_commit` är sant på varje rad. Loggen
+har raderna `layoutkontroll` och `utfall`. Steget och dess underlag är desamma
+som i e75236e. Av stegets filer har bara testfilen ändrats efter körningen, i
+af98448.
+
+**Huvudprövningen.**
+
+| Tal | Värde |
+| --- | --- |
+| Teststorheten | 4,77 procentenheter |
+| Andelen Nej-svar vid oanmälda kontroller | 8,20 procent |
+| Andelen Nej-svar vid föranmälda kontroller | 3,43 procent |
+| p, ensidigt | 0,0000 (2 av 131 072 mönster) |
+| Den minsta skillnad som hade gett stöd | 2,46 procentenheter |
+| Län med positiv skillnad | 16 av 17 |
+| Län och år | 28 |
+| Kontroller | 370 oanmälda och 2 436 föranmälda |
+
+Nivåerna är viktade per län och år enligt punkt 4. Skillnaden mellan dem är
+teststorheten. Ingen av meningarna Q1 till Q4 läggs till. S1 och S2 har samma
+tecken som teststorheten. Båda åren i S3 är positiva. p-värdet hamnar inte på
+andra sidan om 0,05 när något län tas bort. Q5 gäller bara vid inget stöd.
+
+**Det sekundära.** Inget av det ändrar utfallet. S1 räknas i Nej per kontroll,
+de andra i procentenheter.
+
+| Prövning | Teststorhet | Minsta skillnad för stöd | p | Mönster som når | Län med positiv skillnad |
+| --- | --- | --- | --- | --- | --- |
+| S1, Nej per kontroll | 1,47 | 0,81 | 0,0001 | 15 av 131 072 | 15 av 17 |
+| S2, punkt för punkt | 4,61 | 2,41 | 0,0000 | 5 av 131 072 | 16 av 17 |
+| S3, 2024 | 5,19 | 2,86 | 0,0002 | 1 av 4 096 | 12 av 12 |
+| S3, 2025 | 4,45 | 2,53 | 0,0002 | 15 av 65 536 | 15 av 16 |
+
+I S2 hade varje län och år minst en punkt som bedömdes vid båda
+anmälningsformerna.
+
+| Känslighet | Län | Teststorhet, procentenheter | p | Mönster som når | Län med positiv skillnad |
+| --- | --- | --- | --- | --- | --- |
+| Stockholm med | 18 | 4,56 | 0,0000 | 8 av 262 144 | 16 av 18 |
+| Golv 1 | 19 | 5,03 | 0,0000 | 6 av 524 288 | 17 av 19 |
+| Golv 5 | 15 | 4,53 | 0,0001 | 2 av 32 768 | 14 av 15 |
+
+Raden med golv 1 bygger på rapporter under publiceringsgränsen och går inte att
+räkna om ur de publicerade filerna. Med ett län i taget borttaget låg
+teststorheten mellan 4,42 och 5,21 procentenheter i de
+17 körningarna. I varje körning nådde högst 2 av 65 536 mönster det
+observerade värdet. Med fyra decimaler är p 0,0000 i alla 17.
+
+**De beskrivande talen.** D1 är viktat som huvudprövningen.
+
+| Per kontroll | Föranmälda | Oanmälda |
+| --- | --- | --- |
+| Nej | 1,32 | 2,79 |
+| Bedömda punkter | 38,71 | 35,20 |
+| Ej aktuell | 12,30 | 12,78 |
+| Ej kontrollerad | 6,99 | 10,02 |
+| Svar per punkt | 1,00 | 1,00 |
+
+Vid oanmälda kontroller bedömdes färre punkter per kontroll. Fler punkter var Ej
+kontrollerad. Punkt 10 i noten knyter D1 till två konkurrerande förklaringar:
+besättningens sammansättning och att djurhållaren eller journalerna kan saknas
+vid ett oanmält besök. Andelen Nej räknas
+bara över bedömda punkter. S1 räknar Nej per kontroll och har samma tecken som
+huvudmåttet. Ett svar per punkt och kontroll vid båda anmälningsformerna betyder
+att tabellerna är delade på anmälningsform, som grind G5 förutsätter.
+
+D2, andelen Nej per kategori, summerad över huvudprövningens län och år:
+
+| Kategori | Föranmälda, andel Nej | Bedömda | Oanmälda, andel Nej | Bedömda |
+| --- | --- | --- | --- | --- |
+| Personal | 1,22 % | 2 048 | 9,69 % | 320 |
+| Kontroll | 3,93 % | 21 938 | 9,64 % | 3 112 |
+| Dokumentation | 6,16 % | 471 | 17,74 % | 62 |
+| Rörelsefrihet | 3,22 % | 8 013 | 4,31 % | 1 160 |
+| Utrymmeskrav | 4,69 % | 5 328 | 7,45 % | 658 |
+| Byggnader och andra utrymmen | 4,56 % | 30 702 | 10,29 % | 4 355 |
+| Minimikrav på belysning | 0,72 % | 1 382 | 2,17 % | 184 |
+| Automatisk eller mekanisk utrustning | 0,85 % | 3 770 | 1,22 % | 491 |
+| Foder, vatten och andra ämnen | 1,11 % | 12 708 | 4,40 % | 1 727 |
+| Hemoglobinhalt | 0,00 % | 1 323 | 0,00 % | 174 |
+| Fiberhaltigt foder | 1,22 % | 1 639 | 7,04 % | 213 |
+| Stympning | 0,07 % | 2 763 | 0,54 % | 371 |
+| Avelsförfarande | 3,21 % | 1 900 | 10,53 % | 247 |
+
+D3 visar de gränser som svaren sätter för andelen kontroller med minst ett Nej.
+Den övre gränsen gäller om varje Nej står på en egen kontroll. Den nedre bygger
+på den punkt som har flest Nej i varje tabell: minst så många kontroller hade
+ett Nej.
+
+| | Nedre gräns | Övre gräns |
+| --- | --- | --- |
+| Föranmälda | 18,3 % | 91,8 % |
+| Oanmälda | 30,8 % | 99,5 % |
+
+Den nedre gränsen gick att räkna i alla 28 län och år vid båda
+anmälningsformerna. Andelen rutinrader för nötkreatur med brist i
+augustileveransens excelfil låg i alla 28 län och år inom de gränser som båda
+anmälningsformerna ger tillsammans.
+
+D4 jämför talet i raden Övrigt med antalet kontroller i de 72 tabeller
+vars svar står i `data/rutin_punktsvar.jsonl`. I ingen av dem är talet lika med
+antalet kontroller. Rapporterna säger inte vad talet räknar. Det ingår inte i
+något mått.
+
+**E1, utforskande och inte blind.** E1 följer avsnitt 10:s prövning över län,
+med steg 28:s rangkorrelation och ensidiga permutationstest: 2 000 permutationer
+med fröet 20260821. Den exakta andelen oanmälda bland rutinkontrollerna ersätter
+andelen över alla kontrolltyper. Den andra sidan är andelen rutinrader för
+nötkreatur med brist. Båda talen per län har legat i repot och datasetet
+sedan den 10 december, i `data/rutin_oanmalda.jsonl` och `data/bristandel.jsonl`.
+Sambandet hade inte räknats före noten.
+
+| År | Län | Spearmans rho | p, permutation |
+| --- | --- | --- | --- |
+| 2024 | 20 | −0,144 | 0,7155 |
+| 2025 | 18 | 0,051 | 0,4335 |
+
+Båda åren ligger p-värdet över 0,05.
+
+**Grindarna.** G0 och G3 stoppade inte steget. G1 tog Örebro 2024 och 2025 ur
+prövningen. Rapporten för oaviserade kontroller 2024 har 19 rader mot minst 77.
+Rapporten för 2025 har något i rad 78 till 80. Layoutläget visade att
+avvikelserna står i filerna. Steget behövde ingen rättelse. Båda åren var redan
+uteslutna av urvalet. Örebro 2024 har inga oanmälda rutinkontroller.
+Örebro 2025 utesluts enligt punkt 3. G2, G4, G5 och G6 tog
+ingenting ur huvudprövningen. Ingen summa avvek i rapporterna med minst tre
+kontroller. För rapporter med färre än tre kontroller redovisar steget varken
+summorna eller G2, G5 och G6. Inga två av de tabeller som klarade
+G1 och G2 var identiska.
+
+**Konkurrerande förklaringar.** Punkt 10 i noten räknar upp dem. De redovisas
+här med utfallet.
+
+- Urval inom gruppen. Normalkontroll rymmer riktade, riskbaserade och slumpvis
+  valda kontroller. Går de oanmälda kontrollerna dit problem misstänks, blir
+  andelen Nej högre utan att anmälningsformen spelar roll. Går de riktade
+  kontrollerna till föranmälda besök, döljs en verklig skillnad. Rapporterna
+  visar inte skälen.
+- Omvänd riktning. Tidigare brister kan leda till oanmälda besök hos samma
+  djurhållare.
+- Kontrolltypsmixen inom gruppen kan dra åt båda hållen.
+- Besättningens sammansättning avgör vilka punkter som gäller. S2 och D1
+  belyser det. S2 jämför varje punkt med sig själv och ger 4,61
+  procentenheter. D1 visar 35,20 bedömda punkter per kontroll vid oanmälda
+  kontroller mot 38,71 vid föranmälda.
+- Vid ett oanmält besök kan djurhållaren eller journalerna saknas, så att fler
+  punkter blir Ej kontrollerad. D1 visar 10,02 svar Ej kontrollerad per
+  kontroll vid oanmälda kontroller mot 6,99 vid föranmälda.
+- Jämförelsen inom län och år håller länets praxis fast. Handläggarnas praxis
+  kan ändå skilja mellan kontrollerna.
+- Rapporterna gäller hela år utan datum, så säsongen kan samvariera med
+  anmälningsformen.
+- Fältet Aviserad anger om en föranmälan gjordes. Det säger ingenting om hur
+  lång tid före.
+- Brister som bara står under Övrigt räknas inte.
+- En kontroll med många Nej väger som många kontroller med ett.
+
+**Sidorna.** Sidan Sverige återger texten överst i avsnittet och de samlade tal
+som punkt 12 tillåter. Ingen sida har en tabell per län ur jämförelsen eller en
+rangordning av län. Metodsidan visar hela loggen. Loggens rad `utfall` bär
+därför också S1 till S3, känslighetsraderna och E1, utöver de tal som punkt 12
+räknar upp. Svaren per punkt, skillnaden per län och år och hela utfallet ligger
+i datasetet.
 
 ## Förordning (EU) 2017/625 om offentlig kontroll, läst 2026-11-26
 

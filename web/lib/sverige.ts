@@ -182,6 +182,29 @@ export type MixAssociation = {
   p: number;
 };
 
+/**
+ * The within-county comparison of tillämpningsnot 12, pooled figures only:
+ * point 12 of the note keeps every per-county figure off the pages.
+ */
+export type WithinCounty = {
+  utfall: "stöd" | "inget stöd" | "ej prövbar";
+  tillagg: string[];
+  /** Percentage points, unrounded. The page rounds as point 5 of the note says. */
+  skillnad: number;
+  /** Percent, unrounded. */
+  niva_oaviserad: number;
+  niva_aviserad: number;
+  p: number;
+  monster_som_nar: number;
+  monster: number;
+  minsta_skillnad: number;
+  lan: number;
+  lan_ar: number;
+  lan_med_positiv_skillnad: number;
+  oanmalda: number;
+  foranmalda: number;
+};
+
 export type Sweden = {
   byggd: string;
   /** The register extract behind request C, as the Board of Agriculture released it. */
@@ -201,6 +224,7 @@ export type Sweden = {
         celler: number;
       };
     };
+    inom_lan: WithinCounty;
   };
   p12: {
     avsant: string;
@@ -319,4 +343,59 @@ export function mixBounds(
   return text
     .replace("{inside}", String(routine.inom))
     .replace("{cells}", String(routine.celler));
+}
+
+/**
+ * Fills a within-county template with the exported figures, rounded as point 5
+ * of tillämpningsnot 12 says: two decimals for percentage points and percent,
+ * four for the p-value, followed by how many sign patterns reach the observed
+ * value and how many there are.
+ *
+ * The copy holds only the note's pre-written text for support. Any other
+ * outcome, or a sentence the note would add, stops the build, so a text that
+ * no longer applies is never printed. A placeholder left unfilled stops it too.
+ */
+export function withinCounty(
+  template: string,
+  sweden: Sweden,
+  locale: string,
+): string {
+  const within = sweden.register.inom_lan;
+  if (within.utfall !== "stöd" || within.tillagg.length > 0) {
+    throw new Error(
+      `inom_lan: the copy is written for support without added sentences, ` +
+        `the export says ${within.utfall} with ${within.tillagg.length}`,
+    );
+  }
+  const count = new Intl.NumberFormat(locale);
+  const two = new Intl.NumberFormat(locale, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  const four = new Intl.NumberFormat(locale, {
+    minimumFractionDigits: 4,
+    maximumFractionDigits: 4,
+  });
+  const figures: Record<string, string> = {
+    "{difference}": two.format(within.skillnad),
+    "{unannouncedLevel}": two.format(within.niva_oaviserad),
+    "{announcedLevel}": two.format(within.niva_aviserad),
+    "{p}": four.format(within.p),
+    "{hits}": count.format(within.monster_som_nar),
+    "{patterns}": count.format(within.monster),
+    "{smallest}": two.format(within.minsta_skillnad),
+    "{counties}": count.format(within.lan),
+    "{positive}": count.format(within.lan_med_positiv_skillnad),
+    "{unannounced}": count.format(within.oanmalda),
+    "{announced}": count.format(within.foranmalda),
+  };
+  let text = template;
+  for (const [key, value] of Object.entries(figures)) {
+    text = text.split(key).join(value);
+  }
+  const unfilled = text.match(/\{[A-Za-z]+\}/);
+  if (unfilled) {
+    throw new Error(`inom_lan: ${unfilled[0]} has no figure in "${text}"`);
+  }
+  return text;
 }

@@ -857,6 +857,53 @@ class TestNoPersonalDataIsCommitted:
             (t["djurslag"], t["år"], t["kategori"], t["rho"]) for t in tested
         ]
 
+    # Tillämpningsnot 12, point 12: a page shows only the pooled figures of the
+    # within-county comparison, never a figure per county. Figures reach the
+    # within-county block through the export, so the block is held to the
+    # primary row of the outcome file and to exactly the pooled keys. Figures
+    # typed into the copy are not covered by this test.
+    WITHIN_KEYS: ClassVar[set[str]] = {
+        "utfall",
+        "tillagg",
+        "skillnad",
+        "niva_oaviserad",
+        "niva_aviserad",
+        "p",
+        "monster_som_nar",
+        "monster",
+        "minsta_skillnad",
+        "lan",
+        "lan_ar",
+        "lan_med_positiv_skillnad",
+        "oanmalda",
+        "foranmalda",
+    }
+
+    def test_the_export_carries_the_within_county_outcome_and_nothing_per_county(
+        self,
+    ):
+        export = ROOT / "web" / "public" / "data" / "sverige.json"
+        outcome = ROOT / "data" / "rutin_jamforelse_utfall.jsonl"
+        if not export.exists() or not outcome.exists():
+            return
+        within = json.loads(export.read_text("utf-8"))["register"]["inom_lan"]
+        assert set(within) == self.WITHIN_KEYS
+        rows = [
+            json.loads(line) for line in outcome.read_text("utf-8").splitlines() if line
+        ]
+        (primary,) = [row for row in rows if row["analys"] == "primär"]
+        assert within["utfall"] == primary["utfall"]
+        assert within["tillagg"] == primary["tillagg"]
+        assert within["skillnad"] == primary["T_procentenheter"]
+        assert within["niva_oaviserad"] == primary["niva_oaviserad_procent"]
+        assert within["niva_aviserad"] == primary["niva_aviserad_procent"]
+        assert within["minsta_skillnad"] == primary["q95_procentenheter"]
+        for key in ("p", "monster_som_nar", "lan", "lan_ar", "oanmalda"):
+            assert within[key] == primary[key], key
+        assert within["foranmalda"] == primary["foranmalda"]
+        assert within["lan_med_positiv_skillnad"] == primary["lan_med_positiv_skillnad"]
+        assert within["monster"] == 2 ** primary["lan"]
+
     def test_every_authority_in_the_export_has_a_reply_or_says_it_has_none(self):
         export = ROOT / "web" / "public" / "data" / "sverige.json"
         if not export.exists():

@@ -73,6 +73,17 @@ to reply before anything was published. None disputed a figure. The register
 table on the Sweden page was added after that and was not in those packets,
 which the method page states.
 
+**Three pre-registered conditions fell, and the failures stand first.** The
+field half of the redaction measure cannot be computed over running prose, and
+ADR-0017 replaced it on 17 August 2026 with a measure of covered content. That
+measure returned a null result. The within-county half of the pre-registered
+hypothesis needs the notice field crossed with the deficiency field. That
+extract was not released. The pre-written null-result text asserts the outcome
+of a test that was never run, so it is struck. The test across counties does
+not separate a weak positive correlation from none. A replacement for the
+within-county half, pre-registered in the twelfth application note, is
+reported below.
+
 **Inspection reports are redacted nearly three times as often as decisions.**
 109 of the 170 documents released as inspection reports with annexes carry
 at least one redaction, 64.1 per cent, across 17 authorities. In class B, 32 of
@@ -125,7 +136,7 @@ inspections outside routine, at a rank correlation of 0.796 in 2024 and 0.865
 in 2025. Every report in the first extract covers all inspection types, so the
 share cannot be read
 as how often a county chooses to arrive unannounced, and the pre-registered
-test says little about what an unannounced routine inspection finds. The
+test across counties says little about what an unannounced routine inspection finds. The
 share among routine inspections could at first only be given as a range. This
 reading was not pre-registered and is reported as exploratory.
 
@@ -140,15 +151,54 @@ notice is necessary and duly justified for the official control to be carried
 out." The reports do not show the reasons for any notice. The share therefore
 does not measure whether notice was justified.
 
-**Three pre-registered conditions fell, and the failures stand first.** The
-field half of the redaction measure cannot be computed over running prose, and
-ADR-0017 replaced it on 17 August 2026 with a measure of covered content. That
-measure returned a null result. The second half of the pre-registered
-hypothesis needs the notice field crossed with the deficiency field, and that
-extract was not released, so the pre-written null-result text asserts the
-outcome of a test that was never run, so it is struck. The
-half that could be tested does not separate a weak positive correlation from
-none.
+**The within-county comparison gave support for the unannounced hypothesis.**
+For routine inspections of cattle in 2024 and 2025, the share of No answers
+among assessed checkpoints was on average higher at unannounced inspections
+than at pre-announced inspections in the same county and year. The difference
+was 4.77 percentage points. The share of No answers at pre-announced
+inspections was 3.43 percent. The basis was 370 unannounced and 2,436
+pre-announced inspections in 17 of 21 counties. The one-sided p-value was
+0.0000 (2 of 131,072 patterns).
+
+The comparison does not show what notice status itself does. Whether an
+inspection is announced is decided per inspection. The reasons are not visible
+in the reports. The measure counts answers per checkpoint. It replaces the
+measure pre-registered in August 2026: the share of inspections with
+deficiencies. That share cannot be computed from the reports. The group
+Normalkontroll covers seven inspection types, which the reports do not
+separate.
+
+Both levels are weighted. Each county and year is weighted by the product of
+its pre-announced and unannounced inspection counts, divided by their sum.
+With those weights, the share of No answers among assessed checkpoints at
+unannounced inspections was 8.20 percent. The test flips the sign of a
+county's whole contribution, both years together. It counts through every
+pattern of signs. The p-value is the share of patterns that reach at least the
+observed value. The smallest difference that would have given support was
+2.46 percentage points. The difference was positive in 16 of the 17 counties.
+
+The twelfth application note in `docs/BEGARANMALL.md` pre-registered the
+comparison before the answers in the reports were read. Stockholm's two tables
+for pre-announced inspections are the exception. They were printed in full on
+10 December 2026, as the note records. Stockholm is not part of the main test.
+The comparison cannot separate notice status from other explanations. The note
+listed them in advance:
+
+- how inspections are selected within the group
+- earlier deficiencies, which can lead to unannounced visits
+- the mix of inspection types within the group
+- the make-up of the herd
+- a keeper or records missing at an unannounced visit
+- the practice of individual inspectors
+- the season
+- how far in advance notice was given
+- deficiencies recorded only under Övrigt
+- an inspection with many No answers weighing as much as many inspections
+  with one
+
+The answers per checkpoint and the difference per county and year are in the
+dataset. The secondary tests, the sensitivity checks and the gates are in
+`docs/VERIFIERAT.md`.
 
 ## From figure to source
 
@@ -167,7 +217,9 @@ agree on.
 - **Baseline first.** The trivial explanation runs before the interesting
   one.
 - **Pre-registration.** Hypotheses and the analysis plan are timestamped in
-  the repository before data collection.
+  the repository before the data is read. For the 43 requests that was before
+  collection. An application note written after a delivery lists what had
+  been seen.
 - **Null results are published on top.** If the hypothesis fails, that is
   the result.
 - **Compare conditions only within Sweden**, where the system is one.
@@ -234,13 +286,18 @@ the character
 count is the better measure. The limit belongs to the pre-registered area
 figure and is to be read beside it.
 
-**Half the pre-registered hypothesis cannot be tested.** The plan asks both for
-the correlation across counties and for the difference in deficiency share
-between unannounced and announced inspections within county, species and
-inspection type. The second needs the notice field crossed with the deficiency
-field, and that extract was not released. The pre-written null-result text
-asserts the outcome of that very test, so it is struck, and the half that could be tested does not separate a weak positive
-correlation from none.
+**Within counties, the deficiency share cannot be split by notice status.** The
+plan asks both for the correlation across counties and for the difference in
+deficiency share between unannounced and announced inspections within county,
+species and inspection type. Across counties, the test does not separate a
+weak positive correlation from none. Within counties, the difference needs the
+notice field crossed with the deficiency field. That extract was not released.
+A null-result text written in advance asserts the outcome of a test that was
+never made. It was struck in August 2026 and is not reproduced. On 8 December
+2026 the Board delivered reports that sum the answers per checkpoint without
+tying any answer to an inspection. A comparison within counties was therefore
+made with the share of No answers, for routine inspections of cattle and
+without a split by inspection type. Its outcome is reported above.
 
 **The law on redaction is unsettled.** The appellate courts have ruled in
 different directions and the Supreme Administrative Court has not decided
@@ -346,7 +403,7 @@ ruff check . && ruff format --check .
 pytest
 ```
 
-The 273 tests carry guarantees beyond ordinary unit testing: the generated
+The 274 tests carry guarantees beyond ordinary unit testing: the generated
 schema module must match its design document, the figures in the
 documentation must hold against the data files, no personal data may exist
 in the repository, the retrieval layer must refuse paraphrases, false

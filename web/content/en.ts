@@ -295,9 +295,12 @@ export const en: Copy = {
         "The hypothesis was written before any request went out: " +
         "unannounced inspections find deficiencies more often than announced " +
         "ones, and the unannounced share explains part of the spread between " +
-        "counties. Only the second half could be tested, as a rank " +
-        "correlation across counties, and only cattle has enough counties " +
-        "reaching the floor on both sides.",
+        "counties. Step 28 tested the second half as a rank correlation " +
+        "across counties. In that test, only cattle has enough counties " +
+        "reaching the floor on both sides. The first half cannot be tested " +
+        "as written. On 11 December 2026 a comparison within counties was " +
+        "run in its place, with the share of No answers as the measure. Its " +
+        "outcome has its own heading further down.",
       outcome:
         "In the clean measure, routine inspections, there is no support: " +
         "2024 gives nothing and 2025 a positive association short of " +
@@ -311,7 +314,7 @@ export const en: Copy = {
       limits: [
         "A row in the extract is one animal keeper at an inspection. An inspection with two keepers becomes two rows, and the file carries no identifier that would let them be collapsed. The deficiency share is a share over keeper rows.",
         "The deficiency flag sits on the inspection. An inspection covering several species can carry a deficiency found in an animal other than the one the row is counted under.",
-        "The difference in deficiency share between unannounced and announced inspections within the same county cannot be computed, because the notice status was never crossed with the deficiency in the extract.",
+        "The difference in deficiency share between unannounced and announced inspections within the same county cannot be computed, because the notice status was never crossed with the deficiency in the extract. The within-county comparison below counts the share of No answers in the reports of 8 December 2026 instead.",
         "No intervals are shown here, because the rows are not independent inspections. Two counties with different shares are not to be read as separated just because the figures differ.",
         "The routine reports cover the inspection type group Normalkontroll. Its types carry other names than the spreadsheet's routine types. That they refer to the same inspections is a reading the Board has not confirmed. In 19 of 42 counties and years the reports count as many inspections as the spreadsheet has routine rows. In 40 the figures differ by at most ten per cent.",
         "The mix is counted in keeper rows from the spreadsheet and the notice status from the reports. The range assumed that the duplicated rows are spread evenly across inspection types. The routine reports count inspections and need no such assumption.",
@@ -424,6 +427,66 @@ export const en: Copy = {
           rho: "Spearman's rho",
           p: "p, permutation",
         },
+      },
+      within: {
+        heading:
+          "The within-county comparison, as the twelfth application note " +
+          "pre-registered it",
+        outcome: [
+          "The within-county comparison gave support for the unannounced " +
+            "hypothesis. For routine inspections of cattle in 2024 and 2025, " +
+            "the share of No answers among assessed checkpoints was on average " +
+            "higher at unannounced inspections than at pre-announced " +
+            "inspections in the same county and year. The difference was " +
+            "{difference} percentage points. The share of No answers at " +
+            "pre-announced inspections was {announcedLevel} percent. The basis " +
+            "was {unannounced} unannounced and {announced} pre-announced " +
+            "inspections in {counties} of 21 counties. The one-sided p-value " +
+            "was {p} ({hits} of {patterns} patterns).",
+          "The comparison does not show what notice status itself does. " +
+            "Whether an inspection is announced is decided per inspection. The " +
+            "reasons are not visible in the reports. The measure counts answers " +
+            "per checkpoint. It replaces the measure pre-registered in August " +
+            "2026: the share of inspections with deficiencies. That share " +
+            "cannot be computed from the reports. The group Normalkontroll " +
+            "covers seven inspection types, which the reports do not separate.",
+        ],
+        figures:
+          "Both levels are weighted. Each county and year is weighted by the " +
+          "product of its pre-announced and unannounced inspection counts, " +
+          "divided by their sum. With those weights, the share of No answers " +
+          "among assessed checkpoints at unannounced inspections was " +
+          "{unannouncedLevel} percent. The test flips the sign of a county's " +
+          "whole contribution, both years together. It counts through every " +
+          "pattern of signs. The p-value is the share of patterns that reach " +
+          "at least the observed value. The smallest difference that would " +
+          "have given support was {smallest} percentage points. The " +
+          "difference was positive in {positive} of the {counties} counties.",
+        explanationsLead:
+          "The comparison cannot separate notice status from other " +
+          "explanations. The note listed them in advance:",
+        explanations: [
+          "Selection within the group. Normalkontroll covers targeted, risk-based and randomly selected inspections. If the unannounced inspections go where problems are suspected, the share of No answers is higher without notice status playing any part. If the targeted inspections go to pre-announced visits, a real difference is hidden. The reports do not show the reasons.",
+          "Reverse direction. Earlier deficiencies can lead to unannounced visits to the same keeper.",
+          "The mix of inspection types within the group can pull either way.",
+          "The make-up of the herd decides which checkpoints apply. The dataset has the checkpoint-by-checkpoint comparison. It also gives the number of checkpoints per inspection that were assessed, Not applicable or Not checked.",
+          "At an unannounced visit the keeper or the records can be missing, so that more checkpoints end up as Not checked. The dataset gives the number of Not checked answers per inspection under both notice statuses.",
+          "The comparison within county and year holds the county's practice fixed. The practice of individual inspectors can still differ between inspections.",
+          "The reports cover whole years without dates, so the season can vary with notice status.",
+          "The field Aviserad says whether notice was given. It says nothing about how far in advance it was given.",
+          "Deficiencies that appear only under Övrigt, the row for other deficiencies, are not counted.",
+          "An inspection with many No answers weighs as much as many inspections with one.",
+        ],
+        sources:
+          "The protocol's twelfth application note pre-registered the " +
+          "comparison before the answers in the reports were read. " +
+          "Stockholm's two tables for pre-announced inspections are the " +
+          "exception. They were printed in full on 10 December 2026, as the " +
+          "note records. Stockholm is not part of the main test. The analysis " +
+          "ran once, with step 56 from the note's own commit. The answers per " +
+          "checkpoint and the difference per county and year are in the " +
+          "dataset. So is the full outcome, with the secondary tests, the " +
+          "sensitivity checks and the descriptive figures.",
       },
     },
     notShown: {
@@ -613,23 +676,32 @@ export const en: Copy = {
           title: "The area measure points the wrong way for one technique",
           body:
             "Where the text under the blacking has been removed, the area " +
-            "measures how the boxes were drawn. It does not say how much is " +
-            "not say. For that technique the character count is the better " +
-            "measure. The limit belongs to the pre-registered area figure " +
-            "and is to be read beside every area number.",
+            "measures how the boxes were drawn. It says nothing about how " +
+            "much is held back. For that technique the character count is " +
+            "the better measure. The limit belongs to the pre-registered area " +
+            "figure and is to be read beside every area number.",
         },
         {
-          title: "Half the unannounced hypothesis cannot be tested",
+          title: "Within counties, the deficiency share cannot be split by notice status",
           body:
             "The pre-registration asks both for the correlation across " +
             "counties and for the difference in deficiency share between " +
             "unannounced and announced inspections within county, species " +
-            "and inspection type. The second needs the notice field crossed " +
-            "with the deficiency field, and that extract was not released. " +
-            "The pre-written null-result text asserts the outcome of that " +
-            "very test, so it is struck rather than reproduced. The half " +
-            "that could be tested does not separate a weak positive " +
-            "correlation from none.",
+            "and inspection type. Across counties, the test does not separate " +
+            "a weak positive correlation from none. Within counties, the " +
+            "difference needs the notice field crossed with the deficiency " +
+            "field. That extract was not released. A null-result text written " +
+            "in advance asserts the outcome of a test that was never made. It " +
+            "was struck in August 2026 and is not reproduced. On 8 December " +
+            "2026 the Board delivered reports that sum the answers per " +
+            "checkpoint without tying any answer to an inspection. A " +
+            "comparison within counties was therefore made with the share of " +
+            "No answers among assessed checkpoints, for routine inspections of " +
+            "cattle and without a split by inspection type. Its measure was " +
+            "pre-registered in the protocol's twelfth application note before " +
+            "the answers were read, except in Stockholm's two tables for " +
+            "pre-announced inspections, which the note names. The outcome is " +
+            "on the Sweden page.",
         },
         {
           title: "The reserve route for request C is not used",
@@ -637,14 +709,16 @@ export const en: Copy = {
             "The protocol said request C would go to the 21 county " +
             "administrative boards if the Board of Agriculture's refusal " +
             "stood in the court of appeal. The Administrative Court of " +
-            "Appeal in Jönköping rejected the appeal on 19 November 2026, and " +
-            "the wave is still not sent. The notice status and the deficiency " +
+            "Appeal in Jönköping rejected the appeal on 19 November 2026. The " +
+            "wave is still not sent. The notice status and the deficiency " +
             "are recorded in the same register at the Board, which decided " +
             "that they cannot be produced together with routine measures, so " +
             "the counties would most likely give the same refusal. The " +
-            "pre-registered comparison within counties between unannounced " +
-            "and announced inspections therefore remains untested. The " +
-            "reasons are in the protocol's tenth application note.",
+            "pre-registered comparison of the deficiency share within " +
+            "counties therefore remains untested. The reasons are in the " +
+            "protocol's tenth application note. A replacement using the share " +
+            "of No answers was tested instead on the Board's reports of 8 " +
+            "December 2026, under the twelfth application note.",
         },
         {
           title: "The register table was not in the packets",

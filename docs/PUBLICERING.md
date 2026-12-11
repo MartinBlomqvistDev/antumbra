@@ -232,6 +232,20 @@ metoden, i löptext snarare än i en fotnot.
    kontrolltypgrupper, där fem kontrolltyper bär utfallet i sitt eget namn,
    alltså i konkurrerande förklaring 2, kontrolltypsmix.
 
+   **Tillägg 2026-12-11.** Rapporterna den 8 december 2026 bar svaren per
+   kontrollpunkt vid oanmälda och föranmälda kontroller var för sig.
+   Tillämpningsnot 12 i `docs/BEGARANMALL.md` förregistrerade en jämförelse inom
+   län på de rapporterna innan svaren lästes. Undantaget är Stockholms två
+   tabeller för föranmälda kontroller, som noten anger. Noten redovisar två
+   avvikelser från avsnitt 10. Måttet är andelen Nej-svar i stället för
+   bristandelen. Jämförelsen gäller nötkreatur i kontrolltypgruppen
+   Normalkontroll, utan uppdelning på kontrolltyp. Utfallet står i
+   `docs/VERIFIERAT.md` och på sidan Sverige. Metodsidan redovisar avvikelserna
+   under rubriken "Bristandelen går inte att dela på anmälningsform inom län".
+   Enligt notens punkt 12 står skillnaden per län och år bara i datasetet.
+   Sidorna visar de samlade talen. Beslut 0c gäller, så inga brev går till
+   länen.
+
 Avsnitt 9:s andra förskrivna text, den vid konsekvent maskning, publiceras inte,
 eftersom dess villkor inte är uppfyllt: maskningen är inte konsekvent. Att
 texten var skriven i förväg och ändå inte utlöstes skrivs ut, så att läsaren ser
