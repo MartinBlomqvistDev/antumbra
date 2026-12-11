@@ -410,6 +410,20 @@ class TestNoPersonalDataIsCommitted:
         r"\b(?:19|20)?\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])[-+]\d{4}\b"
     )
 
+    # A judgment names the party who appealed, and the court writes "Vad <name>
+    # anfört" about that party. The log quotes judgments verbatim, so the name
+    # came in with a quotation and stood there until 11 December 2026. The role
+    # in brackets replaced it, as ADR-0018 writes a role for a name.
+    PARTY_IN_JUDGMENT = re.compile(r"Vad (?:[A-ZÅÄÖ][a-zåäöé-]+ ){2,}anfört")
+
+    def test_no_party_to_a_judgment_is_named_in_the_log(self, protocol):
+        named = [
+            (row["datum"], row["klockslag"])
+            for row in protocol
+            if self.PARTY_IN_JUDGMENT.search(row["notering"])
+        ]
+        assert not named, named
+
     def test_no_personal_identity_number_stands_in_a_tracked_file(self):
         """Not even mine, and mine is the one that was about to go in.
 
