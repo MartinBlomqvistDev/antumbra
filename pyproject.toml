@@ -13,7 +13,11 @@ keywords = ["public administration", "transparency", "official controls", "anima
 dependencies = ["pydantic>=2.12", "numpy>=1.26"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.6"]
+# The step 56 tests write synthetic routine reports with openpyxl. Steps 55 and
+# 56 read the delivered reports with it. CI installs only this extra, so the
+# package belongs here. It was undeclared until 11 December 2026, when CI failed
+# on the missing import.
+dev = ["pytest>=8.0", "ruff>=0.6", "openpyxl>=3.1"]
 warehouse = ["pyarrow>=17"]
 # Step 06 rasterises scanned annexes before reading them. It also needs the
 # Tesseract binary and its language packs, which are not Python packages; see
