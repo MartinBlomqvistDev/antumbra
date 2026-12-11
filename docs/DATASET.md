@@ -11,7 +11,7 @@ tags:
   - transparency
   - sweden
 size_categories:
-  - 1K<n<10K
+  - 10K<n<100K
 configs:
   - config_name: protokoll_logg
     data_files: protokoll_logg.jsonl
@@ -81,10 +81,10 @@ configs:
 
 # Swedish animal welfare supervision, measured 2026
 
-Twenty-nine files holding what 43 freedom-of-information requests to Sweden's
-21 county administrative boards and the Board of Agriculture produced, the
-measurement built from them, and the complete record of how every request was
-handled. The requests went out on 3 August 2026, worded identically, and were
+Thirty-two files holding what 43 freedom-of-information requests to Sweden's
+21 county administrative boards and the Board of Agriculture produced, what a
+later request to the Board produced on 8 December 2026, the measurement built
+from them, and the complete record of how every request was handled. The requests went out on 3 August 2026, worded identically, and were
 handled under a protocol written before the first answer arrived, so a
 difference in outcome is a difference between authorities and not between
 questions.
@@ -111,7 +111,7 @@ comparable across the 21 counties.
 
 | File | Rows | Grain |
 | --- | --- | --- |
-| `protokoll_logg.jsonl` | 657 | one row per event: date, clock time read from the system, channel, authority, request and note |
+| `protokoll_logg.jsonl` | 659 | one row per event: date, clock time read from the system, channel, authority, request and note |
 | `korrespondens.jsonl` | 204 | the authorities' own messages verbatim, 268 messages in all, each row saying in `utelamnat` what it leaves out |
 | `korrespondens_utgaende.jsonl` | 178 | my own letters in the same cases, verbatim, with the message id; the recipient as a functional mailbox or a named official and never an address, and two rows declared as gaps |
 | `p12_avsant_manifest.jsonl` | 22 | the packets sent to each authority before publication, with sha256 per letter |
@@ -128,13 +128,13 @@ comparable across the 21 counties.
 | `dubbelforekomst.jsonl` | 18 | cases appearing both as a report in class A and as an annex in class B |
 | `bristandel.jsonl` | 305 | the share of inspections finding a deficiency, from the Board of Agriculture's register |
 | `foranmalda.jsonl` | 336 | announced against unannounced inspections per county and year |
-| `oanmald_hypotes.jsonl` | 259 | the pre-registered hypothesis on unannounced inspections, with its outcome |
+| `oanmald_hypotes.jsonl` | 259 | the basis for step 28's test across counties: per county, species, year and category, the announced and unannounced inspections, the unannounced share and the deficiency share |
 | `oanmald_samband.jsonl` | 4 | the rank correlation across counties between the unannounced share and the deficiency share, per species, year and control category, with its permutation p |
 | `kontrollmix.jsonl` | 42 | exploratory: cattle per county and year, the mix of inspection types beside the notice status, with a range for the unannounced share among routine inspections |
 | `kontrollmix_samband.jsonl` | 8 | exploratory: rank correlations across counties between the mix, the notice status and the deficiency share, with a two-sided permutation p |
 | `rutin_oanmalda.jsonl` | 42 | routine cattle inspections per county and year from the 84 reports of 8 December 2026: announced, unannounced, the share, and whether it lies inside the range calculated in October from the two margins |
-| `rutin_punktsvar.jsonl` | 4176 | answers per checkpoint from the reports of 8 December 2026 that have at least three inspections and pass gates G1 and G2: county, year, notice status, checkpoint, category, and the counts of Ja, Nej, Ej aktuell and Ej kontrollerad |
-| `rutin_jamforelse.jsonl` | 42 | the within-county comparison per county and year: the counts, the weight, the contrasts where both reports have at least three inspections, and the gate that took a county-year out of the test |
+| `rutin_punktsvar.jsonl` | 4 176 | answers per checkpoint from the reports of 8 December 2026 that have at least three inspections and pass gates G1 and G2: county, year, notice status, checkpoint, category, and the counts of Ja, Nej, Ej aktuell and Ej kontrollerad |
+| `rutin_jamforelse.jsonl` | 42 | the within-county comparison of tillämpningsnot 12 per county and year: the inspection counts, the weight, the share of No answers and the counts per inspection under both notice statuses, and the differences where both reports have at least three inspections; a county-year outside the test carries the reason or the gate |
 | `rutin_jamforelse_utfall.jsonl` | 47 | the outcome of tillämpningsnot 12: the primary test, S1 to S3, the sensitivity rows, D1 to D4, E1 and the gates, each row carrying the note's commit and the commit the step ran from |
 | `atagande.jsonl` | 19 | every open commitment the project made to itself, with the date it closed |
 | `villkor.jsonl` | 2 359 | one row per permit condition, verbatim, under the heading the decision itself wrote |
@@ -169,6 +169,15 @@ never from memory, and the log is append-only: a correction is a new row.
   withheld, because the material cannot tell a withheld annex from one that
   never existed, and the release rate, because the ceiling counts inspections
   while the delivery arrives as files.
+- **The deficiency share within counties could not be computed either.** The
+  protocol pre-registered a comparison of the deficiency share between
+  unannounced and announced inspections within each county. The Board's extract
+  never crossed the notice field with the deficiency field. Its reports of 8
+  December 2026 carry answers per checkpoint instead. The twelfth application
+  note pre-registered a replacement on them, the share of No answers among
+  assessed checkpoints, before the answers were read. The exception is
+  Stockholm's two tables for pre-announced inspections, which the note names.
+  The run and its outcome are in `rutin_jamforelse_utfall.jsonl`.
 - **Two counties' denominators do not exist.** Skåne does not register animal
   welfare inspections by species, and Norrbotten declined on the service
   obligation in the Administrative Procedure Act. Both answers are quoted in
@@ -184,7 +193,9 @@ never from memory, and the log is append-only: a correction is a new row.
   redaction measure, and the loss is never counted as a release or a refusal.
 - **The collection is closed.** It covers what the authorities delivered up to
   day 40, 28 September 2026, and later deliveries are logged but do not reopen
-  the response-time measure.
+  the response-time measure. One later request stands outside the 43: C-rutin,
+  under the eleventh application note. The Board's 84 reports in answer to it,
+  delivered on 8 December 2026, feed the four `rutin_` files.
 
 ## License and attribution
 
