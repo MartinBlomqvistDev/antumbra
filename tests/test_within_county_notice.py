@@ -354,7 +354,7 @@ def test_the_run_stops_when_the_selection_is_not_the_registered_one(monkeypatch)
 
 def git(cwd: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        ["git", "-c", "user.name=test", "-c", "user.email=test@example.com", *args],
+        ["git", "-c", "user.name=test", "-c", "user.email=test", *args],
         cwd=cwd,
         capture_output=True,
         text=True,
