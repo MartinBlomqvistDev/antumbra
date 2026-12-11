@@ -236,6 +236,10 @@ INTERNAL = frozenset(
         # What such a condition resolved to, kept apart from the condition
         # itself so that the two can be read against each other.
         "utfall",
+        # The layout check a pre-registered analysis runs before it reads any
+        # answer, logged apart from the outcome. Internal: it asks nothing of
+        # any authority.
+        "layoutkontroll",
         # Personal data found inside the repository, and what was done about
         # it. Internal, since no authority owes anything on it.
         "personuppgift",

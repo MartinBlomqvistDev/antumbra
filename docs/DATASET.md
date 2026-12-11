@@ -57,6 +57,12 @@ configs:
     data_files: kontrollmix_samband.jsonl
   - config_name: rutin_oanmalda
     data_files: rutin_oanmalda.jsonl
+  - config_name: rutin_punktsvar
+    data_files: rutin_punktsvar.jsonl
+  - config_name: rutin_jamforelse
+    data_files: rutin_jamforelse.jsonl
+  - config_name: rutin_jamforelse_utfall
+    data_files: rutin_jamforelse_utfall.jsonl
   - config_name: atagande
     data_files: atagande.jsonl
   - config_name: villkor
@@ -105,7 +111,7 @@ comparable across the 21 counties.
 
 | File | Rows | Grain |
 | --- | --- | --- |
-| `protokoll_logg.jsonl` | 655 | one row per event: date, clock time read from the system, channel, authority, request and note |
+| `protokoll_logg.jsonl` | 657 | one row per event: date, clock time read from the system, channel, authority, request and note |
 | `korrespondens.jsonl` | 204 | the authorities' own messages verbatim, 268 messages in all, each row saying in `utelamnat` what it leaves out |
 | `korrespondens_utgaende.jsonl` | 178 | my own letters in the same cases, verbatim, with the message id; the recipient as a functional mailbox or a named official and never an address, and two rows declared as gaps |
 | `p12_avsant_manifest.jsonl` | 22 | the packets sent to each authority before publication, with sha256 per letter |
@@ -127,6 +133,9 @@ comparable across the 21 counties.
 | `kontrollmix.jsonl` | 42 | exploratory: cattle per county and year, the mix of inspection types beside the notice status, with a range for the unannounced share among routine inspections |
 | `kontrollmix_samband.jsonl` | 8 | exploratory: rank correlations across counties between the mix, the notice status and the deficiency share, with a two-sided permutation p |
 | `rutin_oanmalda.jsonl` | 42 | routine cattle inspections per county and year from the 84 reports of 8 December 2026: announced, unannounced, the share, and whether it lies inside the range calculated in October from the two margins |
+| `rutin_punktsvar.jsonl` | 4176 | answers per checkpoint from the reports of 8 December 2026 that have at least three inspections and pass gates G1 and G2: county, year, notice status, checkpoint, category, and the counts of Ja, Nej, Ej aktuell and Ej kontrollerad |
+| `rutin_jamforelse.jsonl` | 42 | the within-county comparison per county and year: the counts, the weight, the contrasts where both reports have at least three inspections, and the gate that took a county-year out of the test |
+| `rutin_jamforelse_utfall.jsonl` | 47 | the outcome of tillämpningsnot 12: the primary test, S1 to S3, the sensitivity rows, D1 to D4, E1 and the gates, each row carrying the note's commit and the commit the step ran from |
 | `atagande.jsonl` | 19 | every open commitment the project made to itself, with the date it closed |
 | `villkor.jsonl` | 2 359 | one row per permit condition, verbatim, under the heading the decision itself wrote |
 | `villkor_baseline.jsonl` | 2 359 | the same conditions as hashes, for the test of whether permit conditions are standard text |
