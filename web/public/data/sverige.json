@@ -1,5 +1,5 @@
 {
-  "byggd": "2026-12-11",
+  "byggd": "2026-12-17",
   "p12": {
     "avsant": "2026-10-02",
     "svar_senast": "2026-10-23",
@@ -959,8 +959,9 @@
           "meddelande": "1a0e82c3d0b23e8b",
           "text": "Det verkar ha skett ett missförstånd, vad jag kan se i tidigare konversation framgår bara att du ville ha ut förelägganden eftersom du inte ville betala en avgift.\n\nLänsstyrelsen kommer att sekretesspröva kontrollrapporterna och skicka dem skyndsamt.\n\nMed vänlig hälsning,\nEnheten för landsbygd\nTelefon: 010-224 02 13\nTelefontider: Måndagar 14.00-15.30 och fredagar 10.00-11.30\nKontaktuppgifter Länsstyrelsen Blekinge\nVäxel: 010-224 00 00\nVill du lämna in ett nytt ärende? Använd i första hand våra e-tjänster på vår webb.\nHar du ett pågående ärende? Lämna dina uppgifter via vår e-tjänst komplettering eller yttrande i ärende. Kontakta oss via blekinge@lansstyrelsen.se om du behöver skicka filer som är större än 25 MB. Skriv ditt ärendes diarienummer i ämnesraden.",
           "bilagor": null,
-          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; den citerade historiken under meddelandet; länkmålen bakom texten. Länets besked efter mitt klargörande samma dag att de fem handlingar som kom den 6 augusti var förelägganden och att kontrollrapporterna inte kommit. Signaturen är enhetens och ingen person namnges. Beskedet är att rapporterna ska sekretessprövas och skickas skyndsamt, dag 56 i begäran om kontrollrapporter",
-          "kalla": "Gmail, meddelandets plaintext-del"
+          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; den citerade historiken under meddelandet; länkmålen bakom texten. Länets besked efter mitt klargörande samma dag att de fem handlingar som kom den 6 augusti var förelägganden och att kontrollrapporterna inte kommit. Signaturen är enhetens och ingen person namnges. Beskedet är att rapporterna ska sekretessprövas och skickas skyndsamt, [dagtal] i begäran om kontrollrapporter",
+          "kalla": "Gmail, meddelandets plaintext-del",
+          "dagtal_maskade": true
         },
         {
           "datum": "2026-09-29",
@@ -972,8 +973,9 @@
           "meddelande": "1a0ebcb58cc7c214",
           "text": "Bifogar begärda kontrollrapporter.\n\nLänsstyrelsen översänder kopior av de allmänna handlingar ni begärt ut. På grund av att vissa uppgifter omfattas av sekretess enligt offentlighets- och sekretesslagen (2009:400) så har delar av texten maskerats. Om du är missnöjd med att Länsstyrelsen inte lämnar ut handlingarna i sin helhet kan du begära myndighetens prövning i frågan. Ändrar inte Länsstyrelsen sin bedömning så får du då ett skriftligt, överklagbart beslut med en överklagandehänvisning.\n\nMed vänlig hälsning,\nEnheten för landsbygd\nTelefon: 010-224 02 13\nTelefontider: Måndagar 14.00-15.30 och fredagar 10.00-11.30\nKontaktuppgifter Länsstyrelsen Blekinge\nVäxel: 010-224 00 00\nVill du lämna in ett nytt ärende? Använd i första hand våra e-tjänster på vår webb.\nHar du ett pågående ärende? Lämna dina uppgifter via vår e-tjänst komplettering eller yttrande i ärende. Kontakta oss via blekinge@lansstyrelsen.se om du behöver skicka filer som är större än 25 MB. Skriv ditt ärendes diarienummer i ämnesraden.",
           "bilagor": "fem kontrollrapporter som PDF, arkiverade som blekinge_A och förtecknade i data/leveranser_manifest.jsonl, varav en maskad",
-          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; den citerade historiken under meddelandet; länkmålen bakom texten. Leveransen av begäran om kontrollrapporter, dag 57 och dagen efter länets besked att de skulle skickas skyndsamt. Signaturen är enhetens och ingen person namnges. Brevet bär också myndighetens egen upplysning om att maskning kan prövas och att ett överklagbart beslut då meddelas, vilket är den upplysning P9 bygger på",
-          "kalla": "Gmail, meddelandets plaintext-del"
+          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; den citerade historiken under meddelandet; länkmålen bakom texten. Leveransen av begäran om kontrollrapporter, [dagtal] och dagen efter länets besked att de skulle skickas skyndsamt. Signaturen är enhetens och ingen person namnges. Brevet bär också myndighetens egen upplysning om att maskning kan prövas och att ett överklagbart beslut då meddelas, vilket är den upplysning P9 bygger på",
+          "kalla": "Gmail, meddelandets plaintext-del",
+          "dagtal_maskade": true
         }
       ],
       "utgaende": [
@@ -1957,8 +1959,9 @@
           "meddelande": "1a0fb9cca3bd0c43",
           "text": "Hej,\n\nVi har börjat handlägga din begäran. Den här statistiken finns inte färdigställd och är svår och tidskrävande att få fram. Jag kan få fram antalet rutinkontroller som gjorts men det är klagomålskontrollerna som är svårare att söka specifikt på djurslag. Detsamma gäller antalet beslut om förläggande för respektive djurslag.\n\nSkulle du vara intresserad av delar av informationen även om vi inte kan sammanställa allt?\n\nMed vänlig hälsning",
           "bilagor": null,
-          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; den citerade historiken under meddelandet; signaturblocket med tjänstemannens namn och det som följer det enligt ADR-0018. Arbetsbesked på P11:s nämnarfråga med en fråga tillbaka om delar av informationen är av intresse. Undertecknat med ett förnamn och utan titel, och namnet återges inte här enligt ADR-0018. Frågan besvarades samma dag 13:12, och länets tal kom den 7 oktober",
-          "kalla": "Gmail, meddelandets plaintext-del"
+          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; den citerade historiken under meddelandet; signaturblocket med tjänstemannens namn och det som följer det enligt ADR-0018. Arbetsbesked på P11:s nämnarfråga med en fråga tillbaka om delar av informationen är av intresse. Undertecknat med ett förnamn och utan titel, och namnet återges inte här enligt ADR-0018. Frågan besvarades samma [dagtal]:12, och länets tal kom den 7 oktober",
+          "kalla": "Gmail, meddelandets plaintext-del",
+          "dagtal_maskade": true
         },
         {
           "datum": "2026-10-02",
@@ -2391,9 +2394,9 @@
           "roll": "titel anges inte",
           "amnesrad": "Begäran om statistik",
           "meddelande": "1a0ec2d280e9eb65",
-          "text": "Hej!\nVi håller på med din begäran om statistik över genomförda djurskyddskontroller mellan 1 januari 2024 - 31 januari 2025.\nNär det kommer till statistik över anläggningar med fjäderfä undrar jag om du även vill att hobbybesättningar ingår i statistiken?\n\nDu har önskat statistik över antal djurskyddskontroller och föreläggande för nötkreatur, fjäderfä och gris. Vill du ha det totala antalet för samtliga djurslag eller djurslagsspecifikt?\n\nMed vänlig hälsning,\n\nVeterinärenheten\nLänsstyrelsen i Hallands län\n010-224 32 93\n\nKontaktuppgifter Länsstyrelsen i Hallands län\nVäxel: 010-224 30 00\nWebbplats\n\nSå här hanterar vi dina personuppgifter: Information om hur vi hanterar dessa hittar du här",
+          "text": "Hej!\nVi håller på med din begäran om statistik över genomförda djurskyddskontroller mellan 1 januari 2024 - 31 januari 2025.\nNär det kommer till statistik över anläggningar med fjäderfä undrar jag om du även vill att hobbybesättningar ingår i statistiken?\n\nDu har önskat statistik över antal djurskyddskontroller och föreläggande för nötkreatur, fjäderfä och gris. Vill du ha det totala antalet för samtliga djurslag eller djurslagsspecifikt?\n\nMed vänlig hälsning,\n\nVeterinärenheten\nLänsstyrelsen i Hallands län\n\nKontaktuppgifter Länsstyrelsen i Hallands län\nVäxel: 010-224 30 00\nWebbplats\n\nSå här hanterar vi dina personuppgifter: Information om hur vi hanterar dessa hittar du här",
           "bilagor": null,
-          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; länkmålen bakom texten. Förtydligandefråga om P11:s nämnarfråga, och det är den fråga som tillämpningsnot 9 skrevs för: om hobbybesättningar ska ingå och om talen ska vara samlade eller djurslagsspecifika. Avsänt från en namngiven tjänstemans adress men undertecknat Veterinärenheten utan titel; namnet står i adressen och återges inte här enligt ADR-0018, och bedömningen av den enradiga signaturen står i data/korrespondens_signaturer.jsonl. Länet skriver själv perioden som 1 januari 2024 till 31 januari 2025, medan frågan gällde till 31 december 2025",
+          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; länkmålen bakom texten. Förtydligandefråga om P11:s nämnarfråga, och det är den fråga som tillämpningsnot 9 skrevs för: om hobbybesättningar ska ingå och om talen ska vara samlade eller djurslagsspecifika. Avsänt från en namngiven tjänstemans adress men undertecknat Veterinärenheten utan titel; namnet står i adressen och återges inte här enligt ADR-0018, och bedömningen av den enradiga signaturen står i data/korrespondens_signaturer.jsonl. Länet skriver själv perioden som 1 januari 2024 till 31 januari 2025, medan frågan gällde till 31 december 2025; direktnumret i signaturen enligt ADR-0024, struket i efterhand och deklarerat i protokollloggen",
           "kalla": "Gmail, meddelandets plaintext-del"
         },
         {
@@ -3211,6 +3214,19 @@
           "bilagor": null,
           "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; den citerade historiken under meddelandet. Svar på P11:s nämnarfråga samma dag som frågan. Signaturen anger Arkivet och ingen person namnges; bedömningen av den enradiga signaturen står i data/korrespondens_signaturer.jsonl. Talen är registrerade i data/namnare.jsonl, och länet kallar dem själv ungefärliga",
           "kalla": "Gmail, meddelandets plaintext-del"
+        },
+        {
+          "datum": "2026-12-15",
+          "klockslag": "09:33:42",
+          "myndighet": "Länsstyrelsen i Kalmar",
+          "avsandare": "funktionsbrevlåda",
+          "roll": "djurenheten",
+          "amnesrad": "Begäran om allmän handling",
+          "meddelande": "1a278d615c16b426",
+          "text": "Hej Martin, vi har nu gjort en ny sekretessprövning av de handlingar som du begärt (fem kontrollrapporter) i enlighet med Kammarrättensdom mål nr 3249-2026.\n\nVill du att vi skickar handlingarna till denna mejladress?\n\nMed vänlig hälsning\nDjurenheten\nLänsstyrelsen Kalmar län\nKontaktuppgifter Länsstyrelsen Kalmar län\nVäxel: 010-223 80 00\nWebbplats och sociala medier",
+          "bilagor": null,
+          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter. Signaturen är enhetens och ingen person namnges. Länet meddelar att den nya sekretessprövningen efter Kammarrätten i Jönköpings dom i mål 3249-26 är gjord och frågar vart de fem kontrollrapporterna ska skickas",
+          "kalla": "Gmail, meddelandets plaintext-del"
         }
       ],
       "utgaende": [
@@ -3984,8 +4000,9 @@
           "meddelande": "1a0ec0fabd6e4c63",
           "text": "Hej,\n\nHär kommer de fem kontrollrapporter samt bilagor som har efterfrågats.\n\nStatistiken finns inte sammanställd och kan inte heller ske utan en större arbetsinsats. I vår serviceskyldighet enligt förvaltningslagen ingår inte att sammanställa information/statistik där en större arbetsinsats krävs. Vi har inte möjlighet att ta fram den efterfrågade statistiken.\n\nRegistrator\n\nEnheten för Ärendestöd och Service\nLänsstyrelsen i Norrbottens län\n\nKontaktuppgifter Länsstyrelsen i Norrbottens län\nVäxel: 010-225 50 00",
           "bilagor": "tio PDF-filer, fem kontrollrapporter med bilagor, arkiverade som norrbotten_A och förtecknade i data/leveranser_manifest.jsonl",
-          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; den citerade historiken under meddelandet. Brevet bär två saker i samma meddelande: leveransen av begäran om kontrollrapporter dag 57, och avslaget på P11:s nämnarfråga med serviceskyldigheten enligt förvaltningslagen som skäl. Signaturen anger rollen Registrator och ingen person namnges. Det är ett av två län som säger att talen inte går att ta fram, och skälet skiljer sig från Skånes: inte att registret saknar djurslag, utan att en sammanställning kräver en större arbetsinsats",
-          "kalla": "Gmail, meddelandets plaintext-del"
+          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; den citerade historiken under meddelandet. Brevet bär två saker i samma meddelande: leveransen av begäran om kontrollrapporter [dagtal], och avslaget på P11:s nämnarfråga med serviceskyldigheten enligt förvaltningslagen som skäl. Signaturen anger rollen Registrator och ingen person namnges. Det är ett av två län som säger att talen inte går att ta fram, och skälet skiljer sig från Skånes: inte att registret saknar djurslag, utan att en sammanställning kräver en större arbetsinsats",
+          "kalla": "Gmail, meddelandets plaintext-del",
+          "dagtal_maskade": true
         },
         {
           "datum": "2026-10-20",
@@ -4915,9 +4932,9 @@
           "roll": "djurskyddshandläggare",
           "amnesrad": "Delgivning gällande ärende 6102-2026",
           "meddelande": "1a090cc404086032",
-          "text": "Hej Martin,\nÖversänder handling i ärende 6102-2026. Länsstyrelsen behöver få veta att du har mottagit bifogat dokument, du blir då delgiven beslutet. Var vänlig svara på detta meddelande så snart som möjligt att du har mottagit detta. Svaret är en bekräftelse på att du har tagit emot beslutet.\n\nMed vänlig hälsning,\n\nDjurskyddshandläggare\nEnheten för djurskydd och veterinära frågor\nAvdelning för landsbygd\n\n010-223 44 58\nVäxel: 010-223 40 00\nLänsstyrelsen i Södermanlands län\n611 86 Nyköping",
+          "text": "Hej Martin,\nÖversänder handling i ärende 6102-2026. Länsstyrelsen behöver få veta att du har mottagit bifogat dokument, du blir då delgiven beslutet. Var vänlig svara på detta meddelande så snart som möjligt att du har mottagit detta. Svaret är en bekräftelse på att du har tagit emot beslutet.\n\nMed vänlig hälsning,\n\nDjurskyddshandläggare\nEnheten för djurskydd och veterinära frågor\nAvdelning för landsbygd\n\nVäxel: 010-223 40 00\nLänsstyrelsen i Södermanlands län\n611 86 Nyköping",
           "bilagor": "beslutet dnr 6102-2026-2 som PDF, 113 867 byte, sha256 bb876427389ee19f509b4a80b53a1081ac44691894a264c5b29110acdfb06bf8, förtecknat i data/leveranser_manifest.jsonl",
-          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter. Brevet är delgivningen av länets beslut och begär en mottagningsbekräftelse. Signaturen anger rollen Djurskyddshandläggare med direktnummer och ingen person namnges; bedömningen av den enradiga signaturen står i data/korrespondens_signaturer.jsonl",
+          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter. Brevet är delgivningen av länets beslut och begär en mottagningsbekräftelse. Signaturen anger rollen Djurskyddshandläggare med direktnummer och ingen person namnges; bedömningen av den enradiga signaturen står i data/korrespondens_signaturer.jsonl; direktnumret i signaturen enligt ADR-0024, struket i efterhand och deklarerat i protokollloggen",
           "kalla": "Gmail, meddelandets plaintext-del"
         },
         {
@@ -5203,8 +5220,9 @@
           "meddelande": "1a0fba1cf75c6a30",
           "text": "Hej,\n\nHär kommer svar på dina frågor.\n\nDjurslag\n\nAntal kontroller 1 januari 2024 till 31 december 2025\n\nFjäderfä övriga\n\n4\n\nGris\n\n12\n\nNötkreatur\n\n112\n\nSlaktkyckling\n\n3\n\nVärphöns fler än 350 st\n\n1\n\nVärphöns färre än 350 st\n\n19\n\nAntal förelägganden per djurslag\n\n2022\n\n2023\n\n2024\n\n2025\n\nFjäderfä\n\n3\n\n1\n\n2\n\n1\n\nGris\n\n0\n\n0\n\n1\n\n0\n\nNöt\n\n7\n\n10\n\n3\n\n6",
           "bilagor": null,
-          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; den citerade historiken under meddelandet; signaturblocket med tjänstemannens namn och det som följer det enligt ADR-0018. Svar på P11:s nämnarfråga, lämnat dag 44 efter att P12-paketen byggts, vilket gjorde att Uppsalas paket byggdes om före utskicket. Signaturen står utan hälsning över sig och namnger en registrator med arkivansvar; hela signaturblocket är utelämnat enligt ADR-0018. Talen är registrerade i data/namnare.jsonl. Svaret kom som två tabeller och cellerna står efter varandra, rubrikcellerna först, eftersom en tabell inte kan återges som en rad text på annat sätt",
-          "kalla": "Gmail, meddelandets plaintext-del"
+          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; den citerade historiken under meddelandet; signaturblocket med tjänstemannens namn och det som följer det enligt ADR-0018. Svar på P11:s nämnarfråga, lämnat [dagtal] efter att P12-paketen byggts, vilket gjorde att Uppsalas paket byggdes om före utskicket. Signaturen står utan hälsning över sig och namnger en registrator med arkivansvar; hela signaturblocket är utelämnat enligt ADR-0018. Talen är registrerade i data/namnare.jsonl. Svaret kom som två tabeller och cellerna står efter varandra, rubrikcellerna först, eftersom en tabell inte kan återges som en rad text på annat sätt",
+          "kalla": "Gmail, meddelandets plaintext-del",
+          "dagtal_maskade": true
         },
         {
           "datum": "2026-10-02",
@@ -7783,8 +7801,9 @@
           "meddelande": "1a0104f81ff2cfd8",
           "text": "Hej igen Martin,\n\nVi ber om ursäkt för att innehållet i fliken Nötkreatur 2024 inte verkat ha blivit fullständig. Vi har gjort om det utdraget ur systemen och lagt in uppdaterad data i den fliken.\n\nVi kommer återkomma till dig i frågan kring beslut kring föranmälda och ej föranmälda kontroller uppdelat per län och år.\n\nMed vänliga hälsningar\n\nDjurvälfärdsenheten\nJordbruksverket\nBesöksadress: Skeppsbrogatan 2, 553 29 Jönköping\nTfn 036-15 50 00",
           "bilagor": "en rättad excelfil med samma namn som den föregående, förtecknad med sha256 i leveransmanifestet",
-          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; den citerade historiken under meddelandet; myndighetens bildsignatur. Signaturen är Djurvälfärdsenhetens och ingen person namnges. Brevet är svaret på min fråga om bladet Nötkreatur 2024 var fullständigt, ställd samma dag 12:34 sedan bladet visat 1 577 rader mot 2 916 för 2025 med Norrbotten och Uppsala helt saknade; myndigheten gjorde om utdraget. Beslutet om länsuppdelad föranmälan utlovas i samma brev",
-          "kalla": "Gmail, meddelandets plaintext-del"
+          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; den citerade historiken under meddelandet; myndighetens bildsignatur. Signaturen är Djurvälfärdsenhetens och ingen person namnges. Brevet är svaret på min fråga om bladet Nötkreatur 2024 var fullständigt, ställd samma [dagtal]:34 sedan bladet visat 1 577 rader mot 2 916 för 2025 med Norrbotten och Uppsala helt saknade; myndigheten gjorde om utdraget. Beslutet om länsuppdelad föranmälan utlovas i samma brev",
+          "kalla": "Gmail, meddelandets plaintext-del",
+          "dagtal_maskade": true
         },
         {
           "datum": "2026-08-18",
@@ -10772,12 +10791,16 @@
           {
             "ar": 2024,
             "oaviserade": 175,
-            "kontroller": 1494
+            "kontroller": 1494,
+            "andel_oanmalda": 0.11713520749665328,
+            "andel_alla_kontrolltyper": 0.35621198957428324
           },
           {
             "ar": 2025,
             "oaviserade": 280,
-            "kontroller": 2002
+            "kontroller": 2002,
+            "andel_oanmalda": 0.13986013986013987,
+            "andel_alla_kontrolltyper": 0.32984104046242774
           }
         ],
         "inom": 40,
