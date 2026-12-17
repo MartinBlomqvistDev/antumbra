@@ -82,7 +82,10 @@ Verifierat 2026-08-02 med faktiska anrop; volymer och format i `docs/DGSANTE.md`
 **Kedjan når fram till åtagandet för 3 248 rekommendationer.** Verifierat
 2026-08-02 med `pipeline/09_link_action_plans.py`: 1 459 åtgärdsplaner finns
 för 1 084 EU-27-revisioner, 1 068 av dem läses, och de ger 5 710 svar som
-täcker 3 248 av 10 039 parsade rekommendationer i 844 revisioner. Länken vilar
+täcker 3 248 av 10 039 parsade rekommendationer i 844 revisioner
+(*tillägg 2026-12-17:* uträknat ur `data/dgsante_action_plans.jsonl` är talet
+3 258 skilda par av revision och rekommendationsnummer; 3 248 och 10 039 går
+inte att återskapa ur filen). Länken vilar
 inte på ett delat nummer: planen återger rekommendationens lydelse och den
 jämförs med rapportens. Måttet är hur mycket av rapportens lydelse som
 återfinns i planen, inte hur lika texterna är i sin helhet: planerna är
@@ -425,8 +428,8 @@ Meddelandets id, så att varje rad går att kontrollera mot källan. Texten
 ordagrant. Vad som utelämnats och varför.
 
 **Registret är komplett mot förteckningen sedan den 9 oktober 2026.** Registret
-bär 268 av de 268 inkomna meddelanden förteckningen känner, alltså 0 kvar, på
-204 rader: ett stående autosvar bärs av en rad och dess upprepningar ligger som
+bär 269 av de 269 inkomna meddelanden förteckningen känner, alltså 0 kvar, på
+205 rader: ett stående autosvar bärs av en rad och dess upprepningar ligger som
 förekomster hos den. Talen står inte i prosan på förtroende: en invariant i
 `tests/` läser dem ur `data/korrespondens.jsonl` och
 `data/korrespondens_forteckning.jsonl` och faller om den här meningen inte
@@ -764,7 +767,7 @@ aldrig aviserade någon avgift, som noten kräver ska redovisas ändå.
 
 Rättsfråga 6 i `BEGARANMALL.md` stod öppen i 68 dagar: att besked normalt ska
 lämnas samma dag och att några dagars dröjsmål godtas vid sekretessprövning var
-antaget men inte belagt. Två beslut av chefsJO Erik Nymansson är nu lästa i
+antaget men inte belagt. Två beslut av chefsJO är nu lästa i
 fulltext, dnr 3911-2024 av den 26 februari 2025 och dnr 7677-2025 av den 30 mars
 2026, och de bär samma formulering ord för ord: *"JO har i ett flertal beslut
 uttalat att ett besked i en utlämnandefråga normalt bör lämnas samma dag som
@@ -3929,6 +3932,11 @@ ingenting ur huvudprövningen. Ingen summa avvek i rapporterna med minst tre
 kontroller. För rapporter med färre än tre kontroller redovisar steget varken
 summorna eller G2, G5 och G6. Inga två av de tabeller som klarade
 G1 och G2 var identiska.
+
+*Tillägg 2026-12-17.* Steget prövar G3 bara på filer som klarade G1, medan
+noten säger att G3 gäller varje fil. De två Örebrofilerna som föll på G1
+prövades alltså inte mot G3. Båda var redan uteslutna, så utfallet påverkas
+inte. Steget ändras inte, eftersom det är det steg som kördes.
 
 **Konkurrerande förklaringar.** Punkt 10 i noten räknar upp dem. De redovisas
 här med utfallet.

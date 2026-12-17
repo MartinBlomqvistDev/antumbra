@@ -82,3 +82,10 @@ resultatet. Bägge fälls nu av egna tester.
   självt där korpusen saknas.
 - Svarslagret är engelskspråkigt som korpusen; översättning av citat är
   omskrivning och görs inte av maskinen.
+
+*Tillägg 2026-12-17.* Retrievallagret mättes den 26 oktober 2026 på 2 115
+frågor ur citeringsgrafen och kom trea av tre efter ren BM25. Sökrutan på
+/uppslag och tjänsten `antumbra-retrieval` på Cloud Run togs därefter bort.
+Sidan visar de sex bakade exempelsvaren och måtten bredvid dem. Koden i
+`src/retrieval.py` och `src/webapi.py` står kvar så att mätningen går att
+upprepa.

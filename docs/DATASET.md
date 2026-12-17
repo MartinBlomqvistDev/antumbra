@@ -111,8 +111,8 @@ comparable across the 21 counties.
 
 | File | Rows | Grain |
 | --- | --- | --- |
-| `protokoll_logg.jsonl` | 661 | one row per event: date, clock time read from the system, channel, authority, request and note |
-| `korrespondens.jsonl` | 204 | the authorities' own messages verbatim, 268 messages in all, each row saying in `utelamnat` what it leaves out |
+| `protokoll_logg.jsonl` | 666 | one row per event: date, clock time read from the system, channel, authority, request and note |
+| `korrespondens.jsonl` | 205 | the authorities' own messages verbatim, 268 messages in all, each row saying in `utelamnat` what it leaves out |
 | `korrespondens_utgaende.jsonl` | 178 | my own letters in the same cases, verbatim, with the message id; the recipient as a functional mailbox or a named official and never an address, and two rows declared as gaps |
 | `p12_avsant_manifest.jsonl` | 22 | the packets sent to each authority before publication, with sha256 per letter |
 | `leveranser_manifest.jsonl` | 791 | one row per received file: path, byte size, sha256 and when it was recorded |

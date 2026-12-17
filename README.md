@@ -29,7 +29,7 @@ Nobody has measured the gap, and nobody has tested an explanation for it.
 
 **The conditions layer.** 235 environmental permit decisions for large pig
 and poultry installations, 2013 to 2026, published by the Swedish Board of
-Agriculture, harvested as 236 files under 237 links. 2,347 individual
+Agriculture, harvested as 236 files under 237 links. 2,359 individual
 conditions have been read out of the 180 files whose conditions section can be
 located, and every one of the 160 permits that carries conditions is among
 them. That is the whole population, and no sample was drawn.
@@ -60,7 +60,7 @@ welfare.
 
 The corpus was harvested in August 2026 and is a dated snapshot. A scheduled
 workflow watches the Commission's index and opens an issue when new reports
-appear; 37 have appeared since, and they are outside every figure above. The
+appear; 48 had appeared by 2 December 2026, and they are outside every figure above. The
 retrieval layer over the corpus was measured on 26 October 2026 and came third
 of three behind plain BM25, so the search box it answered is gone and the
 service is deleted. The six example answers on /uppslag stay, and the figures
@@ -237,7 +237,7 @@ Stated here in the running text, because it governs how the results may be
 read.
 
 **The conditions layer is not national.** Five of twelve permit divisions
-carry 208 of the 237 links. Three have zero. Conclusions about
+carry 208 of the 237 links. Two have zero. Conclusions about
 conditions hold for the pig and poultry belt, and stop at its edge.
 
 **72 of the 236 permit files carried no text layer** and were read with OCR
@@ -276,8 +276,11 @@ found in an animal outside the three the project measures.
 pre-registered as masked area plus masked fields. The documents are running
 prose and carry no fields, so the field half was replaced on 17 August 2026 by
 a measure of covered content, decided in ADR-0017. Its outcome is a null: no
-document hides body text under a light covering, and the 236 covered
-characters are a page header under the authority's own white box.
+document hides body text under a light covering. Of the 494 hidden
+characters, 236 are a page header under the authority's own white box. The
+other 258 sit in the OCR layer of three Norrbotten documents, beneath the page
+image, so the measure counts them as hidden. One of the three is flagged for
+that reason, though nothing in it is masked.
 
 **The area measure points the wrong way for one redaction technique.** Where
 the text under the blacking has been removed, the area measures how the boxes
@@ -371,6 +374,11 @@ python pipeline/45_append_correspondence.py   # a row is screened before it is w
 python pipeline/46_build_correspondence_row.py  # one row's payload out of a saved raw reply
 python pipeline/47_append_standing_autoreply.py  # a repeat of a standing autoreply, as an occurrence on its carrier
 python pipeline/48_write_register_progress.py  # the register's figures written into the docs out of the files
+python pipeline/49_build_retrieval_eval.py    # the retrieval evaluation set, out of the citation graph
+python pipeline/50_measure_retrieval.py       # the retrieval layer measured against that set
+python pipeline/51_rerank_retrieval.py        # BM25's candidates reranked by a cross-encoder, and measured
+python pipeline/52_build_outgoing_row.py      # one row of the outgoing register out of a sent message
+python pipeline/53_check_outgoing.py          # the outgoing register reconciled against the log
 ```
 
 Two reports are not pipeline steps, because they derive nothing and write
@@ -389,7 +397,8 @@ The steps write to `data/`. The slow ones are resumable and skip what is
 already fetched. Step 03 downloads 2.2 GB to `pdf/`, which is never
 committed. Step 06 needs the Tesseract binary plus `pip install -e
 ".[ocr]"`, step 10 needs `".[warehouse]"`, steps 14 to 16 need
-`".[retrieval]"`, and the HTTP service needs `".[api]"`. The website is a
+`".[retrieval]"`, and the HTTP service in `src/webapi.py`, which is no
+longer deployed, needs `".[api]"`. The website is a
 static Next.js export:
 
 ```bash
@@ -403,7 +412,7 @@ ruff check . && ruff format --check .
 pytest
 ```
 
-The 275 tests carry guarantees beyond ordinary unit testing: the generated
+The 281 tests carry guarantees beyond ordinary unit testing: the generated
 schema module must match its design document, the figures in the
 documentation must hold against the data files, no personal data may exist
 in the repository, the retrieval layer must refuse paraphrases, false

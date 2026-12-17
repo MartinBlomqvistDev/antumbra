@@ -54,7 +54,7 @@ Every document was harvested from the Commission's public audit register
 `manifest.jsonl`. Full text was downloaded for the EU-27 English reports;
 for the remaining countries the register metadata is included. Parsing is
 deterministic and open source: numbered pipeline steps 01 to 10 in the
-Antumbra repository, with 152 tests covering, among other things, that
+Antumbra repository, whose tests cover, among other things, that
 recommendation parsing matches its design document and that a citation is
 parsed literally from the report's own wording, never inferred.
 

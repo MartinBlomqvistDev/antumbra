@@ -27,7 +27,7 @@ Sökningen är ett **serverrenderat Symfony-formulär** utan SPA. En POST per
 
 ## Vad som hämtats
 
-`data/dgsante_index.json`: **4 690 rader**, 1998 till 2027, 165 länder. Fält:
+`data/dgsante_index.json`: **4 690 rader**, 1998 till 2026, 165 länder. Fält:
 `ref`, `country`, `period`, `subject`, `detail_id`, `year`.
 
 `data/dgsante_details.jsonl`: en rad per revision, **4 690 av 4 690, noll fel**.
@@ -210,7 +210,7 @@ innehåll är olika saker och klassningen väljer innehållet.
 ## OCR på de skannade bilagorna
 
 Kört 2026-08-02 med `pipeline/06_ocr_annexes.py`: Tesseract 5.4 i
-medlemsstatens språk plus engelska, 21 språkpaket. **1 017 av 1 018 lästa,
+medlemsstatens språk plus engelska, 21 språkpaket. **1 016 av 1 018 lästa,
 1 886 sidor, 568 905 ord.** Konfidens per fil i `data/dgsante_ocr_index.jsonl`;
 texten ligger under `ocr/`, som är gitignorerad.
 
@@ -228,7 +228,7 @@ sida; den nedladdade filen är byte-identisk med vad servern levererar, så
 skadan finns i källan. `annex/download/3339` heter `.pdf` men innehåller ett
 OLE-dokument från Office.
 
-**OCR avslöjade inga nya åtgärdsplaner.** Bland de 1 017 nylästa filerna finns
+**OCR avslöjade inga nya åtgärdsplaner.** Bland de 1 016 nylästa filerna finns
 noll dokument som namnger sig som plan. Slutsatsen ovan står alltså kvar efter
 att materialet lästs, utöver att det räknats.
 
@@ -358,7 +358,10 @@ med medlemsstatens.
 
 **1 459 planer finns för 1 084 revisioner.** Av dem läses 1 068, och de ger
 **5 710 svar som täcker 3 248 av 10 039 parsade rekommendationer i 844
-revisioner.** Resterande planer har en layout som inte känns igen och
+revisioner.** *Tillägg 2026-12-17:* uträknat ur `data/dgsante_action_plans.jsonl`
+är talet 3 258, alltså så många skilda par av revision och
+rekommendationsnummer som har ett svar vars rekommendation återfinns i
+rapporten. 3 248 och nämnaren 10 039 går inte att återskapa ur filen. Resterande planer har en layout som inte känns igen och
 registreras som sådana i `data/dgsante_plan_parse.jsonl`; de gissas inte.
 
 **Länken vilar inte på ett delat nummer.** Planen återger rekommendationens
@@ -544,6 +547,9 @@ att servera, och att en för lång fråga avvisas före retrieval. Sökfrågor
 loggas inte; containern (`Dockerfile.retrieval`) kör uvicorn utan
 accesslogg och bakar in modell och shards så att en kallstart inte behöver
 nätet. Driftmålet är Cloud Run scale-to-zero, tidigast dag 40.
+*Tillägg 2026-12-17:* tjänsten driftsattes och togs bort igen efter
+mätningen den 26 oktober 2026, där retrievallagret kom trea av tre efter ren
+BM25 (ADR-0015). Koden står kvar så att mätningen går att upprepa.
 
 **Webbexporten, steg 15.** Sajten frågar aldrig BigQuery: steget läser de
 dbt-testade marts en gång, räknar om samma tal lokalt ur Parquet-lagret,

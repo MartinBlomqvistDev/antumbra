@@ -63,3 +63,9 @@ Verifierbarhet ersätter förtroende för processen. Det är en starkare grund
 - Om arbetsfördelningen ändras i senare faser, till exempel i analysen av
   inkomna svar, uppdateras deklarationen med en daterad not i stället för
   omskrivning, i samma stil som övriga ADR:er.
+
+*Tillägg 2026-12-17.* Analysen av de inkomna svaren, tillämpningsnoterna
+och jämförelsen inom län har följt samma uppdelning. Agenten har skrivit
+koden och utkasten. Människan har fattat besluten, läst texterna och godkänt
+varje push. Metodsidan bär sedan i dag uppdelningen, som den första
+konsekvensen ovan kräver; tidigare stod där bara tre allmänna meningar.

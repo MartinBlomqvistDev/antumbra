@@ -52,6 +52,13 @@ resultaten kommer när insamlingen är stängd.
 redigeras enskilt. De svenska resultatsidorna förblir svenska; mottagarna är
 svenska myndigheter.
 
+*Tillägg 2026-12-17.* Tre saker ovan gäller inte längre. Hem har ingen
+kicker: etiketterna ovanför rubrikerna togs bort i b5d0600. Sverige och Om
+har engelska speglar, /en/sverige och /en/om. Söket på /uppslag och tjänsten
+`antumbra-retrieval` på Cloud Run är borttagna efter mätningen den 26 oktober
+2026, där retrievallagret kom trea av tre efter ren BM25 (ADR-0015). Sidan
+visar de sex bakade exempelsvaren och måtten som tog bort sökrutan.
+
 ## Avfärdade utformningar
 
 **Portal med verktygen i flikar:** tre verktyg utan berättelse är ingens
@@ -169,7 +176,9 @@ loggen utan att den som skrev raden kontrollerade vad loggen räknar.
    egna nollresultat. Det försöket är återtaget. Tjänsten byggdes i stället:
    `antumbra-retrieval` i europe-north1, 2 GiB, skalar till noll, med modellen
    och alla 81 292 stycken inbakade så att en kallstart inte behöver nät.
-   Söket svarar live på sidan sedan 2026-10-26.
+   Söket svarar live på sidan sedan 2026-10-26. *Tillägg 2026-12-17:* söket
+   och tjänsten är borttagna efter mätningen samma dag, se tillägget under
+   Språk ovan och ADR-0015.
 
 **Och en frånvaro som inte längre står naken.** Fyra myndigheter saknar tal i
 maskningsmätningen, och raden sade bara att dokument saknas. P5 kräver att

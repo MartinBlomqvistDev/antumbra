@@ -66,3 +66,10 @@ ingenting *täcks* utan att synas, aldrig att ingenting *saknas*.
 
 Skannade handlingar ingår inte: utan textlager finns ingen text att jämföra
 renderingen mot, vilket är samma gräns som ADR-0016 redan drar för bildmetoden.
+
+*Tillägg 2026-12-17.* Talet 232 gällde korpusen när beslutet skrevs. När
+korpusen växte till 283 handlingar var det 236 tecken i 42 handlingar, och
+README och metodsidan anger 236. När steg 26 kördes om på 298 handlingar
+tillkom 258 tecken i OCR-lagret i tre av Norrbottens handlingar, sammanlagt
+494 (`docs/VERIFIERAT.md`). De ligger under sidbilden och räknas därför som
+dolda; en av handlingarna bär flaggan, fast ingenting i den är maskerat.

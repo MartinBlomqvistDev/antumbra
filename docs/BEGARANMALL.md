@@ -259,8 +259,8 @@ precisering framgår inte av någon enskild paragraf utan av praxis om att
 myndigheten inte behöver göra omfattande efterforskningar; den praxisen har
 inte verifierats mot rättsfall här, men begäran ligger med god marginal på rätt
 sida. *Tillägg 2026-10-09:* verifierat, och den verifierade lydelsen är skarpare
-än omskrivningen ovan. JO 2021/22:JO1 s. 401, beslut den 31 augusti 2020 av JO
-Per Lennerbrant, dnr 7480-2019, läst i ämbetsberättelsen: *"Som en allmän
+än omskrivningen ovan. JO 2021/22:JO1 s. 401, beslut den 31 augusti 2020 av en
+justitieombudsman, dnr 7480-2019, läst i ämbetsberättelsen: *"Som en allmän
 förutsättning för att en myndighet ska vara skyldig att bistå allmänheten enligt
 reglerna i tryckfrihetsförordningen gäller att den som önskar få del av en
 handling kan precisera vilken handling som avses eller åtminstone lämna så
@@ -969,7 +969,7 @@ den beskrivs inte som lagbrytare, eftersom prejudikat saknas.
    endast några dagars dröjsmål godtas vid sekretessprövning är väletablerat,
    men specifika JO-beslut har inte verifierats. Fristerna i P2 och P3 är satta
    med marginal och vilar inte på enskilda beslut. *Tillägg 2026-10-09:*
-   verifierat mot två beslut av chefsJO Erik Nymansson, båda lästa i fulltext.
+   verifierat mot två beslut av chefsJO, båda lästa i fulltext.
    I dnr 3911-2024, beslut 2025-02-26, och ordagrant likalydande i dnr
    7677-2025, beslut 2026-03-30, står regeln under rubriken Rättslig reglering:
    *"JO har i ett flertal beslut uttalat att ett besked i en utlämnandefråga

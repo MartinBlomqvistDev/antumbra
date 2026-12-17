@@ -35,7 +35,9 @@ Listan nedan skrevs samma dag och är redan delvis infriad. Det som landade:
   sidan inte visar. Engelsk spegel på plats för sidan Sverige.
 - **Svarsregistret** `data/p12_svar.jsonl`: samtliga femton svar som kommit in,
   ordagrant, med meddelande-id, roll i stället för namn och en utskriven rad om
-  vad som inte återges.
+  vad som inte återges. *Tillägg 2026-12-17:* filen är ett internt urval ur
+  `data/korrespondens.jsonl`, där varje svar står ordagrant. Den laddas därför
+  inte upp till datasetet och står inte på sidan Data.
 - **Arkivet över de avsända breven**, `data/p12_avsant/` med kontrollsumma per
   brev, eftersom steg 36 är rättat två gånger sedan utskicket och alltså inte
   längre skriver de brev som gick.
@@ -109,6 +111,12 @@ svarsrätt utan att ändra att tabellen redan var ute, och en ny våg att hanter
 Spannen för oanmälda bland rutinkontroller räknas fram ur samma publika tal och
 tillför ingen ny uppgift om länet. De omfattas av samma beslut.
 
+*Tillägg 2026-12-17.* Beskedet till Norrbotten den 22 oktober
+(`data/korrespondens_utgaende.jsonl`, rad 169) räknade upp maskningsmåtten,
+platsen i ordningen och länets eget svar som det som står per myndighet.
+Registertabellen och spannen kom på sidan Sverige fem dagar senare. De omfattas
+av beslutet ovan, också gentemot det beskedet, och ingen ny rad skickas.
+
 ---
 
 ## 0d. Beslut 2026-10-30: ingen svarstid per län på webbplatsen
@@ -127,6 +135,14 @@ sträcker sig åtgärden.
 **Förkastat: att låta texterna stå, eftersom paketen själva sade att de var det
 som skulle publiceras.** Det senare och mer precisa beskedet till
 en enskild myndighet väger tyngre. Ingen ny rad skickas till Norrbotten.
+
+*Tillägg 2026-12-17.* Revisionen den 11 december fann två saker. Dagtalen stod
+kvar på sidan Handlingar i fältet om vad ett svar utelämnade, till exempel
+"dag 57" för Norrbotten. Steg 41 maskar dem nu också där, och invarianten läser
+båda fälten. Händelseloggen på metodsidan bär dagtal eller T2 för namngivna
+myndigheter i 63 rader. Den är protokollloggen i sin helhet, som samma brev till
+Norrbotten säger ska publiceras, och lämnas orörd av det skäl beslutet ovan
+anger.
 
 ---
 

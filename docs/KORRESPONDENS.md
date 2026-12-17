@@ -14,7 +14,8 @@ mejl ni har skickat i de här ärendena, ordagrant"*. Två ord i den meningen
 styr allt annat.
 
 *I de här ärendena* avgränsar till begäran A, B och C och de fyra
-överklagandena. Förarbete ligger utanför, markerat i förteckningen med skäl.
+överklagandena. *Tillägg 2026-12-17:* och till begäran om rutinrapporterna
+(C-rutin) efter tillämpningsnot 11, som har en rad i vardera registret. Förarbete ligger utanför, markerat i förteckningen med skäl.
 
 *Hela* är ett löfte om fullständighet. Ett ofullständigt register kan inte
 publiceras under den rubriken, och hur långt det är kommet står i
@@ -89,7 +90,7 @@ säger i `utelamnat` att det gjorts.
 
 ## Stegen som gör arbetet
 
-Fyra steg i `pipeline/` sedan den 9 oktober 2026, och de låg i en temporär mapp
+Fem steg i `pipeline/` sedan den 9 oktober 2026 (fyra då, steg 48 kom till senare), och de låg i en temporär mapp
 innan dess, vilket var samma kostnad ADR-0024 skrevs för att slippa:
 
 - `44_build_correspondence.py` räknar tid, kapar och skriver manifestet.
@@ -144,7 +145,10 @@ innan dess, vilket var samma kostnad ADR-0024 skrevs för att slippa:
 ## Reglerna per fält
 
 **`datum` och `klockslag`** är meddelandehuvudets tid omräknad till svensk,
-alltså UTC plus två timmar för hela perioden augusti till oktober 2026. Tid
+alltså UTC plus två timmar till och med den 24 oktober 2026 och UTC plus en
+timme från den 25 oktober, då sommartiden slutade. Steg 44 räknar så; den
+tidigare lydelsen här, två timmar för hela perioden, var fel för de sista
+dagarna i oktober. Tid
 läses ur källan och hittas aldrig på.
 
 **`myndighet`** läses ur brevets eget adressblock. Den härleds aldrig ur en

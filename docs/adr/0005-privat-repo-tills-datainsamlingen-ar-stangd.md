@@ -21,3 +21,9 @@ förstöra mätningen.
 
 Ingen extern länk till repot före öppnandet. Vid öppnandet publiceras
 historiken orörd.
+
+*Tillägg 2026-12-17.* Tillämpningsnot 8 (2026-09-05) flyttade golvet för
+öppnandet: att växla repot till publikt är publicering enligt P12, så varje
+berörd myndighet skulle först få sina egna resultat med tre veckors svarstid.
+Repot växlades till publikt den 26 oktober 2026, steg 6 i publiceringsplanen,
+med historiken orörd enligt beslutet ovan och ADR-0003.
