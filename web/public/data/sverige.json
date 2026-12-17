@@ -3454,6 +3454,20 @@
           "storlek": 9569,
           "kalla": "data/p12_avsant/kalmar.txt, arkiverad vid avsändningen och kontrollerad mot sha256 0549c949bbc76eccdfb720ee80545c669141a7b5ca6af044a7e2943adbd028ea i data/p12_avsant_manifest.jsonl. Arkivet skrevs i samma åtgärd som brevet gick och är därför starkare bevis än en omhämtning ur Sent.",
           "kodarkiv": "data/p12_avsant/kalmar.txt"
+        },
+        {
+          "datum": "2026-12-17",
+          "klockslag": "19:37:20",
+          "myndighet": "Länsstyrelsen i Kalmar",
+          "begaran": "A",
+          "mottagare": "funktionsbrevlåda",
+          "handelse": "svar på förtydligandefråga",
+          "amnesrad": "Re: Begäran om allmän handling",
+          "meddelande": "1a2854b64d2cf6fd",
+          "text": "Hej!\n\nJa tack, skicka handlingarna till den här adressen.\n\nMed vänliga hälsningar\nMartin Blomqvist",
+          "utelamnat": "den citerade historiken under mitt meddelande",
+          "storlek": 3932,
+          "kalla": "Gmail, meddelandets plaintext-del. Inget råsvar är arkiverat: raden är byggd ur nyttolasten vid hämtningen, och meddelande-id är det som gör den kontrollerbar mot brevlådan."
         }
       ]
     },
