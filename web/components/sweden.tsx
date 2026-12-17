@@ -1,4 +1,6 @@
 import { sv } from "@/content/sv";
+import { RepoText } from "@/components/repo-text";
+import { trackedPaths } from "@/lib/repo";
 import type { Authority, Letter, RankingRow, Reply, Sent } from "@/lib/sverige";
 
 /**
@@ -205,12 +207,14 @@ function IncomingLetter({
       </pre>
       {letter.bilagor ? (
         <p className="text-ink-secondary">
-          {labels.letters.attachments} {letter.bilagor}
+          {labels.letters.attachments}{" "}
+          <RepoText text={letter.bilagor} linkable={trackedPaths()} />
         </p>
       ) : null}
       {letter.utelamnat ? (
         <p className="text-ink-secondary">
-          {labels.letters.omitted} {letter.utelamnat}
+          {labels.letters.omitted}{" "}
+          <RepoText text={letter.utelamnat} linkable={trackedPaths()} />
         </p>
       ) : null}
       <p className="text-ink-secondary">
@@ -279,7 +283,8 @@ function OutgoingLetter({
       ) : null}
       {letter.utelamnat ? (
         <p className="text-ink-secondary">
-          {labels.sent.omitted} {letter.utelamnat}
+          {labels.sent.omitted}{" "}
+          <RepoText text={letter.utelamnat} linkable={trackedPaths()} />
         </p>
       ) : null}
       {letter.meddelande ? (
@@ -488,12 +493,14 @@ export function AuthorityBoard({
                 </pre>
                 {reply.bilagor ? (
                   <p className="text-ink-secondary">
-                    {labels.reply.attachments} {reply.bilagor}
+                    {labels.reply.attachments}{" "}
+                    <RepoText text={reply.bilagor} linkable={trackedPaths()} />
                   </p>
                 ) : null}
                 {reply.utelamnat ? (
                   <p className="text-ink-secondary">
-                    {labels.reply.omitted} {reply.utelamnat}
+                    {labels.reply.omitted}{" "}
+                    <RepoText text={reply.utelamnat} linkable={trackedPaths()} />
                   </p>
                 ) : null}
                 <p className="text-ink-secondary">

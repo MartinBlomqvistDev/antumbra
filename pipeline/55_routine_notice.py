@@ -74,6 +74,12 @@ FIELDS = (
 )
 
 
+# Step 54 writes the bounds rounded to four decimals, so a share on the bound
+# can sit up to half a unit in the fourth decimal outside it. No county lies
+# that close today; the tolerance keeps a future one from flipping on rounding.
+ROUNDING = 5e-5
+
+
 def load_step(number: str, name: str) -> Any:
     """Import an earlier step for its constants, the way step 41 does."""
     path = next((ROOT / "pipeline").glob(f"{number}_*.py"))
@@ -155,9 +161,9 @@ def main() -> int:
         bound = ranges[key]
         inside = (
             share is not None
-            and bound["oanmalda_bland_rutin_min"] - 1e-9
+            and bound["oanmalda_bland_rutin_min"] - ROUNDING
             <= share
-            <= bound["oanmalda_bland_rutin_max"] + 1e-9
+            <= bound["oanmalda_bland_rutin_max"] + ROUNDING
         )
         rows.append(
             {

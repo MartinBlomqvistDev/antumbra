@@ -40,7 +40,9 @@ def main() -> int:
         json.dumps(raw, ensure_ascii=False), encoding="utf-8"
     )
     text, taken = step.normalise(
-        raw["plaintextBody"], step.load_judgements().get(raw["id"]), raw["id"]
+        raw.get("plaintextBody") or "",
+        step.load_judgements().get(raw["id"]),
+        raw["id"],
     )
     datum, klockslag = step.swedish_time(raw["date"])
     rows = [

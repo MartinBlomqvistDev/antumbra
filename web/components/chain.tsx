@@ -1,4 +1,5 @@
 import type { Copy } from "@/content/types";
+import { reportUrl } from "@/lib/repo-path";
 import type { AuditReport, Recommendation } from "@/lib/underlag";
 
 /**
@@ -31,7 +32,9 @@ export function ChainAudit({
         ) : null}
         <p className="mt-1 text-xs text-ink-secondary">
           {labels.sourceDocument}:{" "}
-          <span className="break-all">{audit.report_path}</span>
+          <a className="break-all" href={reportUrl(audit.report_path)}>
+            {audit.report_path}
+          </a>
           {audit.sha256 ? (
             <>
               {" · "}

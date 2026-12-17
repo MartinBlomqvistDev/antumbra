@@ -160,9 +160,7 @@ export const en: Copy = {
         "One row per county that delivered in both classes. The dot is the " +
         "share of documents carrying at least one redaction, the grey bar " +
         "behind it is a 95 per cent Wilson interval, and the rows are " +
-        "sorted by the size of the gap between the classes. The order " +
-        "follows the gap rather than the redaction share: ordering by share " +
-        "would rank the counties, and the measurement does not carry that.",
+        "sorted by the size of the gap between the classes.",
       reports: "inspection reports",
       decisions: "injunction decisions",
       countsNote:
@@ -381,6 +379,7 @@ export const en: Copy = {
         },
         rangeFormat: "{low} to {high}%",
         exactFormat: "{share} of {n}",
+        outsideFormat: "{share} of {n}, outside the range",
         associations: {
           heading: "The associations across counties, cattle",
           note:
@@ -495,7 +494,7 @@ export const en: Copy = {
         "The documents themselves. They contain personal data and are never published; the listing with a checksum per file is on the Swedish page Handlingar.",
         "Any claim that an authority has broken the law. The law is unsettled and the Supreme Administrative Court has not decided the question. Four decisions were appealed and three are decided. On 23 October 2026 the Administrative Court of Appeal in Stockholm rejected the appeal against Gotland's decision and found no reason to depart from the county's own assessment. On 19 November 2026 the Administrative Court of Appeal in Jönköping rejected the appeal against the Board of Agriculture's refusal in request C and found no reason to question the Board's statement that the figures cannot be produced with routine measures. On 7 December 2026 the same court set aside the decision of the County Administrative Board of Kalmar and referred the case back to the board for a new examination. The court named information on how animals had been grouped, when they were let out to pasture, that they had had enough space and that they were in normal body condition. It wrote that such and similar information must on average be regarded as harmless and can be disclosed without hindrance from chapter 30, section 23 of the Public Access to Information and Secrecy Act. One case is undecided.",
         "Three counties that declined the copies once a fee remained after the narrowing. They carry a fee figure but no documents in the redaction measure, and the loss is never counted as a release or as a refusal.",
-        "Pigs as a comparison. Sixteen documents have pigs as their dominant animal, spread across ten counties, so no county has material on both sides.",
+        "Pigs as a comparison. Eighteen documents have pigs as their dominant animal, spread across ten counties. Only Uppsala has material on both sides, three documents in A and one in B.",
         "What a document is when an authority bundles several into one file. The measure counts the delivered file, and two of the 343 files hold five documents each. One is Norrbotten's class B delivery, which therefore stands at one document where the county released five decisions; the redaction share is unaffected, since all five are unredacted. The other sits outside the class figures.",
         "The limits of the measure. They are in the method, together with the deviations from the pre-registration and the errors corrected during the work.",
       ],
@@ -646,19 +645,26 @@ export const en: Copy = {
     ai: {
       heading: "AI assistance",
       body:
-        "Collection, logging and analysis are AI-assisted. Every " +
-        "letter, log row and published figure is reviewed by a person " +
-        "before it is sent or committed, and the role is documented, " +
-        "dated, in ADR-0014. No figure on this site has a language " +
-        "model as its source; everything traces to a source document " +
-        "with a checksum.",
+        "Collection, logging and analysis are AI-assisted, and ADR-0014 " +
+        "sets out the division of work with dates. An AI agent (Claude, " +
+        "via Claude Code) has written the pipeline code and the tests, " +
+        "built the dimensional model and the website, prepared the drafts " +
+        "of requests, letters and texts, and kept the protocol log. The " +
+        "person has made every scoping decision, settled the templates and " +
+        "the protocol, read every request and every letter before it went " +
+        "out, and sent all 43 requests. Every log row and published " +
+        "figure is reviewed by the person before it is committed. No figure " +
+        "on this site has a language model as its source; everything " +
+        "traces to a source document with a checksum.",
     },
     avvikelser: {
       heading: "Deviations from the pre-registration",
       note:
         "The measures and the hypothesis were timestamped in the repository " +
-        "before any request was sent. Three parts could not be carried out " +
-        "as written. They stand here, on top, with what was done instead.",
+        "before any request was sent. Five points could not be carried out " +
+        "as written. The first three concern the measures and the " +
+        "hypothesis. The last two concern the collection. They stand here, " +
+        "on top, with what was done instead.",
       items: [
         {
           title: "The field measure could not be computed literally",
@@ -667,10 +673,13 @@ export const en: Copy = {
             "fields. The documents are running prose and carry no field " +
             "structure, so the field half cannot be computed. It was " +
             "replaced on 17 August 2026 by a measure of covered content, " +
-            "decided in ADR-0017, and the outcome was a null result: no " +
-            "document hides body text under a light covering, and the 236 " +
-            "covered characters are a page header under the authority's own " +
-            "white box.",
+            "decided in ADR-0017, and the outcome was a null result. No " +
+            "document hides body text under a light covering. Of the 494 " +
+            "hidden characters, 236 are a page header under the authority's " +
+            "own white box. The other 258 sit in the OCR layer of three " +
+            "Norrbotten documents, beneath the page image, so the measure " +
+            "counts them as hidden. One of the three is flagged for that " +
+            "reason, though nothing in it is masked.",
         },
         {
           title: "The area measure points the wrong way for one technique",

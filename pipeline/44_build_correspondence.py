@@ -240,10 +240,14 @@ def strip_signature(
     # row that carries a line of two capitalised words, so such a line can
     # never be published, and the step cuts from it rather than leaving the
     # omission to be noticed by hand.
+    # Cut at the line's own position. Searching for the line's text would find
+    # an earlier occurrence inside the body and cut the authority's words.
+    offset = 0
     for line in text.split(NEWLINE):
         stripped = line.strip()
         if NAME_LINE.match(stripped) and not stripped.startswith(NOT_A_NAME):
-            return text[: text.index(line)].rstrip(), True
+            return text[:offset].rstrip(), True
+        offset += len(line) + len(NEWLINE)
     return text, False
 
 

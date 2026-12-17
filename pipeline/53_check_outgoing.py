@@ -91,7 +91,9 @@ def main() -> int:
     for row in read(OUT):
         done[row["myndighet"]].append(row)
 
-    names = [args.myndighet] if args.myndighet else sorted(logged)
+    # Every authority on either side: one with rows in the register and no
+    # logged send would otherwise never be checked.
+    names = [args.myndighet] if args.myndighet else sorted(set(logged) | set(done))
     total_logged = total_done = 0
     unmatched: list[str] = []
     leftover: list[str] = []
@@ -101,7 +103,7 @@ def main() -> int:
         total_logged += len(sends)
         total_done += len(rows)
         state = "KLAR" if len(rows) >= len(sends) else f"{len(sends) - len(rows)} kvar"
-        print(f"{name}: {len(rows)} av {len(sends)} — {state}")
+        print(f"{name}: {len(rows)} av {len(sends)}, {state}")
         if True:
             # The key check runs always. It used to run only when the register
             # held fewer rows than the log held sends, so a row whose request

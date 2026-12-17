@@ -476,6 +476,7 @@ class TestNoPersonalDataIsCommitted:
         # Jordbruksverket's receipt for the P12 packet signs with the unit that
         # handles animal welfare and names no person, which is the authority's
         # own statement of who has the matter.
+        "djurenheten",
         "djurvälfärdsenheten",
         "avdelningschef",
         "chefsjurist",
@@ -746,8 +747,9 @@ class TestNoPersonalDataIsCommitted:
         On 22 October 2026 the county was told "Ingen svarstid per län
         publiceras på webbplatsen". Four days later each packet went on the
         page in full, timeline included, and the sweep before launch did not
-        read them. The log and the repository carry the figures, as the same
-        letter said they would; the boards do not.
+        read them. The note on what a reply left out carried them too, and
+        this test read only the text. The log and the repository carry the
+        figures, as the same letter said they would; the boards do not.
         """
         export = ROOT / "web" / "public" / "data" / "sverige.json"
         if not export.exists():
@@ -758,8 +760,37 @@ class TestNoPersonalDataIsCommitted:
             packet = authority["paket"]
             assert packet is None or "text" not in packet, authority["namn"]
             for letter in authority["utgaende"] + authority["brev"]:
-                text = letter["text"] or ""
-                assert not day.search(text), (authority["namn"], letter["datum"])
+                for field in ("text", "utelamnat"):
+                    shown = letter.get(field) or ""
+                    assert not day.search(shown), (
+                        authority["namn"],
+                        letter["datum"],
+                        field,
+                    )
+
+    def test_no_direct_number_stands_in_a_letter(self):
+        """Every phone number in a letter is an agency number, never a person's.
+
+        ADR-0024 counts an official's direct number among what ADR-0018 keeps
+        out. Two signatures kept theirs until the audit of 11 December found
+        them on the board. Switchboards end in 00; the one other number is the
+        one Blekinge's letter template prints for the agency.
+        """
+        phone = re.compile(r"\b0\d{1,3}-\d{2,3} \d{2} \d{2}\b")
+        agency = {"010-224 02 13"}
+        rows = [
+            json.loads(line)
+            for line in (ROOT / "data" / "korrespondens.jsonl")
+            .read_text("utf-8")
+            .splitlines()
+        ]
+        direct = [
+            (row["myndighet"], row["datum"], number)
+            for row in rows
+            for number in phone.findall(row["text"] or "")
+            if not number.endswith(" 00") and number not in agency
+        ]
+        assert not direct, direct
 
     def test_the_export_carries_the_routine_reports(self):
         """The exact routine share on the page is the one step 55 wrote.
@@ -786,11 +817,33 @@ class TestNoPersonalDataIsCommitted:
             assert cell["rutin_oaviserade"] == row["oaviserade"], row
             assert cell["rutin_andel_oanmalda"] == row["andel_oanmalda"], row
         national = {r["ar"]: r for r in mix["rutin"]["nationellt"]}
-        assert (
-            sum(r["oaviserade"] for r in rows if r["ar"] == 2024)
-            == national[2024]["oaviserade"]
-        )
+        for year in (2024, 2025):
+            own = [r for r in rows if r["ar"] == year]
+            unannounced = sum(r["oaviserade"] for r in own)
+            total = sum(r["aviserade"] + r["oaviserade"] for r in own)
+            assert national[year]["oaviserade"] == unannounced
+            assert national[year]["kontroller"] == total
+            assert national[year]["andel_oanmalda"] == unannounced / total
         assert mix["rutin"]["celler"] == 42
+        assert mix["rutin"]["inom"] == sum(r["inom_spannet"] for r in rows) == 40
+        # The copy names the two cells outside the range and which side each
+        # lies on. A new delivery that moved a cell would leave it wrong.
+        outside = {
+            (
+                r["myndighet"].split()[0].removesuffix("s"),
+                r["ar"],
+                "över" if r["andel_oanmalda"] > r["spann_max"] else "under",
+            )
+            for r in rows
+            if not r["inom_spannet"]
+        }
+        assert outside == {("Örebro", 2025, "över"), ("Stockholm", 2025, "under")}
+        sv = (ROOT / "web" / "content" / "sv.ts").read_text("utf-8")
+        en = (ROOT / "web" / "content" / "en.ts").read_text("utf-8")
+        assert "Örebro 2025 ligger över spannet" in sv
+        assert "Stockholm 2025 ligger strax under" in sv
+        assert "Örebro 2025 lies above the range" in en
+        assert "Stockholm 2025 lies just below" in en
 
     def test_the_export_carries_the_inspection_mix(self):
         """The chart and its table show what step 54 wrote, and every range holds.
@@ -1554,6 +1607,111 @@ class TestOpenItemsKnowsEveryEvent:
         )
         after = state(events, _date(2026, 9, 2))
         assert after["waiting_on"] == "myndigheten"
+
+
+class TestOpenItemsReadsTheRegisterRight:
+    """The report reads the fields the registers carry, in the order of time."""
+
+    def test_a_ruled_case_leaves_the_running_list(self, tmp_path):
+        from open_items import running_cases
+
+        register = tmp_path / "beslut.jsonl"
+        register.write_text(
+            json.dumps({"malnummer": "1-26", "dom_datum": "2026-12-07"})
+            + "\n"
+            + json.dumps({"malnummer": "2-26"})
+            + "\n",
+            "utf-8",
+        )
+        assert [row["malnummer"] for row in running_cases(register)] == ["2-26"]
+
+    def test_a_pending_decision_tightens_the_sweep(self, tmp_path):
+        from open_items import SWEEP_DAYS, TIGHT_SWEEP_DAYS, sweep_interval
+
+        pledges = tmp_path / "atagande.jsonl"
+        pledges.write_text(
+            json.dumps({"id": "kalmar-ny-provning", "status": "väntar"}) + "\n",
+            "utf-8",
+        )
+        assert sweep_interval(pledges) == TIGHT_SWEEP_DAYS
+        pledges.write_text(
+            json.dumps({"id": "kalmar-ny-provning", "status": "stängt"}) + "\n",
+            "utf-8",
+        )
+        assert sweep_interval(pledges) == SWEEP_DAYS
+
+    def test_the_last_event_is_the_last_in_time(self):
+        from datetime import date
+
+        from open_items import state
+
+        def event(day: str, clock: str, handelse: str) -> dict:
+            return {
+                "datum": day,
+                "klockslag": clock,
+                "handelse": handelse,
+                "notering": "",
+            }
+
+        later = event("2026-09-10", "10:00", "leverans")
+        logged_late = event("2026-09-01", "09:00", "avsändning")
+        item = state([later, logged_late], date(2026, 9, 20))
+        assert item["last_event"] is later
+        assert item["silent_since"] == date(2026, 9, 10)
+
+
+class TestTheSiteLinksTheCommissionsOwnCopy:
+    """Every report's link on the site is the address it was fetched from."""
+
+    def test_the_report_url_follows_from_the_file_name(self):
+        """web/lib/repo-path.ts builds the link from the file name alone."""
+        rows = [
+            json.loads(line)
+            for line in (ROOT / "data" / "dgsante_manifest.jsonl")
+            .read_text("utf-8")
+            .splitlines()
+            if line
+        ]
+        reports = [r for r in rows if r["path"].startswith("pdf/dgsante/reports/")]
+        assert reports
+        base = "https://ec.europa.eu/food/audits-analysis/audit-report/download/"
+        wrong = [
+            r["path"]
+            for r in reports
+            if r["url"] != base + r["path"].rsplit("/", 1)[1].split("_")[1]
+        ]
+        assert not wrong, wrong[:5]
+
+
+class TestTheWithinCountyOutcomeStands:
+    """The one run of step 56 is the outcome every surface reports."""
+
+    def test_the_outcome_file_holds_one_primary_run_from_the_notes_commit(self):
+        rows = [
+            json.loads(line)
+            for line in (ROOT / "data" / "rutin_jamforelse_utfall.jsonl")
+            .read_text("utf-8")
+            .splitlines()
+            if line
+        ]
+        primary = [row for row in rows if row["analys"] == "primär"]
+        assert len(primary) == 1
+        row = primary[0]
+        assert row["utfall"] == "stöd"
+        assert row["tillagg"] == []
+        assert row["steget_som_i_notens_commit"] is True
+        assert row["kord_commit"] == row["not_commit"]
+        assert row["monster"] == 2 ** row["lan"]
+        assert row["monster_som_nar"] / row["monster"] == row["p"]
+        assert row["T"] > row["q95"]
+        export = ROOT / "web" / "public" / "data" / "sverige.json"
+        if not export.exists():
+            return
+        block = json.loads(export.read_text("utf-8"))["register"]["inom_lan"]
+        assert block["utfall"] == row["utfall"]
+        assert block["skillnad"] == row["T_procentenheter"]
+        assert block["p"] == row["p"]
+        assert block["lan_med_positiv_skillnad"] == row["lan_med_positiv_skillnad"]
 
 
 class TestDocumentationMatchesData:

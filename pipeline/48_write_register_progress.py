@@ -3,7 +3,7 @@
 The invariant in tests/ reads the same sentence and fails when the prose and
 the files disagree, so the number is never typed by hand.
 
-Run as: python uppdatera_talet.py
+Run as: python pipeline/48_write_register_progress.py
 """
 
 import json

@@ -17,6 +17,7 @@ export type MixLabels = {
   };
   rangeFormat: string;
   exactFormat: string;
+  outsideFormat: string;
   associations: {
     heading: string;
     note: string;
@@ -292,12 +293,16 @@ export function MixTable({
     (first, second) => first.localeCompare(second, locale),
   );
   // The routine reports of 8 December 2026 give the share exactly; the range
-  // from the two margins is shown only where no report exists.
+  // from the two margins is shown only where no report exists. Tillämpningsnot
+  // 11 point 1: a share outside the range is reported for that county.
   const range = (row: MixCounty) =>
     row.rutin_andel_oanmalda != null &&
     row.rutin_aviserade != null &&
     row.rutin_oaviserade != null
-      ? labels.exactFormat
+      ? (row.rutin_inom_spannet === false
+          ? labels.outsideFormat
+          : labels.exactFormat
+        )
           .replace("{share}", percent.format(row.rutin_andel_oanmalda))
           .replace(
             "{n}",
@@ -400,10 +405,6 @@ export function MixAssociations({
   labels: MixLabels;
   locale: string;
 }) {
-  const three = new Intl.NumberFormat(locale, {
-    minimumFractionDigits: 3,
-    maximumFractionDigits: 3,
-  });
   const four = new Intl.NumberFormat(locale, {
     minimumFractionDigits: 4,
     maximumFractionDigits: 4,
@@ -443,7 +444,7 @@ export function MixAssociations({
               <td className="py-1.5 pr-4 tabular-nums">{row.ar}</td>
               <td className="py-1.5 pr-4 text-right tabular-nums">{row.lan}</td>
               <td className="py-1.5 pr-4 text-right tabular-nums">
-                {three.format(row.rho)}
+                {four.format(row.rho)}
               </td>
               <td className="py-1.5 text-right tabular-nums">
                 {four.format(row.p)}

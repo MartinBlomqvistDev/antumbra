@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Copy } from "@/content/types";
 import type { LogRow } from "@/lib/log";
+import { RepoText } from "@/components/repo-text";
 
 /**
  * The protocol log as a filterable table. It carries no minimum width: the
@@ -18,9 +19,11 @@ import type { LogRow } from "@/lib/log";
 export function EventLog({
   rows,
   labels,
+  linkable,
 }: {
   rows: LogRow[];
   labels: Copy["metod"]["log"];
+  linkable: string[];
 }) {
   const [authority, setAuthority] = useState("");
   const authorities = [...new Set(rows.map((row) => row.myndighet))].sort();
@@ -87,7 +90,9 @@ export function EventLog({
                 <td className="py-2 pr-3">{row.myndighet}</td>
                 <td className="py-2 pr-3">{row.begaran}</td>
                 <td className="py-2 pr-3">{row.handelse}</td>
-                <td className="py-2 text-ink-secondary">{row.notering}</td>
+                <td className="py-2 text-ink-secondary">
+                  <RepoText text={row.notering} linkable={linkable} />
+                </td>
               </tr>
             ))}
           </tbody>

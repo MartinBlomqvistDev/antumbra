@@ -219,7 +219,13 @@ export type Sweden = {
       samband: MixAssociation[];
       par: { ar: number; skilda: number; par: number }[];
       rutin: {
-        nationellt: { ar: number; oaviserade: number; kontroller: number }[];
+        nationellt: {
+          ar: number;
+          oaviserade: number;
+          kontroller: number;
+          andel_oanmalda: number;
+          andel_alla_kontrolltyper: number;
+        }[];
         inom: number;
         celler: number;
       };
@@ -318,27 +324,16 @@ export function mixBounds(
   });
   const year = (wanted: number) =>
     routine.nationellt.find((row) => row.ar === wanted);
-  // Tillämpningsnot 11, point 2: the routine share stands beside the share
-  // over all inspection types from the August reports.
-  const all = (wanted: number) => {
-    const own = sweden.register.mix.lan.filter((row) => row.ar === wanted);
-    const unannounced = own.reduce((sum, row) => sum + row.oaviserade, 0);
-    const total = own.reduce(
-      (sum, row) => sum + row.aviserade + row.oaviserade,
-      0,
-    );
-    return total ? percent.format(unannounced / total) : "";
-  };
   let text = template;
   for (const wanted of [2024, 2025]) {
     const row = year(wanted);
     text = text
-      .replace(`{all${wanted}}`, all(wanted))
-      .replace(`{total${wanted}}`, row ? count.format(row.kontroller) : "")
       .replace(
-        `{share${wanted}}`,
-        row ? percent.format(row.oaviserade / row.kontroller) : "",
-      );
+        `{all${wanted}}`,
+        row ? percent.format(row.andel_alla_kontrolltyper) : "",
+      )
+      .replace(`{total${wanted}}`, row ? count.format(row.kontroller) : "")
+      .replace(`{share${wanted}}`, row ? percent.format(row.andel_oanmalda) : "");
   }
   return text
     .replace("{inside}", String(routine.inom))

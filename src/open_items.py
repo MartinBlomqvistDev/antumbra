@@ -69,6 +69,12 @@ DECISIONS = LOG.parent / "beslut.jsonl"
 # would never have sent.
 SWEEP_EVENT = "brevlådan genomgången"
 SWEEP_DAYS = 14
+# A pledge that waits for a new decision tightens the interval. P8 gives three
+# working days to answer a decision, so a decision that sat unread for 14 days
+# would already be late. Three calendar days is never longer than three
+# working days.
+TIGHT_SWEEP_PLEDGES = frozenset({"kalmar-ny-provning"})
+TIGHT_SWEEP_DAYS = 3
 
 # Who moved. An event name that is in neither set is a hole in this mapping,
 # and the report says so rather than guessing a side.
@@ -551,15 +557,24 @@ def decisions(path: Path = DECISIONS) -> list[dict]:
 def running_cases(path: Path = DECISIONS) -> list[dict]:
     """Appealed decisions whose case has a number and no ruling yet.
 
-    A case leaves this list when its row gets an `avgorande_datum`, so the
-    report never asks about a case that is over, and a ruling cannot be left
-    out of the register without the case staying on the list.
+    A case leaves this list when its row gets a `dom_datum`, so the report
+    never asks about a case that is over, and a ruling cannot be left out of
+    the register without the case staying on the list. The register has
+    always written `dom_datum`. Until the audit of 11 December 2026 found it,
+    this read a field the register never carried, so every ruled case stayed
+    on the list.
     """
     return [
         row
         for row in decisions(path)
-        if row.get("malnummer") and not row.get("avgorande_datum")
+        if row.get("malnummer") and not row.get("dom_datum")
     ]
+
+
+def sweep_interval(path: Path = PLEDGES) -> int:
+    """Days allowed between two passes through the mailbox."""
+    waiting = {pledge["id"] for pledge in pledges(path) if pledge["status"] == "väntar"}
+    return TIGHT_SWEEP_DAYS if waiting & TIGHT_SWEEP_PLEDGES else SWEEP_DAYS
 
 
 def last_sweep(rows: list[dict]) -> date | None:
@@ -585,7 +600,12 @@ def appeal_deadline(handelse: str) -> tuple[int, str] | None:
 
 
 def state(events: list[dict], today: date) -> dict:
-    """What one request is waiting for."""
+    """What one request is waiting for.
+
+    The log is append-only, so an event logged late stands after events that
+    happened later. Every "last" below is the last in time, not in the log.
+    """
+    events = sorted(events, key=lambda e: (e["datum"], e["klockslag"]))
     deliveries = [e for e in events if e["handelse"] == "leverans"]
     completed = any(e["handelse"] in DELIVERY_COMPLETED for e in events)
     delivered = bool(deliveries) or completed
@@ -706,7 +726,10 @@ P11_SILENCE_DAYS = 10
 
 def denominator_lines(rows: list[dict], today: date) -> list[str]:
     """The state of the denominator question, which has no deadline of its own."""
-    track = denominator_track(rows)
+    track = {
+        authority: sorted(events, key=lambda e: (e["datum"], e["klockslag"]))
+        for authority, events in denominator_track(rows).items()
+    }
     if not track:
         return []
     asked = {
@@ -851,24 +874,25 @@ def report(rows: list[dict], today: date) -> list[str]:
     lines.extend(after_close_lines(rows))
 
     cases = running_cases()
-    if cases:
+    interval = sweep_interval()
+    if cases or interval < SWEEP_DAYS:
         swept = last_sweep(rows)
         since = (today - swept).days if swept else None
         lines.append("")
         if since is None:
             lines.append(
-                f"BREVLÅDAN: ingen genomgång är loggad, och {len(cases)} mål löper "
-                "under förenklad delgivning. GÖR EN GENOMGÅNG OCH LOGGA DEN."
+                f"BREVLÅDAN: ingen genomgång är loggad, och {len(cases)} mål löper. "
+                "GÖR EN GENOMGÅNG OCH LOGGA DEN."
             )
-        elif since > SWEEP_DAYS:
+        elif since > interval:
             lines.append(
                 f"BREVLÅDAN: senast genomgången {swept.isoformat()}, {since} dagar "
-                f"sedan, alltså över {SWEEP_DAYS}. GÖR EN GENOMGÅNG NU: en handling "
+                f"sedan, alltså över {interval}. GÖR EN GENOMGÅNG NU: en handling "
                 "i ett mål är delgiven två veckor efter att domstolen skickat den, "
-                "oavsett om den lästs."
+                "oavsett om den lästs, och P8 ger tre arbetsdagar för ett nytt beslut."
             )
         else:
-            due = swept + timedelta(days=SWEEP_DAYS)
+            due = swept + timedelta(days=interval)
             fixed = [day for day in runbook_dates(rows) if swept < day < due]
             lines.append(
                 f"BREVLÅDAN: senast genomgången {swept.isoformat()}, {since} dagar "
@@ -877,7 +901,7 @@ def report(rows: list[dict], today: date) -> list[str]:
             if fixed:
                 lines.append(
                     "  Datumet kommer ur publiceringsplanen avsnitt 5 och inte ur "
-                    f"intervallet på {SWEEP_DAYS} dagar: planen lägger en genomgång "
+                    f"intervallet på {interval} dagar: planen lägger en genomgång "
                     "på svarstidens sista dag och en på snittets morgon."
                 )
         for row in sorted(cases, key=lambda r: r["malnummer"]):

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { AnswerList } from "@/components/answers";
+import { RepoText } from "@/components/repo-text";
 import { PageIntro } from "@/components/shell";
 import { sv } from "@/content/sv";
 import { readExamples } from "@/lib/data";
+import { trackedPaths } from "@/lib/repo";
 
 export const metadata: Metadata = { title: sv.uppslag.title };
 
@@ -29,7 +31,7 @@ export default function Uppslag() {
         </h2>
         {sv.uppslag.matning.body.map((paragraph) => (
           <p key={paragraph.slice(0, 40)} className="text-sm text-ink-secondary">
-            {paragraph}
+            <RepoText text={paragraph} linkable={trackedPaths()} />
           </p>
         ))}
       </section>

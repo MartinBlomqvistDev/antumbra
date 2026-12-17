@@ -3,6 +3,7 @@ import { EventLog } from "@/components/event-log";
 import { PageIntro } from "@/components/shell";
 import { sv } from "@/content/sv";
 import { readAdrIndex, readLog } from "@/lib/log";
+import { linkablePaths } from "@/lib/repo";
 
 export const metadata: Metadata = { title: sv.metod.title };
 
@@ -63,7 +64,11 @@ export default function Metod() {
           {sv.metod.log.note} {count.format(log.length)}{" "}
           {sv.metod.log.countLabel} {lastDate}.
         </p>
-        <EventLog rows={log} labels={sv.metod.log} />
+        <EventLog
+          rows={log}
+          labels={sv.metod.log}
+          linkable={linkablePaths(log.map((row) => row.notering))}
+        />
       </section>
     </div>
   );

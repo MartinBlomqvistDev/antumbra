@@ -107,10 +107,23 @@ def for_the_page(row: dict, sent: dict, slugs: dict) -> dict:
     if row["handelse"] == PACKET_EVENT:
         path = sent[slugs[row["myndighet"]]]["path"]
         return {**row, "text": None, "kodarkiv": path}
-    text = row["text"] or ""
-    if DAY_FIGURE.search(text):
-        return {**row, "text": DAY_FIGURE.sub(DAY_MASK, text), "dagtal_maskade": True}
-    return row
+    return without_day_figures(row)
+
+
+def without_day_figures(row: dict) -> dict:
+    """A letter with its day figures masked in every field the page shows.
+
+    The text was masked from the start. The note on what a reply left out
+    carried the figures too ("dag 57" for Norrbotten), and the board shows it
+    beside the letter, so both fields are masked.
+    """
+    masked = dict(row)
+    for field in ("text", "utelamnat"):
+        value = row.get(field)
+        if value and DAY_FIGURE.search(value):
+            masked[field] = DAY_FIGURE.sub(DAY_MASK, value)
+            masked["dagtal_maskade"] = True
+    return masked
 
 
 def mix_block(authorities: list[dict]) -> dict:
@@ -152,7 +165,21 @@ def mix_block(authorities: list[dict]) -> dict:
         own = [row for row in routine.values() if row["ar"] == year]
         unannounced = sum(row["oaviserade"] for row in own)
         total = sum(row["aviserade"] + row["oaviserade"] for row in own)
-        national.append({"ar": year, "oaviserade": unannounced, "kontroller": total})
+        # Tillämpningsnot 11, point 2: the routine share stands beside the
+        # share over all inspection types from the August reports. Both are
+        # computed here, so the page only formats them.
+        mix = [row for row in rows if row["ar"] == year]
+        mix_unannounced = sum(row["oaviserade"] for row in mix)
+        mix_total = sum(row["aviserade"] + row["oaviserade"] for row in mix)
+        national.append(
+            {
+                "ar": year,
+                "oaviserade": unannounced,
+                "kontroller": total,
+                "andel_oanmalda": unannounced / total,
+                "andel_alla_kontrolltyper": mix_unannounced / mix_total,
+            }
+        )
     return {
         "lan": rows,
         "samband": read(MIX_ASSOCIATIONS),
@@ -480,7 +507,7 @@ def build() -> dict:
     # messages go on the board, where a reader looks for them.
     letters: dict[str, list[dict]] = defaultdict(list)
     for row in read(CORRESPONDENCE):
-        letters[row["myndighet"]].append(row)
+        letters[row["myndighet"]].append(without_day_figures(row))
     # And my own letters beside them. The board carried every word the
     # authorities wrote while my side of the same cases stood as templates in
     # the protocol, which is the first asymmetry a critic of an openness

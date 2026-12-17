@@ -217,9 +217,7 @@ export const sv: Copy = {
         "En rad per län som levererat i båda klasserna. Pricken är andelen " +
         "dokument med minst en maskning, den grå staven bakom den är " +
         "95-procentigt Wilson-intervall, och raderna står sorterade efter " +
-        "hur stort gapet mellan klasserna är. Sorteringen följer alltså " +
-        "gapet och inte maskningsgraden: en ordning efter andel vore en " +
-        "rangordning av län, och den bär mätningen inte.",
+        "hur stort gapet mellan klasserna är.",
       reports: "kontrollrapporter",
       decisions: "beslut om föreläggande",
       countsNote:
@@ -428,6 +426,7 @@ export const sv: Copy = {
         },
         rangeFormat: "{low} till {high} %",
         exactFormat: "{share} av {n}",
+        outsideFormat: "{share} av {n}, utanför spannet",
         associations: {
           heading: "Sambanden över länen, nötkreatur",
           note:
@@ -536,7 +535,7 @@ export const sv: Copy = {
         "Handlingarna själva. De innehåller personuppgifter och publiceras aldrig; förteckningen med kontrollsumma per fil står på sidan Handlingar.",
         "Något påstående om att en myndighet brutit mot lag. Rättsläget är oavgjort och Högsta förvaltningsdomstolen har inte prövat frågan. Fyra beslut är överklagade och tre är avgjorda. Den 23 oktober 2026 avslog Kammarrätten i Stockholm överklagandet av Gotlands beslut och fann ingen anledning att göra någon annan bedömning än länsstyrelsens. Den 19 november 2026 avslog Kammarrätten i Jönköping överklagandet av Jordbruksverkets avslag i begäran C och fann inte anledning att ifrågasätta Jordbruksverkets uppgift om att uppgifterna inte kan tas fram med rutinbetonade åtgärder. Den 7 december 2026 upphävde Kammarrätten i Jönköping Länsstyrelsen i Kalmars beslut och återförvisade målet till länsstyrelsen för ny prövning. Domstolen nämnde uppgifter om \"hur djur har varit uppdelade, vilken tid de släppts ut på bete, att djur har haft tillräcklig plats samt att de har normalhull\" och skrev: \"Sådana och liknande uppgifter måste genomsnittligt sett betraktas som harmlösa och kan lämnas ut utan hinder av 30 kap. 23 § OSL.\" Ett mål är oavgjort.",
         "Tre län som avstod från kopiorna sedan en avgift kvarstod efter avsmalningen. De bär en avgiftsuppgift men inga dokument i maskningsmätningen, och bortfallet räknas aldrig som ett utlämnande eller som ett avslag.",
-        "Gris som jämförelse. Sexton dokument har gris som dominerande djurslag, utspridda på tio län, så inget län har underlag på båda sidor.",
+        "Gris som jämförelse. Arton dokument har gris som dominerande djurslag, utspridda på tio län. Bara Uppsala har underlag på båda sidor, tre dokument i A och ett i B.",
         "Vad ett dokument är när en myndighet buntar flera i en fil. Måttet räknar den levererade filen, och två av materialets 343 filer rymmer fem handlingar var. Den ena är Norrbottens leverans i klass B, som därför står på ett dokument där länet lämnade ut fem beslut; andelen maskade påverkas inte, eftersom alla fem är omaskade. Den andra ligger utanför klassernas tal.",
         "De gränser måttet har. De står i metoden, tillsammans med avvikelserna från förregistreringen och de fel som rättats under arbetet.",
       ],
@@ -682,19 +681,26 @@ export const sv: Copy = {
     ai: {
       heading: "AI-assistans",
       body:
-        "Insamling, loggföring och analys sker med AI-assistans. Varje " +
-        "brev, loggrad och publicerad siffra granskas av en människa " +
-        "innan den skickas eller committas, och rollen är dokumenterad " +
-        "med datum i ADR-0014. Ingen uppgift på sajten har en " +
-        "språkmodell som källa; allt spåras till källdokument med " +
-        "kontrollsumma.",
+        "Insamling, loggföring och analys sker med AI-assistans, och " +
+        "ADR-0014 redovisar uppdelningen med datum. En AI-agent (Claude, " +
+        "via Claude Code) har skrivit pipelinekoden och testerna, byggt " +
+        "dimensionsmodellen och webbplatsen, förberett utkasten till " +
+        "begäranden, brev och texter och fört protokollloggen. Människan " +
+        "har fattat varje avgränsningsbeslut, fastställt mallarna och " +
+        "protokollet, läst varje begäran och varje brev innan det gick ut " +
+        "och själv skickat de 43 begärandena. Varje loggrad och publicerad " +
+        "siffra granskas av människan innan den committas. Ingen uppgift " +
+        "på sajten har en språkmodell som källa; allt spåras till " +
+        "källdokument med kontrollsumma.",
     },
     avvikelser: {
       heading: "Avvikelser från förregistreringen",
       note:
         "Måtten och hypotesen tidsstämplades i repot innan någon begäran " +
-        "skickades. Tre delar gick inte att genomföra som de var skrivna. " +
-        "De står här, överst, med vad som gjordes i stället.",
+        "skickades. Fem punkter gick inte att genomföra som de var " +
+        "skrivna. De tre första gäller måtten och hypotesen. De två sista " +
+        "gäller insamlingen. De står här, överst, med vad som gjordes i " +
+        "stället.",
       items: [
         {
           title: "Fältmåttet gick inte att räkna bokstavligt",
@@ -703,9 +709,12 @@ export const sv: Copy = {
             "andel maskerade fält. Handlingarna är löpande prosa utan " +
             "fältstruktur, så fältdelen går inte att beräkna. Den ersattes " +
             "den 17 augusti 2026 av ett mått på täckt innehåll enligt " +
-            "ADR-0017, och utfallet blev ett nollresultat: noll dokument " +
-            "döljer brödtext bakom en ljus täckning, och de 236 dolda tecken " +
-            "som finns är sidhuvud under myndighetens egen vita ruta.",
+            "ADR-0017, och utfallet blev ett nollresultat. Ingen handling " +
+            "döljer brödtext bakom en ljus täckning. Av de 494 dolda tecknen " +
+            "är 236 ett sidhuvud under myndighetens egen vita ruta. De " +
+            "övriga 258 ligger i OCR-lagret i tre av Norrbottens handlingar, " +
+            "under sidbilden, så måttet räknar dem som dolda. En av de tre " +
+            "flaggas därför, fast ingenting i den är maskerat.",
         },
         {
           title: "Ytmåttet pekar fel för en av maskningsteknikerna",
