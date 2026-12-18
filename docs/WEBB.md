@@ -101,6 +101,12 @@ därför gjord om, och besluten står här.
 **Papper utan produktmärkning.** Ljus varm yta som grund, svart bläck,
 hårfina linjer. Mörkt läge är samma sida inverterad, utan eget språk.
 
+*Tillägg 2026-12-18.* Grunden prövades på nytt efter revisionen den 11
+december. Startsidan ställdes mot en neutral grå grund, utan accentfärg och
+med tre olika accentfärger på länkarna. Skillnaden syntes knappt. Papperet
+hör till vad sidan är: ett register i bläck där maskningen är det enda svarta
+fältet. Den varma grunden och de varma grå tonerna behålls, i båda lägena.
+
 **En röst för allt en människa skrivit.** Spectral i brödtext, rubriker och
 tal. Ingen andra brödtextfamilj; skillnaden mellan rubrik och text bärs av
 storlek och vikt. Fragment Mono används enbart för det ingen människa
