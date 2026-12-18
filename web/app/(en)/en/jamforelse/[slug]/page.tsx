@@ -35,32 +35,29 @@ export default async function Country({
   return (
     <div className="space-y-10">
       <div className="max-w-2xl space-y-3">
-        <p className="text-sm">
-          <Link
-            href="/en/jamforelse/"
-            className="text-ink underline underline-offset-2"
-          >
-            {en.chain.backToTable}
-          </Link>
-        </p>
         <h1 className="text-4xl font-semibold tracking-tight">
           {underlag.country}
         </h1>
         <p className="text-ink-secondary">
-          {count.format(audits.length)} {en.jamforelse.table.audits.toLowerCase()}
-          {" · "}
+          {count.format(audits.length)}{" "}
+          {en.jamforelse.table.audits.toLowerCase()}
+          {", "}
           {count.format(recommendations)} {en.chain.recommendationsCount}
         </p>
       </div>
       <div className="space-y-12">
         {audits.map((audit) => (
-          <ChainAudit
-            key={audit.report_path}
-            audit={audit}
-            labels={en.chain}
-          />
+          <ChainAudit key={audit.report_path} audit={audit} labels={en.chain} />
         ))}
       </div>
+      <p className="text-sm">
+        <Link
+          href="/en/jamforelse/"
+          className="text-ink underline underline-offset-2"
+        >
+          {en.chain.backToTable}
+        </Link>
+      </p>
     </div>
   );
 }

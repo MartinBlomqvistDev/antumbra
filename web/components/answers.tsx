@@ -39,8 +39,8 @@ export function AnswerList({
         >
           <p className="text-sm">{answer.text}</p>
           <footer className="mt-1 text-xs text-ink-secondary">
-            {answer.country} · {answer.ref} §{answer.number} ·{" "}
-            {labels.similarity} {decimal.format(answer.score)}
+            {answer.country}, {answer.ref} §{answer.number}. {labels.similarity}{" "}
+            {decimal.format(answer.score)}
           </footer>
         </blockquote>
       ))}

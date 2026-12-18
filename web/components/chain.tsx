@@ -37,7 +37,7 @@ export function ChainAudit({
           </a>
           {audit.sha256 ? (
             <>
-              {" · "}
+              {". "}
               {labels.checksum}{" "}
               <code className="break-all">{audit.sha256}</code>
             </>
@@ -88,10 +88,7 @@ function ChainRecommendation({
           <div className="space-y-3">
             <h3 className="font-semibold">{labels.citesHeading}</h3>
             {recommendation.citations.map((citation, index) => (
-              <blockquote
-                key={index}
-                className="border-l-2 border-ink pl-3"
-              >
+              <blockquote key={index} className="border-l-2 border-ink pl-3">
                 {citation.text !== null ? (
                   <p>{citation.text}</p>
                 ) : (
@@ -102,7 +99,7 @@ function ChainRecommendation({
                 <footer className="mt-1 text-xs text-ink-secondary">
                   {citation.cites}
                   {citation.number !== null ? ` §${citation.number}` : null}
-                  {citation.section ? ` · ${citation.section}` : null}
+                  {citation.section ? `, ${citation.section}` : null}
                 </footer>
               </blockquote>
             ))}
@@ -112,10 +109,7 @@ function ChainRecommendation({
           <div className="space-y-3">
             <h3 className="font-semibold">{labels.responseHeading}</h3>
             {recommendation.responses.map((response, index) => (
-              <blockquote
-                key={index}
-                className="border-l-2 border-ink pl-3"
-              >
+              <blockquote key={index} className="border-l-2 border-ink pl-3">
                 <p>{response.response}</p>
               </blockquote>
             ))}

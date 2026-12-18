@@ -400,11 +400,11 @@ export function AuthorityBoard({
                       labels.rowDocuments
                     }, ${figures!.andel_text} ${labels.rowMasked}`,
                 )
-                .join(" · ")}
+                .join(", ")}
         </span>
         {authority.svar_saknas ? null : (
           <span className="text-ink-secondary">
-            {" · "}
+            {", "}
             {labels.reply.kinds.substantiellt}
           </span>
         )}
@@ -500,7 +500,10 @@ export function AuthorityBoard({
                 {reply.utelamnat ? (
                   <p className="text-ink-secondary">
                     {labels.reply.omitted}{" "}
-                    <RepoText text={reply.utelamnat} linkable={trackedPaths()} />
+                    <RepoText
+                      text={reply.utelamnat}
+                      linkable={trackedPaths()}
+                    />
                   </p>
                 ) : null}
                 <p className="text-ink-secondary">

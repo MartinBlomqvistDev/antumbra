@@ -11,7 +11,7 @@ import "../globals.css";
 /** The card a shared link unfurls as; see the Swedish layout for the why. */
 export const metadata: Metadata = {
   metadataBase: new URL("https://antumbraprojektet.se"),
-  title: { default: en.site.name, template: `%s · ${en.site.name}` },
+  title: { default: en.site.name, template: `%s | ${en.site.name}` },
   description: en.site.description,
   openGraph: {
     type: "website",

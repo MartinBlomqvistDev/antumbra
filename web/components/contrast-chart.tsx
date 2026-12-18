@@ -185,7 +185,7 @@ export function ContrastChart({
               fill={SECOND}
               className="font-mono"
             >
-              {a.maskade}/{a.dokument} · {b.maskade}/{b.dokument}
+              {a.maskade}/{a.dokument}, {b.maskade}/{b.dokument}
             </text>
           </g>
         );

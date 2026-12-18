@@ -7,12 +7,7 @@ import { AssociationTable, RegisterTables } from "@/components/register";
 import { ComparisonTable } from "@/components/sweden";
 import { en } from "@/content/en";
 import { swedenStats } from "@/lib/stats";
-import {
-  mixBounds,
-  mixSwing,
-  readSweden,
-  withinCounty,
-} from "@/lib/sverige";
+import { mixBounds, mixSwing, readSweden, withinCounty } from "@/lib/sverige";
 
 const copy = en.sverige!;
 
@@ -380,7 +375,7 @@ export default function Sweden() {
             );
             return (
               <li key={`${entry.authority} ${entry.request}`}>
-                <span lang="sv">{entry.authority}</span> · {entry.request} ·{" "}
+                <span lang="sv">{entry.authority}</span>, {entry.request}:{" "}
                 <span className="text-ink-secondary">
                   {delivered
                     ? copy.feeStopped.laterDelivered

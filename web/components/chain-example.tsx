@@ -1,10 +1,6 @@
 import Link from "next/link";
 import type { Copy } from "@/content/types";
-import {
-  countryTotals,
-  readCountryYears,
-  readUnderlag,
-} from "@/lib/underlag";
+import { countryTotals, readCountryYears, readUnderlag } from "@/lib/underlag";
 
 /**
  * The signature interaction, shown as four visible steps built from the
@@ -70,10 +66,10 @@ export function ChainExample({
         <p className="text-sm">
           {audit.ref}
           {audit.year !== null ? (
-            <span className="text-ink-secondary"> · {audit.year}</span>
+            <span className="text-ink-secondary">, {audit.year}</span>
           ) : null}
           {audit.title ? (
-            <span className="text-ink-secondary"> · {audit.title}</span>
+            <span className="text-ink-secondary">, {audit.title}</span>
           ) : null}
           <br />
           <span className="font-semibold">
@@ -104,7 +100,7 @@ export function ChainExample({
           <span className="break-all">{audit.report_path}</span>
           {audit.sha256 ? (
             <>
-              {" · "}
+              {". "}
               {copy.chain.checksum}{" "}
               <code className="break-all">{audit.sha256}</code>
             </>

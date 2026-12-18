@@ -16,7 +16,7 @@ import "../globals.css";
  */
 export const metadata: Metadata = {
   metadataBase: new URL("https://antumbraprojektet.se"),
-  title: { default: sv.site.name, template: `%s · ${sv.site.name}` },
+  title: { default: sv.site.name, template: `%s | ${sv.site.name}` },
   description: sv.site.description,
   openGraph: {
     type: "website",
