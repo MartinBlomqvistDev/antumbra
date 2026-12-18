@@ -3749,8 +3749,10 @@ antalet lästa tecken eller ord det bättre måttet.
 
 **Följden för protokollet.** Länet har erbjudit ett överklagbart beslut. Det är det
 ena av tillämpningsnot 4:s två villkor för en P8-skrivelse. Det andra är att
-maskningen uppfyller något av P9:s kriterier. Åtagandet `kalmar-ny-provning` väntar kvar tills ett nytt
-beslut finns eller frågan är avgjord.
+maskningsanalysen visar något av P9:s kriterier, och det är inte visat för det som är
+kvar maskat. Ingen skrivelse skickas. Ett beslut skulle inte heller överklagas: fyra av
+P9:s fem överklaganden är använda, och Kalmars kvarvarande maskning går inte före
+andra län i femtakets ordning. Åtagandet `kalmar-ny-provning` stängdes samma dag.
 
 ## Begäran C-rutin: utfallet av tillämpningsnot 11, 2026-12-10
 

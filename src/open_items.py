@@ -88,6 +88,10 @@ OURS = frozenset(
         "avsmalningssvar",
         "avstående",
         "avstående från överklagande",
+        # A decision the authority offered and the protocol chose not to ask
+        # for, under note 4. Kept apart from the plain waiver, which the site
+        # reads as a fee stop.
+        "avstående från beslutsbegäran",
         "överklagande",
         # Our written comment in a pending case, filed on the court's own
         # invitation. The court's deadline is not a protocol deadline and is
