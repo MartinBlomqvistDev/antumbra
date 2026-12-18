@@ -2439,10 +2439,12 @@ class TestNoDocumentHidesBodyTextBehindALightCover:
         # court. None of them belongs to request A or B, so all sit in "övrigt"
         # and none touches the A-against-B contrast, which stands at 109 of 170
         # and 32 of 140 after the marker was given a word boundary on 1 October
-        # 2026.
-        assert len(hidden_text) == 298
+        # 2026. Kalmar's new review after the kammarrätt sent case 3249-26
+        # back delivered its five reports again on 18 December 2026, with a
+        # text layer this time, under kalmar_X.
+        assert len(hidden_text) == 303
         by_class = Counter(r["klass"] for r in hidden_text)
-        assert by_class == {"A": 140, "B": 125, "övrigt": 33}
+        assert by_class == {"A": 140, "B": 125, "övrigt": 38}
 
     def test_the_measure_still_sees_the_header_boxes(self, hidden_text):
         # The detector must keep finding the known true positives. Were it to

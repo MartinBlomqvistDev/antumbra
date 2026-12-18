@@ -428,8 +428,8 @@ Meddelandets id, så att varje rad går att kontrollera mot källan. Texten
 ordagrant. Vad som utelämnats och varför.
 
 **Registret är komplett mot förteckningen sedan den 9 oktober 2026.** Registret
-bär 269 av de 269 inkomna meddelanden förteckningen känner, alltså 0 kvar, på
-205 rader: ett stående autosvar bärs av en rad och dess upprepningar ligger som
+bär 270 av de 270 inkomna meddelanden förteckningen känner, alltså 0 kvar, på
+206 rader: ett stående autosvar bärs av en rad och dess upprepningar ligger som
 förekomster hos den. Talen står inte i prosan på förtroende: en invariant i
 `tests/` läser dem ur `data/korrespondens.jsonl` och
 `data/korrespondens_forteckning.jsonl` och faller om den här meningen inte
@@ -3702,6 +3702,55 @@ leveransen och ändras inte; en ny leverans redovisas för sig. Kammarrätten i 
 avslog den 23 oktober 2026 överklagandet av Gotlands beslut om maskning i klass A, mål
 6901-26; skälen står i avsnittet om den domen längre ned. Tre av de fyra
 överklagandena är avgjorda. Mål 5937-26 pågår.
+
+## Kalmars nya prövning: leveransen 2026-12-18, verifierad samma dag
+
+Länsstyrelsen i Kalmar skickade de fem kontrollrapporterna på nytt den 18 december
+2026 kl. 12:01:50, i meddelande `1a288d0ec781ccb8`. Det var efter den nya
+sekretessprövning som Kammarrätten i Jönköpings dom i mål 3249-26 krävde. Ärendena är
+samma fem som i leveransen den 14 augusti. Grunderna ordagrant: "30 kap 23 §
+offentlighets- och sekretesslagen och 9§ offentlighets- och sekretessförordningen
+(OSF) samt punkt 30 i bilagan till OSF". Inget beslut följde med. Erbjudandet
+ordagrant: "Om du inte är nöjd med behandlingen av din begäran har du rätt att begära
+ett överklagningsbart beslut."
+
+Handlingarna ligger i `data/leveranser/kalmar_X`, utanför klass A och B, på samma
+sätt som Gotlands omprövade handlingar i `gotland_X`. Maskningsmåttet på den första
+leveransen står kvar.
+
+**Vad den nya prövningen ändrade, mätt.** Den första leveransen var skannad utan
+textlager. Den nya har textlager. För att jämföra samma sak lästes båda med Tesseract
+på svenska och med samma inställningar som i steg 19, på sidor renderade i 300 dpi:
+
+| Handling | Sidor före | Sidor efter | Ord före | Ord efter |
+| --- | --- | --- | --- | --- |
+| 5104-2026 | 6 | 5 | 485 | 758 |
+| 5146-2026 | 6 | 6 | 763 | 1 622 |
+| 5182-2026 | 18 | 18 | 790 | 2 041 |
+| 5388-2026 | 12 | 12 | 844 | 1 879 |
+| 5931-2026 | 10 | 9 | 654 | 1 633 |
+| Alla fem | 52 | 50 | 3 536 | 7 933 |
+
+Antalet lästa ord har mer än fördubblats. OCR:ns medelsäkerhet per handling låg
+mellan 74 och 94 före och mellan 84 och 94 efter. I 5104-2026 kan därför en del av
+ökningen bero på att skanningen var svårare att läsa.
+
+Kvar maskat är fälten högst upp på första sidan i alla fem, enstaka ord och fraser i
+beskrivningen av vad som kontrollerades, hela sidan 5 i 5388-2026 och sidorna under
+rubriken "Foton från kontrollen" i 5182-2026, 5388-2026 och 5931-2026. Fotosidorna i
+5182-2026 var helt svärtade även i den första leveransen.
+
+**Ytmåttet går inte att jämföra mellan de två leveranserna.** Steg 18 mätte den
+första med bildmetoden till 0,103 i medel. Den nya mättes med textmetoden till 0,044.
+Textmetoden räknar inte rutor som täcker mer än halva sidan, och i 5182-2026 är sex
+sidor svärtade i sin helhet. Bildmetoden ger de nya filerna 0,146 i medel. Det är
+samma lärdom som Gotlands omprövning gav: när texten under rutorna är borttagen är
+antalet lästa tecken eller ord det bättre måttet.
+
+**Följden för protokollet.** Länet har erbjudit ett överklagbart beslut. Det är det
+ena av tillämpningsnot 4:s två villkor för en P8-skrivelse. Det andra är att
+maskningen uppfyller något av P9:s kriterier. Åtagandet `kalmar-ny-provning` väntar kvar tills ett nytt
+beslut finns eller frågan är avgjord.
 
 ## Begäran C-rutin: utfallet av tillämpningsnot 11, 2026-12-10
 

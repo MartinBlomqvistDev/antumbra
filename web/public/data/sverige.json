@@ -3227,6 +3227,19 @@
           "bilagor": null,
           "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter. Signaturen är enhetens och ingen person namnges. Länet meddelar att den nya sekretessprövningen efter Kammarrätten i Jönköpings dom i mål 3249-26 är gjord och frågar vart de fem kontrollrapporterna ska skickas",
           "kalla": "Gmail, meddelandets plaintext-del"
+        },
+        {
+          "datum": "2026-12-18",
+          "klockslag": "12:01:50",
+          "myndighet": "Länsstyrelsen i Kalmar",
+          "avsandare": "funktionsbrevlåda",
+          "roll": "djurenheten",
+          "amnesrad": "Sv: Begäran om allmän handling",
+          "meddelande": "1a288d0ec781ccb8",
+          "text": "Hej Martin bifogat finns de begärda handlingarna.\n\nHandlingarna är sekretessprövade och uppgifter är maskade med hänvisning till 30 kap 23 § offentlighets- och sekretesslagen och 9§ offentlighets- och sekretessförordningen (OSF) samt punkt 30 i bilagan till OSF.\nOm du inte är nöjd med behandlingen av din begäran har du rätt att begära ett överklagningsbart beslut.\n\nMed vänlig hälsning\nDjurenheten\nLänsstyrelsen Kalmar län\nKontaktuppgifter Länsstyrelsen Kalmar län\nVäxel: 010-223 80 00\nWebbplats och sociala medier",
+          "bilagor": "fem kontrollrapporter som PDF med textlager, 5104-2026, 5146-2026, 5182-2026, 5388-2026 och 5931-2026, maskade efter den nya sekretessprövningen; arkiverade under data/leveranser/kalmar_X/ och förtecknade med sha256 i leveransmanifestet",
+          "utelamnat": "raderna som bara var länkar till myndighetens kontaktuppgifter; den citerade historiken under meddelandet",
+          "kalla": "Gmail, meddelandets plaintext-del"
         }
       ],
       "utgaende": [

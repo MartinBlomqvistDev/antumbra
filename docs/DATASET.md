@@ -111,15 +111,15 @@ comparable across the 21 counties.
 
 | File | Rows | Grain |
 | --- | --- | --- |
-| `protokoll_logg.jsonl` | 669 | one row per event: date, clock time read from the system, channel, authority, request and note |
-| `korrespondens.jsonl` | 205 | the authorities' own messages verbatim, 268 messages in all, each row saying in `utelamnat` what it leaves out |
+| `protokoll_logg.jsonl` | 671 | one row per event: date, clock time read from the system, channel, authority, request and note |
+| `korrespondens.jsonl` | 206 | the authorities' own messages verbatim, 268 messages in all, each row saying in `utelamnat` what it leaves out |
 | `korrespondens_utgaende.jsonl` | 179 | my own letters in the same cases, verbatim, with the message id; the recipient as a functional mailbox or a named official and never an address, and two rows declared as gaps |
 | `p12_avsant_manifest.jsonl` | 22 | the packets sent to each authority before publication, with sha256 per letter |
-| `leveranser_manifest.jsonl` | 791 | one row per received file: path, byte size, sha256 and when it was recorded |
-| `maskning.jsonl` | 343 | one row per measured document: pages, characters, bars, boxes, covered area and which method measured it |
+| `leveranser_manifest.jsonl` | 797 | one row per received file: path, byte size, sha256 and when it was recorded |
+| `maskning.jsonl` | 348 | one row per measured document: pages, characters, bars, boxes, covered area and which method measured it |
 | `kontrast.jsonl` | 67 | the redaction share per authority, class and dominant animal |
-| `djurslag.jsonl` | 343 | the animals named in each document, and which one dominates |
-| `dold_text.jsonl` | 298 | text present but not visible, measured per document |
+| `djurslag.jsonl` | 348 | the animals named in each document, and which one dominates |
+| `dold_text.jsonl` | 303 | text present but not visible, measured per document |
 | `sekretessgrunder.jsonl` | 27 | the provisions an authority invoked, quoted verbatim, with the role of the signer and never the name |
 | `namnare.jsonl` | 21 | each county's own count of inspections and enforcement decisions, quoted from its answer |
 | `beslut.jsonl` | 7 | the appealable decisions: reference, service, provisions quoted, appeal route and case number |
