@@ -10,7 +10,7 @@ keywords = ["public administration", "transparency", "official controls", "anima
 
 # The DG SANTE harvest uses only the standard library. Pydantic carries the
 # data contracts.
-dependencies = ["pydantic>=2.12", "numpy>=1.26"]
+dependencies = ["pydantic>=2.14.4", "numpy>=1.26"]
 
 [project.optional-dependencies]
 # The step 56 tests write synthetic routine reports with openpyxl. Steps 55 and
